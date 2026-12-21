@@ -1,0 +1,17 @@
+{
+  "name": "inhouse",
+  "owner": {
+    "name": "infiniV"
+  },
+  "metadata": {
+    "description": "Runs a website build the way a design agency would, with sourced facts, a scroll storyboard, competing design directions judged against real references, and owner gates, ending at a local site or branch.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "inhouse",
+      "source": "./",
+      "description": "Runs a website build the way a design agency would, with sourced facts, a scroll storyboard, competing design directions judged against real references, and owner gates, ending at a local site or branch."
+    }
+  ]
+}

@@ -1,0 +1,887 @@
+/* Cuarto Robotics — elevation-sheet direction. Colours come from tokens.css only. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/plexmono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/plexmono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--nav-h); }
+body {
+  margin: 0;
+  background: var(--stone);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, p, figure, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+a { color: inherit; }
+
+.skip {
+  position: absolute; left: var(--gutter); top: -100px; z-index: 50;
+  background: var(--ink); color: var(--stone); padding: 0.75rem 1rem;
+}
+.skip:focus { top: 0.5rem; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* on the dark sheets the ring takes the sheet's text colour so it stays visible */
+.sheet-dark :focus-visible { outline-color: var(--stone); }
+
+/* ---------- type ---------- */
+.t-strong { color: var(--ink); }
+.t-soft { color: var(--ink-2); }
+.h2 {
+  font-size: var(--t-h2);
+  font-weight: 500;
+  font-stretch: 96%;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--t-caption);
+  line-height: 1.45;
+  color: var(--ink-2);
+  letter-spacing: 0.005em;
+  max-width: 44em;   /* about 73 characters of mono */
+}
+
+/* ---------- buttons ---------- */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: max(3.25rem, 2.75em); padding: 0 1.5em;
+  background: var(--ink); color: var(--stone);
+  font-family: var(--font-sans); font-weight: 500; font-size: clamp(1.0625rem, 0.5rem + 0.55vw, 1.3125rem);
+  letter-spacing: -0.005em;
+  text-decoration: none; white-space: nowrap;
+  border: 0; border-radius: 2px; cursor: pointer;
+  transition: background-color 200ms var(--ease);
+}
+.button:hover { background: var(--graphite-3); }
+.button-small { min-height: 2.75rem; padding: 0 1.1em; font-size: 0.9375rem; }
+
+/* ---------- navigation ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  height: var(--nav-h);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 var(--gutter);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+.nav[data-solid="true"], .nav[data-open="true"] { background: var(--stone); border-bottom-color: var(--stone-3); }
+.wordmark {
+  display: inline-flex; align-items: center; gap: 0.6em; justify-self: start;
+  min-height: 44px;
+  text-decoration: none; font-weight: 600; letter-spacing: -0.01em;
+  font-size: clamp(1.0625rem, 0.55rem + 0.55vw, 1.3125rem);
+}
+.wordmark-mark { width: 1.2em; height: 1.2em; flex: none; }
+.wordmark-mark rect, .wordmark-mark line { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.wordmark-mark .wordmark-fourth { fill: var(--accent); stroke: var(--ink); }
+.nav-links { display: flex; gap: clamp(1rem, 0.2rem + 2vw, 2.75rem); }
+.nav-links a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px;
+  text-decoration: none; color: var(--ink-2);
+  font-size: clamp(0.9375rem, 0.35rem + 0.55vw, 1.25rem);
+  transition: color 150ms var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links .nav-links-demo { display: none; }
+.nav .nav-demo { justify-self: end; font-size: clamp(0.9375rem, 0.4rem + 0.5vw, 1.1875rem); }
+/* phone menu: two drawn lines; an X while open. No transition: it is a state. */
+.nav-menu {
+  display: none; place-items: center;
+  width: 44px; height: 44px; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: 2px; color: var(--ink); cursor: pointer;
+}
+.nav-menu svg { width: 1.25rem; height: 1.25rem; overflow: visible; }
+.nav-menu line { stroke: currentColor; stroke-width: 1.6; transform-origin: 10px 10px; }
+.nav[data-open="true"] .nav-menu-a { transform: rotate(45deg) translateY(3px); }
+.nav[data-open="true"] .nav-menu-b { transform: rotate(-45deg) translateY(-3px); }
+
+/* ---------- stages (SVG drawings are built by drawing.js) ---------- */
+.stage { position: relative; width: 100%; height: 100%; }
+.stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* drawing roles: the light sheet */
+.sheet {
+  --d-ink: var(--ink); --d-soft: var(--ink-2); --d-line: var(--line);
+  --d-body: var(--stone-2); --d-body-2: var(--stone-3); --d-glass: var(--stone-2);
+  --d-ground: var(--stone); --d-court: var(--court); --d-court-line: var(--paper);
+  --d-dark: var(--ink); --d-accent: var(--accent); --d-hi: var(--paper);
+  --d-p4: var(--paper); --d-p4-2: var(--stone-3); --d-p4-line: var(--ink);
+}
+/* drawing roles: the dark sheet */
+.sheet-dark {
+  --d-ink: var(--stone); --d-soft: var(--stone-dim); --d-line: var(--graphite-3);
+  --d-body: var(--stone-3); --d-body-2: var(--stone-dim); --d-glass: var(--graphite-2);
+  --d-ground: var(--ink); --d-court: var(--court); --d-court-line: var(--paper);
+  --d-dark: var(--ink); --d-accent: var(--accent); --d-hi: var(--paper);
+  --d-p4: var(--stone-2); --d-p4-2: var(--stone-dim); --d-p4-line: var(--ink);
+}
+
+svg .p4-a { fill: var(--d-p4); }
+svg .p4-b { fill: var(--d-p4-2); }
+svg .p4-dark { fill: var(--d-p4-line); }
+svg .p4-ol { stroke: var(--d-p4-line); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+svg .p4-ol-thin { stroke: var(--d-p4-line); stroke-width: 0.9; }
+svg .p4-ol:not(.p4-a):not(.p4-b), svg .p4-ol-thin:not(.p4-a):not(.p4-b) { fill: none; }
+svg .ol { fill: none; stroke: var(--d-ink); stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+svg .ol-thin { fill: none; stroke: var(--d-ink); stroke-width: 0.75; }
+svg .hair { fill: none; stroke: var(--d-line); stroke-width: 0.75; }
+svg .dim { fill: none; stroke: var(--d-soft); stroke-width: 0.75; }
+svg .dim-tick { fill: none; stroke: var(--d-soft); stroke-width: 1.25; }
+svg .dim-text {
+  fill: var(--d-soft); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.01em;
+  paint-order: stroke; stroke: var(--d-ground); stroke-width: 5px; stroke-linejoin: round;
+}
+svg .dim-text-lg { font-size: 13px; fill: var(--d-ink); }
+svg .f-body { fill: var(--d-body); }
+svg .f-body-2 { fill: var(--d-body-2); }
+svg .f-dark { fill: var(--d-dark); }
+svg .f-ink { fill: var(--d-ink); }
+svg .f-ground { fill: var(--d-ground); }
+svg .f-glass { fill: var(--d-glass); }
+svg .f-court { fill: var(--d-court); }
+svg .f-accent { fill: var(--d-accent); }
+svg .f-hi { fill: var(--d-hi); }
+svg .s-court-line { fill: none; stroke: var(--d-court-line); }
+svg .s-accent { fill: none; stroke: var(--d-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg .s-accent-thin { fill: none; stroke: var(--d-accent); stroke-width: 1.25; stroke-linecap: round; }
+svg .s-accent-dash { fill: none; stroke: var(--d-accent); stroke-width: 1.75; stroke-dasharray: 6 5; stroke-linecap: round; }
+svg .s-ink-path { fill: none; stroke: var(--d-ink); stroke-width: 1.25; stroke-linecap: round; }
+svg .s-ink-dash { fill: none; stroke: var(--d-soft); stroke-width: 1; stroke-dasharray: 3 4; }
+svg .s-feed { fill: none; stroke: var(--d-ink); stroke-width: 1.25; stroke-linecap: round; }
+/* each drawing has its own mesh patterns (drawing.js defs(v, key)) */
+#hero-stage .net-mesh { fill: url(#hero-mesh); }
+#hero-stage .fence-mesh { fill: url(#hero-fence); }
+#glass-stage .net-mesh { fill: url(#glass-mesh); }
+#glass-stage .fence-mesh { fill: url(#glass-fence); }
+#demo-stage .net-mesh { fill: url(#demo-mesh); }
+#demo-stage .fence-mesh { fill: url(#demo-fence); }
+svg pattern .hair { opacity: 0.7; }
+
+/* ---------- first screen ---------- */
+.hero {
+  position: relative;
+  min-height: max(100svh, 40rem);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: var(--nav-h) var(--gutter) var(--s-3);
+}
+.hero-figure {
+  position: relative;
+  display: grid; grid-template-rows: 1fr auto;
+  margin: 0 calc(var(--gutter) * -1);
+  min-height: 18rem;
+}
+.stage-hero { min-height: 16rem; }
+.hero-caption {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-2);
+  padding: 0 var(--gutter); margin-top: var(--s-1);
+}
+.keyplan { flex: none; width: clamp(6.5rem, 7vw, 11rem); aspect-ratio: 2.2 / 1; }
+.keyplan svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-copy {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-2);
+  align-items: end;
+  margin-top: var(--s-3);
+}
+.hero-title {
+  grid-column: 1 / span 6;
+  font-size: var(--t-display);
+  font-weight: 500;
+  font-stretch: 96%;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.hero-body {
+  grid-column: 7 / span 4;
+  max-width: 30em;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-bottom: 0.2em;
+}
+.hero-button { grid-column: 11 / span 2; justify-self: end; }
+
+/* ---------- it plays back ---------- */
+.plays { padding: var(--s-5) var(--gutter) var(--s-5); }
+.plays-head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-2); align-items: end;
+  margin-bottom: var(--s-4);
+}
+.plays-head .h2 { grid-column: 1 / span 6; }
+.plays-body { grid-column: 8 / span 5; max-width: 30em; }
+.plays-pair {
+  display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: var(--s-3);
+}
+.plan { display: grid; grid-template-rows: auto auto; gap: var(--s-1); }
+.stage-plan { aspect-ratio: 10 / 11.6; max-height: 84svh; height: auto; }
+.plan .caption { font-size: var(--t-caption); }
+
+/* ---------- off the glass ---------- */
+.glass {
+  position: relative;
+  background: var(--ink);
+  color: var(--stone);
+  height: 420svh;
+}
+.glass .caption, .glass .gcap { color: var(--stone-dim); }
+.glass-pin {
+  position: sticky; top: 0;
+  height: 100svh;
+  display: grid; grid-template-rows: auto 1fr;
+  padding: calc(var(--nav-h) + var(--s-3)) var(--gutter) var(--s-3);
+}
+.glass-head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-2); align-items: end;
+}
+.glass-head .h2 { grid-column: 1 / span 5; color: var(--stone); }
+.glass-body { grid-column: 7 / span 5; max-width: 30em; color: var(--stone); }
+.glass-stage-wrap { position: relative; margin: var(--s-2) calc(var(--gutter) * -1) 0; }
+.stage-glass { position: absolute; inset: 0; }
+.glass-captions { position: absolute; inset: 0; pointer-events: none; }
+.gcap {
+  position: absolute; width: clamp(15rem, 20vw, 27rem);
+  font-family: var(--font-mono); font-size: var(--t-caption); line-height: 1.45;
+  color: var(--stone-dim);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+.gcap.is-on { opacity: 1; transform: none; }
+.gcap.is-current { color: var(--stone); }
+
+/* ---------- off the glass: the step numeral (Gate 2 graft 2) ---------- */
+.glass-head .h2 { grid-column: 1 / span 4; }
+.glass-body { grid-column: 5 / span 4; }
+.gnum { grid-column: 9 / span 4; justify-self: end; display: grid; }
+.gnum-step {
+  grid-area: 1 / 1;
+  display: flex; align-items: baseline; justify-content: flex-end; gap: 0.5em;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.gnum-step.is-current { opacity: 1; }
+.gnum-value {
+  font-family: var(--font-sans); font-weight: 500; font-stretch: 96%;
+  font-size: clamp(2.75rem, 0.9rem + 4.4vw, 7.5rem);
+  line-height: 0.92; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+  white-space: nowrap;
+}
+.gnum-unit { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--stone-dim); }
+
+/* ---------- shared section frame ---------- */
+.section { padding: var(--s-5) var(--gutter); }
+.section .h2 { max-width: 19em; }
+.h3 {
+  font-size: clamp(1.25rem, 0.95rem + 0.9vw, 2rem);
+  font-weight: 500; font-stretch: 96%;
+  line-height: 1.1; letter-spacing: -0.012em;
+  margin: 0;
+}
+/* body measure: 30em of Archivo is about 71-75 characters (craft.md: 55-80) */
+.section p { max-width: 30em; }
+.section .caption { max-width: 44em; }
+
+/* ---------- the robot: dark sheet ---------- */
+.robot { background: var(--ink); color: var(--stone); border-top: 1px solid var(--graphite-2); }
+.robot .h2 { color: var(--stone); }
+.robot .caption { color: var(--stone-dim); }
+.robot-sheet { margin-top: var(--s-4); display: grid; gap: var(--s-2); }
+.stage-robot { height: clamp(30rem, 44vw, 86svh); }
+svg g.dim { stroke: none; fill: none; }
+svg .dim-line { fill: none; stroke: var(--d-soft); stroke-width: 1; stroke-linejoin: round; }
+svg .dim-dot { fill: var(--d-ink); }
+svg .dim-callout { fill: var(--d-ink); }
+svg .dim-note { fill: var(--d-soft); }
+/* on the dark sheet P4's ink parts (racket handle, wheels, visor) get a fine edge so they read against the ground */
+.robot svg .p4-dark { stroke: var(--d-soft); stroke-width: 0.9; }
+/* the list carries the callout copy for screen readers everywhere, and for the eye on narrow screens */
+.robot-notes {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  margin: 0; padding: 0; list-style: none;
+}
+.robot-foot {
+  margin-top: var(--s-4);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2);
+  align-items: end;
+}
+.robot-body { margin-top: var(--s-2); color: var(--stone); }
+.grip { grid-column: 7 / span 6; display: grid; gap: var(--s-1); }
+.stage-grip { height: clamp(24rem, 40vw, 64rem); }
+
+/* ---------- four ways to play ---------- */
+.modes-grid {
+  margin-top: var(--s-4);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-3);
+  align-items: start;
+}
+.modes-fourth { grid-column: 1 / span 8; display: grid; gap: var(--s-2); }
+.stage-fourth { aspect-ratio: 21.8 / 11.8; height: auto; max-height: 80svh; }
+.mode { display: grid; gap: 0.5rem; }
+.mode-lead .h3 { font-size: clamp(1.75rem, 1.1rem + 2vw, 3.25rem); }
+.mode-lead p { font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem); max-width: 28em; }
+.modes-list {
+  grid-column: 10 / span 3;
+  display: grid; gap: var(--s-3);
+  padding-top: var(--s-1);
+}
+.modes-close { color: var(--ink-2); padding-top: var(--s-2); border-top: 1px solid var(--stone-3); }
+
+/* ---------- safe on a busy court ---------- */
+.safety-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-3);
+  align-items: end;
+}
+.safety-copy { grid-column: 1 / span 5; display: grid; gap: var(--s-2); align-self: start; }
+.safety-setup { max-width: 30em; }
+.safety-figure { grid-column: 7 / span 6; display: grid; gap: var(--s-1); }
+.stage-safe { aspect-ratio: 12.5 / 13.6; height: auto; max-height: 86svh; }
+svg .ring { fill: none; stroke: var(--d-accent); stroke-width: 1.5; }
+svg .lap-mask-path { fill: none; stroke: var(--paper); stroke-width: 8; }
+
+/* ---------- for clubs ---------- */
+.clubs-head {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-2);
+  align-items: end;
+}
+.clubs-head .h2 { grid-column: 1 / span 7; }
+.clubs-body { grid-column: 9 / span 4; }
+.figures {
+  margin-top: var(--s-4);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-3);
+  padding-top: var(--s-3); border-top: 1px solid var(--ink);
+}
+.figure-item { display: grid; gap: var(--s-1); align-content: start; }
+.figure-item:first-child { grid-column: 1 / span 6; }
+.figure-item:last-child { grid-column: 7 / span 6; }
+.figure-value {
+  font-size: clamp(5.5rem, 2rem + 11vw, 17rem);
+  font-weight: 500; font-stretch: 96%;
+  line-height: 0.86; letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.figure-unit { font-size: 0.5em; letter-spacing: -0.02em; margin-left: 0.04em; }
+.figure-unit-words {
+  font-family: var(--font-mono); font-size: var(--t-caption); letter-spacing: 0.005em;
+  color: var(--ink-2); margin-left: 0.6em; vertical-align: 0.4em;
+}
+.figure-bar { height: 0.625rem; background: var(--stone-3); max-width: 36em; }
+.figure-bar span { display: block; height: 100%; background: var(--ink); }
+.figure-line { max-width: 30em; }
+.market {
+  margin-top: var(--s-4);
+  display: grid; gap: var(--s-1);
+  max-width: 44em;
+}
+.market-line { color: var(--ink-2); }
+.booking { margin-top: var(--s-4); display: grid; gap: var(--s-1); }
+.booking-row {
+  display: grid; grid-template-columns: 1fr 0.8fr 1fr 1.5fr;
+  min-height: 5.5rem;
+  font-family: var(--font-mono); font-size: var(--t-caption); line-height: 1.35;
+}
+.booking-bar { grid-area: 1 / 1 / 2 / 4; background: var(--paper); border: 1px solid var(--ink); border-right: 0; border-radius: 2px 0 0 2px; }
+.booking-p4 {
+  grid-area: 1 / 4 / 2 / 5;
+  background: var(--paper); border: 2px solid var(--accent); border-radius: 0 2px 2px 0;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: var(--s-2);
+}
+.booking-p4-mark { width: 1.75rem; height: 1.75rem; }
+.booking-p4-mark rect { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.booking-p4-mark .booking-p4-fourth { fill: var(--accent); }
+.booking-text { display: contents; }
+.booking-cell {
+  grid-row: 1; position: relative; z-index: 1;
+  display: grid; gap: 0.2rem; align-content: center;
+  padding: var(--s-1) var(--s-2);
+  max-width: none !important;
+}
+.booking-cell + .booking-cell { border-left: 1px solid var(--stone-3); }
+.booking-addon { border-left: 0 !important; padding-right: calc(var(--s-2) * 2 + 1.75rem); }
+.booking-when { grid-column: 1; } .booking-court { grid-column: 2; } .booking-players { grid-column: 3; } .booking-addon { grid-column: 4; }
+.booking-k { color: var(--ink-2); }
+.booking-v { color: var(--ink); font-weight: 500; }
+
+/* ---------- from demo to court: a slightly darker panel ---------- */
+.steps {
+  background: var(--stone-2);
+  --d-ink: var(--ink); --d-soft: var(--ink-2); --d-line: var(--line);
+  --d-body: var(--paper); --d-body-2: var(--stone-3); --d-glass: var(--stone);
+  --d-ground: var(--stone-2); --d-court: var(--court); --d-court-line: var(--paper);
+  --d-dark: var(--ink); --d-accent: var(--accent); --d-hi: var(--paper);
+  --d-p4: var(--paper); --d-p4-2: var(--stone-3); --d-p4-line: var(--ink);
+}
+.steps-strip {
+  margin-top: var(--s-4);
+  display: grid; grid-template-columns: 1.75fr 1fr 0.9fr; column-gap: 0;
+  align-items: start;
+}
+.step { display: grid; gap: var(--s-1); }
+.step > .h3, .step > p { padding-right: var(--s-3); }
+.step > .h3 { margin-top: var(--s-1); }
+.stage-step { height: clamp(13rem, 6rem + 13vw, 28rem); }
+.step-n { font-family: var(--font-mono); font-size: 0.6em; color: var(--ink-2); vertical-align: 0.25em; margin-right: 0.35em; }
+svg .steps-line-seg { fill: none; stroke: var(--d-ink); stroke-width: 1.25; }
+.steps-included {
+  margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid var(--stone-3);
+  font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem); line-height: 1.4;
+}
+.section .steps-included { max-width: 34em; }
+
+/* ---------- on court now ---------- */
+.pilots-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-4);
+  align-items: start;
+}
+.pilots-copy { grid-column: 1 / span 7; display: grid; gap: var(--s-4); }
+.club { display: grid; gap: var(--s-1); }
+.club-name {
+  font-size: clamp(2rem, 1.1rem + 2.8vw, 4.5rem);
+  font-weight: 500; font-stretch: 96%; line-height: 1; letter-spacing: -0.025em;
+  margin: 0 0 0.25rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5em;
+}
+.club-city { font-family: var(--font-mono); font-size: var(--t-caption); font-weight: 400; letter-spacing: 0.005em; color: var(--ink-2); }
+.club-contact { color: var(--ink-2); }
+.map { grid-column: 9 / span 4; display: grid; gap: var(--s-1); align-self: center; }
+/* the box always has the SVG's ratio (352 x 690), so labels placed by % of it stay on their
+   places: the height cap (82svh) becomes a width cap, never below 16rem wide (about 500 px
+   tall), where Valencia's and Castellón's labels would start to touch */
+.map-pilots { position: relative; aspect-ratio: 352 / 690; width: min(100%, max(calc(82svh * 352 / 690), 16rem)); margin: 0 auto; }
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.map-land { fill: var(--stone-2); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-context { fill: none; stroke: var(--line); stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map-leader { fill: none; stroke: var(--ink-2); stroke-width: 0.75; vector-effect: non-scaling-stroke; }
+.map-mark { fill: var(--accent); stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-label, .map-country {
+  position: absolute; margin: 0; transform: translateY(-50%);
+  font-family: var(--font-mono); line-height: 1.3; white-space: nowrap;
+}
+.map-label { font-size: clamp(0.8125rem, 0.55rem + 0.3vw, 1.0625rem); color: var(--ink); display: grid; }
+.map-sub { font-size: 0.92em; color: var(--ink-2); }
+.map-country { font-size: clamp(0.75rem, 0.5rem + 0.25vw, 0.9375rem); color: var(--ink-2); transform: translate(-50%, -50%); }
+.map-country-v { transform: translate(-50%, -50%) rotate(-90deg); }
+.map-country-start { transform: translate(0, -50%); }
+.map-source { font-size: 0.75rem; }
+
+/* ---------- team ---------- */
+.team-list { margin-top: var(--s-4); display: grid; }
+.person {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2);
+  align-items: baseline;
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--stone-3);
+}
+.person:last-child { border-bottom: 1px solid var(--stone-3); }
+.person-name {
+  grid-column: 1 / span 7;
+  font-size: clamp(1.875rem, 1rem + 2.6vw, 4.25rem);
+  font-weight: 500; font-stretch: 96%; line-height: 1.05; letter-spacing: -0.025em;
+  margin: 0;
+  display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.45em;
+}
+.person-role { font-size: 0.5em; color: var(--ink-2); letter-spacing: -0.01em; font-weight: 400; }
+.person p { grid-column: 8 / span 5; }
+.team-company { margin-top: var(--s-3); margin-left: auto; color: var(--ink-2); }
+.section .team-company { max-width: 30em; }
+
+/* ---------- book a demo ---------- */
+.demo { border-top: 1px solid var(--stone-3); }
+.demo-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-2); row-gap: var(--s-3);
+  align-items: start;
+}
+.demo-copy { grid-column: 1 / span 6; display: grid; gap: var(--s-3); }
+.demo-figure {
+  grid-column: 7 / span 6; display: grid; gap: var(--s-1);
+  position: sticky; top: calc(var(--nav-h) + var(--s-3));
+  margin-right: calc(var(--gutter) * -1);
+}
+.demo-figure .caption { padding-right: var(--gutter); }
+.stage-demo { aspect-ratio: 11.8 / 4.86; height: auto; }
+/* beside the form the drawing fills the form column's height (main.js fits it by height) */
+@media (min-width: 961px) {
+  .demo-figure { align-self: stretch; grid-template-rows: minmax(0, 1fr) auto; }
+  .stage-demo { aspect-ratio: auto; min-height: 18rem; }
+  .stage-demo > svg { overflow: hidden; }
+}
+.demo-form {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-2); row-gap: var(--s-2);
+  max-width: 40em;
+}
+.field { display: grid; gap: 0.4rem; }
+.field label { font-size: 0.9375rem; color: var(--ink-2); }
+.field input, .field select {
+  width: 100%; min-height: 3.25rem; padding: 0 0.875rem;
+  font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--ink-2); border-radius: 2px;
+  appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 1.3rem) 50%, calc(100% - 0.9rem) 50%;
+  background-size: 0.4rem 0.4rem; background-repeat: no-repeat;
+  padding-right: 2.5rem;
+}
+/* focus scrolls the field below the nav (scroll-padding) and its label with it */
+.field input, .field select { scroll-margin-top: calc(0.9375rem * 1.5 + 0.4rem + 0.5rem); }
+.field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
+.form-foot { grid-column: 1 / -1; padding-top: var(--s-1); }
+.demo-sent {
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.5rem); font-weight: 500; font-stretch: 96%;
+  line-height: 1.15; letter-spacing: -0.015em;
+  padding: var(--s-3) 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+.demo-sent:focus { outline: none; }
+.demo-sent:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.demo-fallback { margin-top: calc(var(--s-1) * -1); }
+[hidden] { display: none !important; }
+
+/* ---------- footer ---------- */
+.footer {
+  padding: var(--s-4) var(--gutter) var(--s-3);
+  border-top: 1px solid var(--stone-3);
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--s-2); row-gap: var(--s-3); align-items: start;
+}
+.footer-wordmark { grid-column: 1 / span 4; margin-top: -0.5rem; }
+.footer-contact { grid-column: 5 / span 4; display: grid; gap: 0.25rem; }
+.footer-contact p { margin: 0; }
+.footer-mail { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--ink-2); }
+.footer-links { grid-column: 9 / span 4; display: grid; justify-items: start; margin-top: -0.6rem; }
+.footer-links a {
+  display: inline-flex; align-items: center; min-height: 44px; min-width: 44px;
+  text-decoration: none; color: var(--ink-2);
+  transition: color 150ms var(--ease);
+}
+.footer-links a:hover { color: var(--ink); }
+.footer-fiction {
+  margin-top: var(--s-4); padding-top: var(--s-2); border-top: 1px solid var(--stone-3);
+  font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; color: var(--ink-2);
+}
+
+/* On court from 1700 px: the two clubs side by side, the map beside them, so the map is not
+   left across an empty middle once the paragraphs reach their measure */
+@media (min-width: 1700px) {
+  .pilots-grid {
+    grid-template-columns: minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, 30em) minmax(var(--s-3), 1fr) calc(82svh * 352 / 690);
+    grid-template-rows: auto 1fr;   /* the tall map's extra height goes below the clubs */
+    column-gap: 0;
+  }
+  .pilots-copy { display: contents; }
+  .pilots-copy > .h2 { grid-column: 1 / span 3; grid-row: 1; }
+  .pilots-copy > .club:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+  .pilots-copy > .club:nth-of-type(2) { grid-column: 3; grid-row: 2; }
+  .map { grid-column: 5; grid-row: 1 / span 2; align-self: start; }
+}
+/* ---------- wide screens (2200 px and up): the text keeps its measure, so the pictures and
+   extra columns take the width; the gaps are flexible tracks and grow in step, never as one
+   empty middle (craft.md checklist line 10). No container, so no edge bands. ---------- */
+@media (min-width: 2200px) {
+  /* first screen: title takes the extra width, body and button sit beside it */
+  .hero-copy { grid-template-columns: minmax(0, auto) minmax(0, 30em) auto; column-gap: var(--s-4); justify-content: space-between; }
+  .hero-title { grid-column: 1; max-width: 9.2em; }
+  .hero-body { grid-column: 2; }
+  .hero-button { grid-column: 3; }
+
+  /* Safe on a busy court: the plan's caption becomes a column beside the plan */
+  .safety-grid {
+    grid-template-columns: minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, calc(86svh * 12.5 / 13.6)) minmax(var(--s-3), 1fr) minmax(0, 20em);
+    column-gap: 0; align-items: start;
+  }
+  .safety-copy { grid-column: 1; }
+  .safety-figure { grid-column: 3 / span 3; grid-template-columns: subgrid; align-items: end; }
+  .safety-figure > .stage { grid-column: 1; }
+  .safety-figure > .caption { grid-column: 3; align-self: start; }
+
+  /* Book a demo: the form keeps its width, the drawing takes the rest */
+  .demo-grid { grid-template-columns: minmax(0, 40em) minmax(0, 1fr); column-gap: var(--s-4); }
+  .demo-copy { grid-column: 1; }
+  .demo-figure { grid-column: 2; }
+}
+/* ultrawide (3000 px and up): the headings of On court and Safety take a column of their own */
+@media (min-width: 3000px) {
+  .pilots-grid {
+    grid-template-columns: minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, 30em) minmax(var(--s-3), 1fr) calc(82svh * 352 / 690);
+  }
+  .pilots-copy > .h2 { grid-column: 1; grid-row: 1; }
+  .pilots-copy > .club:nth-of-type(1) { grid-column: 3; grid-row: 1; }
+  .pilots-copy > .club:nth-of-type(2) { grid-column: 5; grid-row: 1; }
+  .map { grid-column: 7; grid-row: 1; }
+
+  .safety-grid {
+    grid-template-columns: minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, 30em) minmax(var(--s-3), 1fr) minmax(0, calc(86svh * 12.5 / 13.6)) minmax(var(--s-3), 1fr) minmax(0, 20em);
+  }
+  .safety-copy { grid-column: 1 / span 3; grid-template-columns: subgrid; align-content: start; }
+  .safety-copy > .h2 { grid-column: 1; grid-row: 1 / span 2; }
+  .safety-copy > .safety-body { grid-column: 3; grid-row: 1; }
+  .safety-copy > .safety-setup { grid-column: 3; grid-row: 2; }
+  .safety-figure { grid-column: 5 / span 3; }
+  /* one line: the title has the width for it here */
+  .hero-title { max-width: none; }
+}
+
+/* ---------- 404 ---------- */
+.page-404 .nav { grid-template-columns: 1fr auto; }
+.page-404 .nav .nav-demo { grid-column: 2; display: inline-flex; }
+.missing {
+  min-height: calc(100svh - 8rem);
+  display: grid; align-content: end; justify-items: start; gap: var(--s-3);
+  padding: calc(var(--nav-h) + var(--s-5)) var(--gutter) var(--s-4);
+}
+.missing .hero-title { grid-column: auto; max-width: 12em; }
+.missing-body { max-width: 34em; }
+.page-404 .footer-fiction { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 960px) {
+  .nav { grid-template-columns: 1fr auto auto; column-gap: 0.375rem; }
+  .nav-menu { display: inline-grid; grid-column: 2; grid-row: 1; }
+  .nav .nav-demo { grid-column: 3; grid-row: 1; }
+  /* before main.js runs the button could not open anything: it is not shown (the footer
+     carries the same links) */
+  html:not(.js) .nav-menu { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0;
+    padding: var(--s-1) var(--gutter) var(--s-2);
+    background: var(--stone); border-bottom: 1px solid var(--stone-3);
+  }
+  .nav[data-open="true"] .nav-links { display: flex; }
+  .nav-links a {
+    justify-content: flex-start;
+    min-height: 3.25rem; font-size: 1.25rem; color: var(--ink);
+    border-top: 1px solid var(--stone-3);
+  }
+  .nav-links a:first-child { border-top: 0; }
+  .hero-copy { grid-template-columns: 1fr auto; row-gap: var(--s-2); }
+  .hero-title { grid-column: 1 / -1; }
+  .hero-body { grid-column: 1 / -1; }
+  .hero-button { grid-column: 1 / -1; justify-self: start; }
+  .plays-head .h2, .plays-body { grid-column: 1 / -1; }
+  .plays-head { row-gap: var(--s-2); }
+  .glass-head .h2, .glass-body { grid-column: 1 / -1; }
+  .glass-head { row-gap: var(--s-1); }
+  .gnum { grid-column: 1 / -1; justify-self: start; }
+  .gnum-step { display: flex; align-items: baseline; justify-content: flex-start; gap: 0.6em; }
+  .gnum-value { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.5rem); }
+  .gnum-unit { margin-top: 0; }
+  .robot-foot { row-gap: var(--s-3); }
+  .grip { grid-column: 1 / -1; }
+  .modes-fourth, .modes-list { grid-column: 1 / -1; }
+  .modes-list { grid-template-columns: 1fr 1fr; column-gap: var(--s-3); padding-top: 0; }
+  .modes-close { grid-column: 1 / -1; }
+  .safety-copy, .safety-figure { grid-column: 1 / -1; }
+  .stage-safe { max-height: none; }
+  .clubs-head .h2, .clubs-body { grid-column: 1 / -1; }
+  .pilots-copy { grid-column: 1 / -1; }
+  .map { grid-column: 1 / -1; justify-self: start; width: min(100%, 19rem); }
+  .person-name, .person p { grid-column: 1 / -1; }
+  .person { row-gap: 0.5rem; }
+  .demo-copy, .demo-figure { grid-column: 1 / -1; }
+  .demo-figure { position: relative; top: auto; margin: 0 calc(var(--gutter) * -1); }
+  .demo-figure .caption { padding: 0 var(--gutter); }
+}
+/* below ~1000 px the robot sheet shows the front view with short labels; the full callouts list below it */
+@media (max-width: 1100px) {
+  .robot-notes {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: var(--s-3); row-gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+  .robot-notes li { display: grid; gap: 0.25rem; align-content: start; padding-top: var(--s-1); border-top: 1px solid var(--graphite-3); color: var(--stone); }
+  .robot-note-key { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--stone); font-weight: 500; }
+  .robot-note-aside { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--stone-dim); }
+  .stage-robot { height: clamp(26rem, 70vw, 40rem); }
+}
+@media (max-width: 720px) {
+  /* phones: the bar keeps its own ground, so the drawing never runs under the wordmark */
+  .nav { background: var(--stone); border-bottom-color: var(--stone-3); }
+  .footer-wordmark, .footer-contact, .footer-links { grid-column: 1 / -1; }
+  .footer-grid { row-gap: var(--s-2); }
+  .footer-links { margin-top: 0; }
+  .plays-pair { grid-template-columns: 1fr; row-gap: var(--s-3); }
+  .hero { min-height: max(100svh, 44rem); }
+  .modes-list { grid-template-columns: 1fr; row-gap: var(--s-3); }
+  .figure-item:first-child, .figure-item:last-child { grid-column: 1 / -1; }
+  .booking-row { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto; }
+  .booking-bar { grid-area: 1 / 1 / 2 / 4; border-right: 1px solid var(--ink); border-bottom: 0; border-radius: 2px 2px 0 0; }
+  .booking-p4 { grid-area: 2 / 1 / 3 / 4; border-radius: 0 0 2px 2px; }
+  .booking-cell { padding: var(--s-1) 0.75rem; }
+  .booking-addon { grid-row: 2; grid-column: 1 / 4 !important; }
+  .steps-strip { grid-template-columns: 1fr; row-gap: var(--s-4); }
+  .step > .h3, .step > p { padding-right: 0; }
+  .stage-step { height: 9.5rem; }
+  .step-1 .stage-step { height: 13rem; }
+  .demo-form { grid-template-columns: 1fr; }
+  .stage-grip { height: clamp(16rem, 70vw, 22rem); }
+}
+/* Off the glass, captions under the drawing (.caps-stacked): on phones, and wherever main.js
+   measures that the captions placed by their moments would touch each other, a label or the
+   sheet's edge (721 to about 1100 px with motion). With motion the current caption sits in a
+   slot under the drawing. */
+html.motion:not(.glass-still) .glass.caps-stacked .glass-stage-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+html.motion:not(.glass-still) .glass.caps-stacked .stage-glass { position: relative; inset: auto; min-height: 9rem; }
+html.motion:not(.glass-still) .glass.caps-stacked .glass-captions { position: relative; inset: auto; min-height: 7.5em; padding: var(--s-1) var(--gutter) 0; }
+html.motion:not(.glass-still) .glass.caps-stacked .gcap { position: absolute; left: var(--gutter) !important; right: var(--gutter); top: var(--s-1) !important; width: auto; max-width: 40em; }
+html.motion:not(.glass-still) .glass.caps-stacked .gcap.is-on:not(.is-current) { opacity: 0; }
+@media (max-width: 420px) {
+  .wordmark { font-size: 1rem; }
+  .button-small { padding: 0 0.9rem; }
+}
+/* short phones: the pinned sheet keeps its caption slot on screen */
+@media (max-width: 720px) and (max-height: 700px) {
+  .glass-pin { padding-top: calc(var(--nav-h) + var(--s-1)); padding-bottom: var(--s-1); }
+  .glass-head { row-gap: 0.25rem; }
+  .gnum-value { font-size: 1.875rem; }
+}
+/* narrowest phones: the wordmark shows its mark only, so the bar keeps its
+   "Book a demo" in view on the first screen (gate 3 finding 1) */
+@media (max-width: 359px) {
+  .nav { column-gap: 0.25rem; }
+  .nav .wordmark { min-width: 44px; justify-content: flex-start; }
+  .nav .wordmark span { display: none; }
+  .nav .wordmark-mark { width: 1.6rem; height: 1.6rem; }
+  .nav .button-small { padding: 0 0.8rem; }
+}
+
+/* ---------- end state by default: without html.motion (JS off, reduced motion,
+   or ?still for full-page captures) the pinned section shows its whole point at
+   once, with no pin. main.js adds html.motion only when it runs and motion is on. ---------- */
+:is(html:not(.motion), html.glass-still) .glass { height: auto; }
+:is(html:not(.motion), html.glass-still) .glass-pin { position: relative; height: auto; min-height: 0; }
+:is(html:not(.motion), html.glass-still) .glass-stage-wrap { height: min(70svh, 44rem); }
+:is(html:not(.motion), html.glass-still) :is(.gcap, .gcap.is-on:not(.is-current)) { opacity: 1; transform: none; transition: none; color: var(--stone-dim); }
+/* the step numeral: all four in one row, in step order */
+:is(html:not(.motion), html.glass-still) .gnum { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; column-gap: var(--s-3); row-gap: var(--s-1); margin-top: var(--s-2); }
+:is(html:not(.motion), html.glass-still) .gnum-step { opacity: 1; transition: none; display: flex; align-items: baseline; gap: 0.5em; }
+:is(html:not(.motion), html.glass-still) .gnum-value { font-size: clamp(2rem, 1rem + 2.6vw, 4rem); }
+:is(html:not(.motion), html.glass-still) .gnum-unit { margin-top: 0; }
+/* the still with captions under the drawing: all four in a grid, in step order */
+:is(html:not(.motion), html.glass-still) .glass.caps-stacked .glass-stage-wrap { height: auto; }
+:is(html:not(.motion), html.glass-still) .glass.caps-stacked .stage-glass { position: relative; inset: auto; height: clamp(11rem, 34vw, 24rem); min-height: 0; }
+:is(html:not(.motion), html.glass-still) .glass.caps-stacked .glass-captions { position: relative; inset: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--s-2); padding: var(--s-1) var(--gutter) 0; }
+:is(html:not(.motion), html.glass-still) .glass.caps-stacked .gcap { position: static; width: auto; max-width: none; }
+
+/* JS off: the drawings are built by drawing.js, so the copy they would carry is laid
+   out as plain text instead (Off the glass captions, the robot's callouts) */
+html:not(.js) .glass-stage-wrap { height: auto; }
+html:not(.js) .stage-glass { display: none; }
+html:not(.js) .glass-captions { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s-2); padding: 0 var(--gutter); margin: 0; }
+html:not(.js) .gcap { position: static; width: auto; }
+html:not(.js) .robot-notes {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); column-gap: var(--s-3); row-gap: var(--s-2);
+}
+html:not(.js) .robot-notes li { display: grid; gap: 0.25rem; align-content: start; padding-top: var(--s-1); border-top: 1px solid var(--graphite-3); color: var(--stone); }
+html:not(.js) .robot-note-key { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--stone); font-weight: 500; }
+html:not(.js) .robot-note-aside { font-family: var(--font-mono); font-size: var(--t-caption); color: var(--stone-dim); }
+html:not(.js) .stage-robot { display: none; }
+
+/* ?still renders exactly what reduced motion renders, state feedback included */
+.is-still .nav, .is-still .button, .is-still .nav-links a, .is-still .footer-links a { transition: none; }
+
+/* P4's ghost in Off the glass: a 1 px dashed outline in the accent, no fill */
+svg .s-ghost { fill: none; stroke: var(--d-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+.map-mark { transform-box: fill-box; transform-origin: center; }
+
+/* ---------- scroll-entry reveals (motion.md): start states and their transitions.
+   Only under html.motion with motion allowed; data-reveal on the trigger node moves
+   armed -> play -> done. Every default above is the end state. ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The robot: each dimension line grows out of its part, 300 ms, 80 ms apart */
+  .motion .robot-sheet[data-reveal] .dim-line { stroke-dasharray: 1; }
+  .motion .robot-sheet[data-reveal="armed"] .dim-line { stroke-dashoffset: 1; }
+  .motion .robot-sheet[data-reveal="play"] .dim-line { stroke-dashoffset: 0; transition: stroke-dashoffset 300ms var(--ease); }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="1"] .dim-line { transition-delay: 80ms; }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="2"] .dim-line { transition-delay: 160ms; }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="3"] .dim-line { transition-delay: 240ms; }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="4"] .dim-line { transition-delay: 320ms; }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="5"] .dim-line { transition-delay: 400ms; }
+  .motion .robot-sheet[data-reveal="play"] .dim[data-order="6"] .dim-line { transition-delay: 480ms; }
+
+  /* Four ways to play: three players 150 ms each (0, 60, 120 ms), then P4 slides 2 m into its place */
+  .motion #plan-fourth[data-reveal="armed"] .fp-player { opacity: 0; }
+  .motion #plan-fourth[data-reveal="armed"] .fp-p4 { transform: translateX(var(--fp-from)); }
+  .motion #plan-fourth[data-reveal="play"] .fp-player { transition: opacity 150ms var(--ease); }
+  .motion #plan-fourth[data-reveal="play"] .fp-player[data-player="2"] { transition-delay: 60ms; }
+  .motion #plan-fourth[data-reveal="play"] .fp-player[data-player="3"] { transition-delay: 120ms; }
+  .motion #plan-fourth[data-reveal="play"] .fp-p4 { transition: transform 400ms var(--ease) 270ms; }
+
+  /* Safe on a busy court: start state only; main.js runs the 1600 ms timeline */
+  .motion #plan-safe[data-reveal="armed"] .lap-mask-path,
+  .motion #plan-safe[data-reveal="armed"] .stop-dim .dim-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .motion #plan-safe[data-reveal="armed"] .ring { opacity: 0; }
+  .motion #plan-safe[data-reveal="armed"] .figure { transform: translateY(var(--fig-from)); }
+
+  /* For clubs: the drawn parts of the booking row fade in, 200 ms; its text never waits */
+  .motion .booking-row[data-reveal="armed"] .booking-bar,
+  .motion .booking-row[data-reveal="armed"] .booking-p4 { opacity: 0; }
+  .motion .booking-row[data-reveal="play"] .booking-bar,
+  .motion .booking-row[data-reveal="play"] .booking-p4 { transition: opacity 200ms var(--ease); }
+
+  /* From demo to court: each step's strokes and its line segment, 250 ms, left to right */
+  .motion .steps-strip[data-reveal] .draw,
+  .motion .steps-strip[data-reveal] .steps-line-seg { stroke-dasharray: 1; }
+  .motion .steps-strip[data-reveal="armed"] .draw,
+  .motion .steps-strip[data-reveal="armed"] .steps-line-seg { stroke-dashoffset: 1; }
+  .motion .steps-strip[data-reveal="play"] .draw,
+  .motion .steps-strip[data-reveal="play"] .steps-line-seg { stroke-dashoffset: 0; transition: stroke-dashoffset 250ms var(--ease); }
+  .motion .steps-strip[data-reveal="play"] .step-art[data-step="2"] :is(.draw, .steps-line-seg) { transition-delay: 250ms; }
+  .motion .steps-strip[data-reveal="play"] .step-art[data-step="3"] :is(.draw, .steps-line-seg) { transition-delay: 500ms; }
+
+  /* On court now: three marks in date order, 200 ms each */
+  .motion .map-pilots[data-reveal="armed"] .map-mark { opacity: 0; transform: scale(0); }
+  .motion .map-pilots[data-reveal="play"] .map-mark { transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+  .motion .map-pilots[data-reveal="play"] .map-mark[data-order="1"] { transition-delay: 200ms; }
+  .motion .map-pilots[data-reveal="play"] .map-mark[data-order="2"] { transition-delay: 400ms; }
+}
+
+/* ---------- reduced motion: end states, no pin ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glass { height: auto; }
+  .glass-pin { position: relative; height: auto; min-height: 0; }
+  .glass-stage-wrap { height: min(70svh, 44rem); }
+  .gcap, .gcap.is-on:not(.is-current) { opacity: 1; transform: none; transition: none; color: var(--stone-dim); }
+  .gnum { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; column-gap: var(--s-3); row-gap: var(--s-1); margin-top: var(--s-2); }
+  .gnum-step { opacity: 1; transition: none; display: flex; align-items: baseline; gap: 0.5em; }
+  .gnum-value { font-size: clamp(2rem, 1rem + 2.6vw, 4rem); }
+  .gnum-unit { margin-top: 0; }
+  .nav, .button, .nav-links a, .footer-links a { transition: none; }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuarto P4. The fourth player for your courts. | Cuarto Robotics</title>
+  <meta name="description" content="A padel robot that moves across its half, plays the ball off the glass and keeps score.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <a class="wordmark" href="#top" aria-label="Cuarto Robotics, home">
+      <svg class="wordmark__mark" viewBox="0 0 20 20" aria-hidden="true">
+        <rect x="1" y="1" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="1" y1="10" x2="19" y2="10" stroke="currentColor" stroke-width="1.6"/>
+        <line x1="10" y1="1" x2="10" y2="19" stroke="currentColor" stroke-width="1.6"/>
+        <rect class="wordmark__four" x="10.8" y="10.8" width="7.4" height="7.4"/>
+      </svg>
+      <span>Cuarto Robotics</span>
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#robot">The robot</a>
+      <a href="#on-court">On court</a>
+      <a href="#clubs">For clubs</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="button button--ink nav__cta" href="#demo">Book a demo</a>
+  </header>
+
+  <main id="main">
+    <!-- First screen: player four -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__mark" aria-hidden="true">P4</div>
+      <svg class="hero__scene" data-hero-scene role="img"
+           aria-label="Drawing: Cuarto P4 on its half of a padel court, seen from behind the glass at the other end. A ball crosses the net, bounces, and P4 slides sideways and returns it."></svg>
+      <div class="hero__copy">
+        <div class="hero__text">
+          <h1 id="hero-title" class="hero__title"><span class="tone-1">Cuarto P4.</span> <span class="tone-2">The fourth player for your courts.</span></h1>
+          <p class="hero__body">A padel robot that moves across its half, plays the ball off the glass and keeps score. Three people book a court, P4 takes the fourth place, and the game is a full doubles match.</p>
+        </div>
+        <a class="button button--light hero__cta" href="#demo">Book a demo</a>
+      </div>
+      <p class="hero__caption mono">Cuarto P4 on a 10 x 20 m court, drawn in code to scale.</p>
+    </section>
+
+    <!-- It plays back -->
+    <section class="plays" id="plays-back" aria-labelledby="plays-title" data-reveal>
+      <h2 id="plays-title" class="visually-hidden">A ball machine feeds. P4 plays back.</h2>
+      <div class="plays__grid">
+        <figure class="plays__col plays__col--machine">
+          <p class="plays__head tone-2" aria-hidden="true">A ball machine feeds.</p>
+          <svg class="plan" data-plan="machine" viewBox="-0.7 -2.4 11.4 13.7" role="img"
+               aria-label="Plan of a 10 by 10 metre half court. A ball machine stands at one fixed point near the back and a fan of feed lines leaves it toward the net."></svg>
+          <figcaption class="mono plays__cap">Ball machine: one origin.</figcaption>
+        </figure>
+        <figure class="plays__col plays__col--p4">
+          <p class="plays__head tone-1" aria-hidden="true">P4 plays back.</p>
+          <svg class="plan" data-plan="p4" viewBox="-0.7 -2.4 11.4 13.7" role="img"
+               aria-label="Plan of the same half court. Cuarto P4's track runs across the half, and each return leaves from the point where the ball was met."></svg>
+          <figcaption class="mono plays__cap">Cuarto P4: the ball is met wherever it is.</figcaption>
+        </figure>
+      </div>
+      <p class="plays__body">A ball machine sends balls from one spot. Cuarto P4 moves, reads your shot and returns it, so every point is a real exchange that can be won or lost. It plays at 12 levels, from a first session to regional competition, and the coach or player can change the level between points.</p>
+    </section>
+
+    <!-- Off the glass -->
+    <section class="glass" id="off-the-glass" aria-labelledby="glass-title">
+      <div class="glass__intro">
+        <h2 id="glass-title" class="glass__title">It reads the glass.</h2>
+        <p class="glass__body">Cuarto P4 predicts where the ball will go after it bounces off the back or side glass, and plays it after the rebound, the way a padel player does.</p>
+      </div>
+      <div class="glass__track" data-glass>
+        <div class="glass__stage">
+          <div class="glass__figure" aria-hidden="true">
+            <span class="glass__num" data-glass-num>240</span>
+            <span class="glass__unit mono" data-glass-unit>frames per second</span>
+          </div>
+          <svg class="elev" data-elev role="img"
+               aria-label="Side elevation of a padel court to scale: 3 m glass with 1 m of fence above at each end, net 0.88 m at its centre, service line 6.95 m from the net. A ball is struck on the far side, bounces on P4's half, strikes the back glass, and P4 returns it after the rebound. A dashed line shows P4's predicted path off the glass before the ball reaches it."></svg>
+        </div>
+        <ol class="glass__steps">
+          <li class="step" data-step="1">
+            <span class="step__label mono">Contact</span>
+            <p>Two stereo camera pairs in the head run at 240 frames per second, with two clip-on cameras on the back fence at the far end of the court.</p>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step__label mono">Bounce</span>
+            <p>The return is decided within 160 milliseconds of your contact.</p>
+          </li>
+          <li class="step" data-step="3">
+            <span class="step__label mono">Glass</span>
+            <p>The glass is 3 m high, with 1 m of fence above it. A ball that bounces and then hits the glass stays in play and must be returned before its second bounce.</p>
+          </li>
+          <li class="step" data-step="4">
+            <span class="step__label mono">Return</span>
+            <p>Contact anywhere from 0.15 m to 2.70 m, so low balls off the glass and overheads are both in reach.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Remaining storyboard screens are outside this direction study. -->
+    <section class="later" id="demo" aria-label="Sections not built in this study">
+      <span id="robot"></span><span id="on-court"></span><span id="clubs"></span><span id="team"></span>
+      <p class="mono later__note">Direction study ends here. The robot · Four ways to play · Safe on a busy court · For clubs · From demo to court · On court now · Team · Book a demo follow in the build.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <span class="wordmark wordmark--footer">
+        <svg class="wordmark__mark" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="1" y1="10" x2="19" y2="10" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="10" y1="1" x2="10" y2="19" stroke="currentColor" stroke-width="1.6"/>
+          <rect class="wordmark__four" x="10.8" y="10.8" width="7.4" height="7.4"/>
+        </svg>
+        <span>Cuarto Robotics</span>
+      </span>
+      <span class="mono">Valencia, Spain</span>
+      <span class="mono">demo@cuartorobotics.com</span>
+    </div>
+    <p class="footer__fiction">Cuarto Robotics is a fictional company. This site is a design study; the robot, the people and the clubs are invented.</p>
+  </footer>
+
+  <script src="scene.js" defer></script>
+</body>
+</html>

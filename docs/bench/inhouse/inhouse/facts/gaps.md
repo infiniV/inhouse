@@ -1,0 +1,8 @@
+- In Rally mode Cuarto P4 trades groundstrokes and volleys with one player from the baseline and keeps the rally going for as long as the player does, returning every ball in play at the level the player has set. | invented
+- In Drill mode a coach sets a pattern, such as crosscourt backhands, bandeja and vibora feeds, or lobs to the glass, and Cuarto P4 repeats it at the chosen level and pace without tiring, with the coach free to step in and change the level between balls. | invented
+- A member adds Cuarto P4 to a court booking for 8 euros per player per hour, a price the club sets itself; the club keeps the add-on revenue and Cuarto Robotics takes no share of court fees. | invented
+- In Pista Norte's first 6 months with Cuarto P4, 38% of Cuarto P4 bookings were made in weekday hours before 5 pm, slots the club described as its quietest. | invented
+- At Pista Norte, 22 of the 31 members who played Cuarto P4 in its first month came back to book it again within 30 days. | invented
+- At Glasshouse Padel, Cuarto P4 filled 14 weekday daytime slots a week in its first 8 weeks of pilot, in hours that previously went mostly unbooked. | invented
+- Pista Norte's pilot contact is club manager Marta Segura, and Glasshouse Padel's pilot contact is head coach Daniel Whitcombe. | invented
+- For a demo the club provides one court for 3 hours, one standard 230 V socket within 10 m of that court for the charging dock, and one staff member present to open the court and welcome members. | invented

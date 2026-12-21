@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cx cx-booking" viewBox="0 0 1100 240" width="1100" height="240" role="img" aria-labelledby="cx-booking-t cx-booking-d"><title id="cx-booking-t">Drawing of a weekday-morning court booking with Cuarto P4 added</title><desc id="cx-booking-d">A drawn booking row: weekday morning, one court, three players plus Cuarto P4, and the Cuarto P4 add-on at 8 euros per player per hour switched on. Clubs add P4 through the booking system they already use; the club sets the price and keeps it. A drawing, not a screenshot of a real system.</desc><style>
+.cx .p4-a{fill:var(--d-p4, var(--paper, #f8f5f1))}.cx .p4-b{fill:var(--d-p4-2, var(--stone-3, #d2cbc1))}.cx .p4-dark{fill:var(--d-p4-line, var(--ink, #221d19))}
+.cx .p4-ol{stroke:var(--d-p4-line, var(--ink, #221d19));stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.cx .p4-ol-thin{stroke:var(--d-p4-line, var(--ink, #221d19));stroke-width:.9}
+.cx .p4-ol:not(.p4-a):not(.p4-b),.cx .p4-ol-thin:not(.p4-a):not(.p4-b){fill:none}
+.cx .ol{fill:none;stroke:var(--d-ink, var(--ink, #221d19));stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.cx .ol-thin{fill:none;stroke:var(--d-ink, var(--ink, #221d19));stroke-width:.75}
+.cx .hair{fill:none;stroke:var(--d-line, var(--line, #918b85));stroke-width:.75}
+.cx .dim{fill:none;stroke:var(--d-soft, var(--ink-2, #645e58));stroke-width:.75}
+.cx .dim-tick{fill:none;stroke:var(--d-soft, var(--ink-2, #645e58));stroke-width:1.25}
+.cx .dim-text,.cx .t{fill:var(--d-soft, var(--ink-2, #645e58));font-family:var(--font-mono, "IBM Plex Mono", ui-monospace, Menlo, monospace);font-size:12px;letter-spacing:.01em;paint-order:stroke;stroke:var(--d-ground, var(--stone, #efeae3));stroke-width:5px;stroke-linejoin:round}
+.cx .dim-text-lg,.cx .t-lg{font-size:13px;fill:var(--d-ink, var(--ink, #221d19))}
+.cx .t-title{fill:var(--d-ink, var(--ink, #221d19));font-family:var(--font-mono, "IBM Plex Mono", ui-monospace, Menlo, monospace);font-size:14px;font-weight:500}
+.cx .t-note{fill:var(--d-soft, var(--ink-2, #645e58));font-family:var(--font-mono, "IBM Plex Mono", ui-monospace, Menlo, monospace);font-size:12px}
+.cx .f-body{fill:var(--d-body, var(--stone-2, #e3ddd5))}.cx .f-body-2{fill:var(--d-body-2, var(--stone-3, #d2cbc1))}.cx .f-dark{fill:var(--d-dark, var(--ink, #221d19))}.cx .f-ink{fill:var(--d-ink, var(--ink, #221d19))}
+.cx .f-ground{fill:var(--d-ground, var(--stone, #efeae3))}.cx .f-glass{fill:var(--d-glass, var(--stone-2, #e3ddd5))}.cx .f-court{fill:var(--d-court, var(--court, #597c69))}.cx .f-accent{fill:var(--d-accent, var(--accent, #d15227))}.cx .f-hi{fill:var(--d-hi, var(--paper, #f8f5f1))}
+.cx .f-tint{fill:var(--d-accent, var(--accent, #d15227));fill-opacity:.14}
+.cx .s-court-line{fill:none;stroke:var(--d-court-line, var(--paper, #f8f5f1))}
+.cx .s-court{fill:none;stroke:var(--d-court, var(--court, #597c69))}
+.cx .s-accent{fill:none;stroke:var(--d-accent, var(--accent, #d15227));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx .s-accent-thin{fill:none;stroke:var(--d-accent, var(--accent, #d15227));stroke-width:1.25;stroke-linecap:round}
+.cx .s-accent-dash{fill:none;stroke:var(--d-accent, var(--accent, #d15227));stroke-width:1.75;stroke-dasharray:6 5;stroke-linecap:round}
+.cx .s-ink-dash{fill:none;stroke:var(--d-soft, var(--ink-2, #645e58));stroke-width:1;stroke-dasharray:3 4}
+.cx .s-soft{fill:none;stroke:var(--d-soft, var(--ink-2, #645e58));stroke-width:.75}
+.cx .s-glass{fill:none;stroke:var(--d-glass, var(--stone-2, #e3ddd5))}
+.cx .k{stroke:var(--d-ink, var(--ink, #221d19));stroke-width:.9}
+.cx .t-on{fill:var(--d-court-line, var(--paper, #f8f5f1));font-family:var(--font-mono, "IBM Plex Mono", ui-monospace, Menlo, monospace);font-size:12px}
+</style><text x="24" y="36" class="t-title" text-anchor="start" dominant-baseline="middle">A court booking with Cuarto P4 added</text><text x="24" y="56" class="t-note" text-anchor="start" dominant-baseline="middle">Members add P4 through the club's own booking system.</text><rect x="24" y="78" width="1052" height="92" rx="2" class="f-hi ol"/><text x="42" y="108" class="t" text-anchor="start" dominant-baseline="middle">When</text><text x="42" y="136" class="t t-lg" text-anchor="start" dominant-baseline="middle">Weekday, morning</text><line x1="210" y1="92" x2="210" y2="156" class="hair"/><text x="228" y="108" class="t" text-anchor="start" dominant-baseline="middle">Booking</text><text x="228" y="136" class="t t-lg" text-anchor="start" dominant-baseline="middle">1 court</text><line x1="420" y1="92" x2="420" y2="156" class="hair"/><text x="438" y="108" class="t" text-anchor="start" dominant-baseline="middle">Players</text><text x="438" y="136" class="t t-lg" text-anchor="start" dominant-baseline="middle">3 + Cuarto P4</text><line x1="640" y1="92" x2="640" y2="156" class="hair"/><text x="658" y="108" class="t" text-anchor="start" dominant-baseline="middle">Add-on: Cuarto P4</text><text x="658" y="136" class="t t-lg" text-anchor="start" dominant-baseline="middle">8 euros per player per hour</text><rect x="990" y="110" width="56" height="28" rx="14" class="f-accent"/><circle cx="1032" cy="124" r="10" class="f-hi"/><text x="1018" y="192" class="t" text-anchor="middle" dominant-baseline="middle">added</text><text x="24" y="220" class="t-note" text-anchor="start" dominant-baseline="middle">Drawing of a booking, not a real booking system. The club sets the add-on price and keeps it.</text></svg>

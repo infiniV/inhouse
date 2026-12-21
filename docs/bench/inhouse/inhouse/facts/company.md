@@ -1,0 +1,41 @@
+# Company (invented: goal.md says Fictional: yes)
+
+- The company is called Cuarto Robotics, from the Spanish for "fourth", because its robot takes the fourth place in a doubles match. | invented
+- Cuarto Robotics was founded in 2023 and is based in Valencia, Spain, with a test hall holding two full-size padel courts. | invented
+- Cuarto Robotics has 31 employees. | invented
+- The robot is called Cuarto P4, where P4 stands for "player four". | invented
+- Cuarto P4 is a racket-holding robot on a wheeled base: a low drive base, a telescoping mast and one arm that holds a standard padel racket. | invented
+- Cuarto P4 moves on four omnidirectional wheels with turf treads made for sand-filled artificial grass, so it can step sideways, back and forward across its half of the 10 x 20 m court. | invented
+- Cuarto P4 reaches 4.2 m/s on court and covers its full 10 x 10 m half without leaving the playing surface. | invented
+- Cuarto P4 stands 1.78 m tall, its mast extends for overheads, and it can strike the ball at any contact height from 0.15 m to 2.70 m. | invented
+- Cuarto P4 has a base footprint of 0.68 x 0.68 m and weighs 61 kg with both batteries fitted. | invented
+- Cuarto P4 sees with two stereo camera pairs in its head running at 240 frames per second, plus two clip-on cameras fixed to the back fence at the far end of the court. | invented
+- Cuarto P4 predicts where the ball will go after it bounces off the back or side glass, and plays it after the rebound, the way a padel player does. | invented
+- Cuarto P4 decides its return within 160 milliseconds of the opponent's contact. | invented
+- Cuarto P4 hits the ball between 20 and 105 km/h: groundstrokes and volleys up to 85 km/h, smashes up to 105 km/h. | invented
+- Cuarto P4 plays at 12 levels, from a first session to regional competition, and the coach or player can change the level between points. | invented
+- Cuarto P4 has four modes: Rally, Drill, Match and Fourth Player. | invented
+- In Match mode Cuarto P4 serves underhand at waist height after bouncing the ball, plays out full points and keeps score, including the golden point. | invented
+- In Fourth Player mode Cuarto P4 joins a doubles match as the missing partner, so three people can book a court and still play a full game. | invented
+- Cuarto P4 runs on two hot-swap battery packs, each good for 3 hours of play, for 6 hours in total; a pack recharges in 90 minutes. | invented
+- Cuarto P4 carries 24 balls in its base and collects loose balls from the floor between points. | invented
+- Cuarto P4 holds any regulation padel racket in a quick-release grip, and a racket change takes 30 seconds. | invented
+- A ring of short-range lidar stops Cuarto P4 within 0.3 m if a person comes within 1.5 m of it, and it never crosses the net. | invented
+- Setting up Cuarto P4 on a new court takes 15 minutes, including a 4-minute calibration lap in which it rolls the court perimeter and maps the glass. | invented
+- A ball machine feeds balls from one spot; Cuarto P4 moves, reads your shot and sends the ball back, so every point is a real exchange that can be won or lost. | invented
+- After each session Cuarto P4 sends the player a short report of shots played, rally lengths and the shots that won or lost points. | invented
+- Clubs lease Cuarto P4 for 1,450 euros a month on a 36-month term, or buy it outright for 39,000 euros. | invented
+- The lease covers service, software updates, a spare battery pack, the charging dock and next-working-day on-site repair. | invented
+- A demo is free: a Cuarto technician brings a P4 to the club and runs it on one of the club's courts for 3 hours, with open slots for members to play it. | invented
+- A demo is scheduled within 10 working days of the request. | invented
+- From a signed lease to a robot playing on the club's court takes 3 weeks, including 2 hours of training for the club's coaches and desk staff. | invented
+- Clubs book Cuarto P4 as an add-on to a court booking, through the club's existing booking system. | invented
+- Cuarto Robotics runs demos in Spain, Portugal and the United Kingdom. | invented
+- Lucía Ferrer is co-founder and CEO; she was head coach of a 12-court padel academy in Valencia for 11 years. | invented
+- Tomás Iriarte is co-founder and CTO; he spent eight years building ball-tracking camera systems for televised racket sports. | invented
+- Maren Holt is head of hardware; she designed drive bases for warehouse robots for a decade before joining in 2023. | invented
+- Jordi Pastor is head of clubs; he ran operations for a group of five padel clubs on the Spanish east coast. | invented
+- Pista Norte, an 8-court club in Castellón, was the first pilot club and has had a Cuarto P4 on court since March 2025. | invented
+- Glasshouse Padel, a 6-court indoor club in Leeds, began its pilot with Cuarto P4 in September 2025. | invented
+- Demo requests go to demo@cuartorobotics.com; the site uses a demo-booking form that falls back to that address by mailto. | invented
+- The site's fictional line reads: "Cuarto Robotics is a fictional company. This site is a design study; the robot, the people and the clubs are invented." | invented

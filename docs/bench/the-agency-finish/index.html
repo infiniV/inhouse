@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuarto, the robot that plays padel as your fourth | Rebote</title>
+<meta name="description" content="Cuarto is a robot that plays padel as your fourth on any standard court. From €9 an hour at 86 clubs in 7 countries, or lease one for your club.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="canonical" href="https://rebote.robotics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rebote Robotics">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://rebote.robotics/">
+<meta property="og:title" content="Cuarto by Rebote Robotics: never short a fourth">
+<meta property="og:description" content="A robot that plays padel as a real fourth player on any standard court. Playing at 86 clubs in 7 countries.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cuarto by Rebote Robotics: never short a fourth">
+<meta name="twitter:description" content="A robot that plays padel as a real fourth player on any standard court.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23D4F53C'/%3E%3Cpath d='M2.6 5.5c3.2 2.4 3.2 6.6 0 9M17.4 5.5c-3.2 2.4-3.2 6.6 0 9' fill='none' stroke='%230A0B0D' stroke-width='1.5'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var d = document.documentElement, t;
+    d.classList.add('js');
+    try { t = localStorage.getItem('rebote-theme'); } catch (e) {}
+    d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:block))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--font-mono:"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;--spacing:.25rem;--font-weight-medium:500;--font-weight-semibold:600;--tracking-normal:0em;--radius-md:.375rem;--radius-xl:.75rem;--radius-2xl:1rem;--default-font-family:Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;--default-mono-font-family:"Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}html{background:var(--bg);scroll-padding-top:80px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}body{background:var(--bg);color:var(--fg);font-family:var(--font-sans);letter-spacing:-.005em;font-feature-settings:"ss01", "cv11";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizelegibility;font-size:16px;line-height:1.6}h1,h2,h3{text-wrap:balance}p,li,blockquote{text-wrap:pretty}::selection{background:var(--accent)}@supports (color:color-mix(in lab, red, red)){::selection{background:color-mix(in srgb, var(--accent) 45%, transparent)}}::selection{color:var(--fg)}:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}a{color:inherit;text-decoration:none}[tabindex="-1"]:focus{outline:none}.theme-anim,.theme-anim *{transition:background-color var(--t-med), color var(--t-med), border-color var(--t-med), fill var(--t-med), stroke var(--t-med)!important}}@layer components{.wrap{width:100%;max-width:1264px;margin-inline:auto;padding-inline:20px}@media (min-width:640px){.wrap{padding-inline:24px}}@media (min-width:1024px){.wrap{padding-inline:32px}}.section-y{padding-block:72px}@media (min-width:640px){.section-y{padding-block:96px}}@media (min-width:1024px){.section-y{padding-block:128px}}.t-h1{font-size:var(--fs-h1);letter-spacing:-.045em;font-weight:600;line-height:1}.t-h2{font-size:var(--fs-h2);letter-spacing:-.035em;font-weight:600;line-height:1.08}.t-h3{font-size:var(--fs-h3);letter-spacing:-.015em;font-weight:600;line-height:1.3}.t-lede{font-size:var(--fs-lede);letter-spacing:-.01em;color:var(--fg-2);line-height:1.55}.t-price{letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-size:clamp(40px,4vw,48px);font-weight:600;line-height:1}.t-stat{letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-size:clamp(28px,3vw,36px);font-weight:500;line-height:1.1}.t-quote-lg{letter-spacing:-.02em;font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.4}.t-mono{font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;font-size:12px;font-weight:500;line-height:1.4}.t-data{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:13px;line-height:1.4}.tnum{font-variant-numeric:tabular-nums}.highlight{background:linear-gradient(transparent 66%, var(--accent) 66% 88%, transparent 88%)}@supports (color:color-mix(in lab, red, red)){.highlight{background:linear-gradient(transparent 66%, color-mix(in srgb, var(--accent) 32%, transparent) 66% 88%, transparent 88%)}}.highlight{-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.04em}.skip-link{z-index:100;background:var(--btn-primary-bg);color:var(--btn-primary-fg);transition:top var(--t-fast);border-radius:8px;padding:10px 14px;font-size:14px;font-weight:500;position:absolute;top:-48px;left:12px}.skip-link:focus{top:12px}.site-nav{z-index:50;background:var(--bg);position:sticky;top:0}@supports (color:color-mix(in lab, red, red)){.site-nav{background:color-mix(in srgb, var(--bg) 72%, transparent)}}.site-nav{-webkit-backdrop-filter:saturate(140%)blur(12px);backdrop-filter:saturate(140%)blur(12px);transition:border-color var(--t-fast);border-bottom:1px solid #0000}.site-nav.is-scrolled,.site-nav.menu-open{border-bottom-color:var(--line)}.nav-link{color:var(--fg-2);transition:color var(--t-fast);font-size:14px;font-weight:500}.nav-link:hover{color:var(--fg)}.icon-btn{width:32px;height:32px;color:var(--fg-2);transition:background-color var(--t-fast), color var(--t-fast);border-radius:6px;place-items:center;display:inline-grid;position:relative}.icon-btn:hover{background:var(--surface-2);color:var(--fg)}.icon-btn.lg{width:40px;height:40px}.icon-btn:before{content:"";position:absolute;inset:-6px}.theme-icon{transition:transform var(--t-med) var(--e-out)}[data-theme=light] .theme-icon{transform:rotate(180deg)}.menu-sheet{background:var(--surface-1);border-bottom:1px solid var(--line)}.menu-sheet a.row{min-height:48px;color:var(--fg);border-bottom:1px solid var(--line);align-items:center;font-size:16px;font-weight:500;display:flex}.btn{white-space:nowrap;cursor:pointer;height:40px;transition:background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), filter var(--t-fast), transform var(--t-fast);border:1px solid #0000;border-radius:8px;justify-content:center;align-items:center;gap:8px;padding-inline:16px;font-size:14px;font-weight:500;line-height:1;display:inline-flex;position:relative}.btn-sm{border-radius:6px;gap:6px;height:32px;padding-inline:12px}.btn-lg{height:48px;padding-inline:20px;font-size:15px}.btn-primary{background:var(--btn-primary-bg);color:var(--btn-primary-fg)}.btn-primary:hover{background:var(--btn-primary-hover)}.btn-primary:active{filter:brightness(.96);transform:translateY(1px)}.btn-secondary{background:var(--surface-1);color:var(--fg);border-color:var(--line-strong)}.btn-secondary:hover{background:var(--surface-2);border-color:var(--fg-3)}.btn-secondary:active{background:var(--surface-3)}.btn .arrow{transition:transform var(--t-fast) var(--e-out)}.btn:hover .arrow,.link-arrow:hover .arrow{transform:translate(2px)}.btn[disabled],.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}@media (max-width:767px){.btn-sm:before{content:"";position:absolute;inset:-6px}}.spinner{border:1.5px solid;border-right-color:#0000;border-radius:999px;width:14px;height:14px;animation:.8s linear infinite spin}@keyframes spin{to{transform:rotate(360deg)}}.link{color:var(--court);text-underline-offset:3px;text-decoration:underline;text-decoration-thickness:1px}.link:hover{text-decoration-thickness:2px}.pill{border:1px solid var(--line);background:var(--surface-1);height:32px;color:var(--fg-2);border-radius:999px;align-items:center;gap:8px;padding:0 12px 0 10px;font-size:13px;font-weight:500;display:inline-flex}.live-dot{background:var(--accent);border-radius:999px;flex:none;width:6px;height:6px;animation:2s infinite pulse}[data-theme=light] .live-dot{animation-name:pulse-light;box-shadow:0 0 0 1px #0b0c0e40}@keyframes pulse{0%{box-shadow:0 0 #d4f53c66}to{box-shadow:0 0 0 6px #d4f53c00}}@keyframes pulse-light{0%{box-shadow:0 0 0 1px #0b0c0e40,0 0 #4d660059}to{box-shadow:0 0 0 1px #0b0c0e40,0 0 0 6px #4d660000}}.eyebrow{font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);font-size:12px;font-weight:500}.eyebrow b{color:var(--accent-ink);font-weight:500}.hero-bg{z-index:-1;pointer-events:none;position:absolute;inset:0;overflow:hidden}.hero-grid{opacity:.5;background-image:linear-gradient(var(--court-line) 1px, transparent 1px), linear-gradient(90deg, var(--court-line) 1px, transparent 1px);background-position:top;background-size:64px 64px;position:absolute;inset:0;-webkit-mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 75%);mask-image:radial-gradient(70% 60% at 50% 0,#000 30%,#0000 75%)}.hero-glow{background:radial-gradient(600px 300px at 50% 72%, var(--glow), transparent 70%);position:absolute;inset:0}.hero-in>*{animation:rise .7s var(--e-out) both}.hero-in>:nth-child(2){animation-delay:60ms}.hero-in>:nth-child(3){animation-delay:.12s}.hero-in>:nth-child(4){animation-delay:.18s}.hero-in>:nth-child(5){animation-delay:.24s}.panel-in{animation:rise .9s var(--e-out) .3s both}@keyframes rise{0%{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.court-wrap{position:relative;overflow-x:clip}.court-panel{border:1px solid var(--line);background:var(--surface-1);box-shadow:var(--shadow-panel);border-radius:16px;position:relative;overflow:hidden}.court-head{border-bottom:1px solid var(--line);justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:0 16px;display:flex}.court-stage{aspect-ratio:2;perspective:1400px;place-items:center;display:grid;position:relative}.court-tilt{transform-origin:50% 60%;width:94%}@media (min-width:768px){.court-tilt{transform:rotateX(24deg)scale(.95)}}@media (min-width:1024px){.court-stage{aspect-ratio:2.25}.court-tilt{transform-origin:50%;width:92%;transform:rotateX(38deg)scale(.92)}}.court-svg{width:100%;height:auto;display:block;overflow:visible}.court-fade{z-index:1;background:linear-gradient(transparent, var(--bg));pointer-events:none;height:25%;position:absolute;bottom:-1px;left:-1px;right:-1px}.chip{background:var(--bg);border-radius:6px;align-items:center;gap:8px;height:28px;padding:0 10px;display:inline-flex}@supports (color:color-mix(in lab, red, red)){.chip{background:color-mix(in srgb, var(--bg) 80%, transparent)}}.chip{border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}.chip .k{font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg-3);font-size:12px;font-weight:500}.chip .v{font-family:var(--font-mono);color:var(--fg);font-variant-numeric:tabular-nums;font-size:12px}.chips{flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;display:flex}@media (min-width:768px){.chips{margin:0;display:block}.chips .chip{z-index:2;position:absolute}.chips .c1{bottom:24px;left:24px}.chips .c2{top:72px;right:28%}.chips .c3{bottom:24px;right:24px}}.court-svg .p-label{font-family:var(--font-mono);letter-spacing:.08em;fill:var(--fg-2);font-size:13px}.court-svg .c-label{font-family:var(--font-mono);letter-spacing:.08em;fill:var(--accent-ink);font-size:13px;font-weight:500}@media (max-width:639px){.court-svg .p-label{display:none}.court-svg .c-label{font-size:30px}}.traj{stroke-dasharray:4 6;animation:1.2s linear infinite march}@keyframes march{to{stroke-dashoffset:-20px}}.ball-glow{filter:drop-shadow(0 0 8px var(--accent))}.ball-static{display:none}.coverage{transform-box:fill-box;transform-origin:50%}.card{border:1px solid var(--line);background:var(--surface-1);transition:border-color var(--t-fast), box-shadow var(--t-fast);border-radius:12px}@media (hover:hover) and (pointer:fine){.card.hoverable:hover{border-color:var(--line-strong);box-shadow:var(--card-hover-inset)}}.icon-tile{background:var(--surface-2);border:1px solid var(--line);width:40px;height:40px;color:var(--fg-2);border-radius:8px;flex:none;place-items:center;display:grid}.dash-rule{border-top:1px dashed var(--line-strong)}.well{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow:hidden}.node{border:1px solid var(--line-strong);background:var(--bg);width:28px;height:28px;color:var(--fg-2);font-family:var(--font-mono);z-index:1;transition:background-color var(--t-med), color var(--t-med), border-color var(--t-med);border-radius:999px;flex:none;place-items:center;font-size:12px;font-weight:500;display:grid;position:relative}.step.is-active .node{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.seg-line{background:var(--line-strong);width:1px;transition:background-color .4s var(--e-out);position:absolute;top:28px;bottom:-16px;left:13.5px}@media (min-width:1024px){.seg-line{width:auto;height:1px;inset:13.5px -24px auto 28px}}.step.is-past .seg-line{background:var(--court)}.robot{color:var(--fg-2)}.fill-s2{fill:var(--surface-2)}.fill-s1{fill:var(--surface-1)}.seam{stroke:var(--line-strong)}.lens{fill:var(--accent);filter:drop-shadow(0 0 3px var(--accent))}@supports (color:color-mix(in lab, red, red)){.lens{filter:drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 60%, transparent))}}[data-theme=light] .lens{stroke:var(--fg);stroke-width:.75px;filter:none}.robot-live .arm{transform-box:view-box;transform-origin:135px 150px;animation:swing 2.8s var(--e-inout) infinite alternate}.robot-live .lens{animation:2.8s ease-in-out infinite alternate lens}@keyframes swing{0%{transform:rotate(-4deg)}to{transform:rotate(4deg)}}@keyframes lens{0%{opacity:.7}to{opacity:1}}.spec-cells>div{border-color:var(--line)}.avatar{background:var(--surface-3);width:40px;height:40px;color:var(--fg);border-radius:999px;flex:none;place-items:center;font-size:14px;font-weight:500;display:grid}.avatar.ring{box-shadow:0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent)}.proof{background:var(--surface-2);height:24px;color:var(--fg-2);font-family:var(--font-mono);white-space:nowrap;border-radius:6px;align-items:center;padding:0 8px;font-size:12px;display:inline-flex}.tier{border:1px solid var(--line);background:var(--surface-1);border-radius:16px;padding:32px;position:relative}@media (max-width:639px){.tier{padding:24px}}.tier.featured{border-color:var(--featured-border);background:radial-gradient(400px 120px at 50% 0%, var(--glow), transparent), var(--surface-1)}@media (min-width:1024px){.tier.featured{margin-top:-8px;padding-top:40px}}.badge{background:var(--accent);height:24px;color:var(--on-accent);font-family:var(--font-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-radius:999px;align-items:center;padding:0 10px;font-size:11px;font-weight:500;display:inline-flex}.check{color:var(--fg-3);flex:none;margin-top:2px}.featured .check{color:var(--accent-ink)}.seg{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;gap:2px;padding:3px;display:inline-flex}.seg input{opacity:0;pointer-events:none;width:1px;height:1px;position:absolute}.seg label{min-height:30px;color:var(--fg-2);cursor:pointer;transition:background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);border:1px solid #0000;border-radius:6px;justify-content:center;align-items:center;padding:0 14px;font-size:14px;font-weight:500;display:inline-flex}.seg label:hover{color:var(--fg)}.seg input:checked+label{background:var(--seg-selected);color:var(--fg);border-color:var(--line-strong)}.seg input:focus-visible+label{outline:2px solid var(--focus);outline-offset:1px}@media (max-width:639px){.seg{width:100%;display:flex}.seg label{flex:1;min-height:38px}}.field{background:var(--surface-2);border:1px solid var(--line-strong);width:100%;height:48px;color:var(--fg);transition:border-color var(--t-fast), box-shadow var(--t-fast);border-radius:8px;padding:0 14px;font-size:15px}.field::placeholder{color:var(--fg-3)}.field:focus{border-color:var(--focus);box-shadow:0 0 0 3px var(--focus);outline:none}@supports (color:color-mix(in lab, red, red)){.field:focus{box-shadow:0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent)}}.field[aria-invalid=true]{border-color:var(--danger)}.field[aria-invalid=true]:focus{box-shadow:0 0 0 3px var(--danger)}@supports (color:color-mix(in lab, red, red)){.field[aria-invalid=true]:focus{box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 25%, transparent)}}.form-error{color:var(--danger);font-size:13px}.fade-swap{animation:fadein var(--t-med) var(--e-out) both}@keyframes fadein{0%{opacity:0}to{opacity:1}}.cta-panel{border:1px solid var(--line);background:var(--surface-1);border-radius:16px;padding:56px 20px;position:relative;overflow:hidden}@media (min-width:640px){.cta-panel{padding:72px 24px}}@media (min-width:1024px){.cta-panel{padding:96px 32px}}.cta-art{pointer-events:none;position:absolute;inset:0}.cta-glow{background:radial-gradient(520px 220px at 50% 100%, var(--glow), transparent 70%);pointer-events:none;position:absolute;inset:0}details.specs>summary{cursor:pointer;list-style:none}details.specs>summary::-webkit-details-marker{display:none}details.specs .chev{transition:transform var(--t-med) var(--e-out)}details.specs[open] .chev{transform:rotate(180deg)}.foot-link{color:var(--fg-2);transition:color var(--t-fast);font-size:14px}.foot-link:hover{color:var(--fg)}}@layer utilities{.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.absolute{position:absolute}.relative{position:relative}.top-4{top:calc(var(--spacing) * 4)}.bottom-4{bottom:calc(var(--spacing) * 4)}.left-5{left:calc(var(--spacing) * 5)}.isolate{isolation:isolate}.col-span-2{grid-column:span 2/span 2}.mx-2\.5{margin-inline:calc(var(--spacing) * 2.5)}.mx-auto{margin-inline:auto}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-2\.5{margin-top:calc(var(--spacing) * 2.5)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-7{margin-top:calc(var(--spacing) * 7)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mt-10{margin-top:calc(var(--spacing) * 10)}.mt-12{margin-top:calc(var(--spacing) * 12)}.mt-auto{margin-top:auto}.mb-5{margin-bottom:calc(var(--spacing) * 5)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.h-16{height:calc(var(--spacing) * 16)}.h-40{height:calc(var(--spacing) * 40)}.h-\[220px\]{height:220px}.h-full{height:100%}.min-h-12{min-height:calc(var(--spacing) * 12)}.min-h-\[2lh\]{min-height:2lh}.min-h-\[260px\]{min-height:260px}.min-h-screen{min-height:100vh}.w-32{width:calc(var(--spacing) * 32)}.w-auto{width:auto}.w-full{width:100%}.max-w-\[16ch\]{max-width:16ch}.max-w-\[18ch\]{max-width:18ch}.max-w-\[44ch\]{max-width:44ch}.max-w-\[48ch\]{max-width:48ch}.max-w-\[480px\]{max-width:480px}.max-w-\[560px\]{max-width:560px}.max-w-\[720px\]{max-width:720px}.max-w-\[880px\]{max-width:880px}.flex-1{flex:1}.flex-none{flex:none}.transform{transform:var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, )}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-\[28px_1fr\]{grid-template-columns:28px 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-baseline{align-items:baseline}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-2\.5{gap:calc(var(--spacing) * 2.5)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-6{gap:calc(var(--spacing) * 6)}:where(.space-y-2\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)))}.gap-x-4{column-gap:calc(var(--spacing) * 4)}.gap-x-6{column-gap:calc(var(--spacing) * 6)}.gap-x-10{column-gap:calc(var(--spacing) * 10)}.gap-y-10{row-gap:calc(var(--spacing) * 10)}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-md{border-radius:var(--radius-md)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-line{border-color:var(--line)}.bg-s1{background-color:var(--surface-1)}.bg-s2{background-color:var(--surface-2)}.fill-s1{fill:var(--surface-1)}.fill-s2{fill:var(--surface-2)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-3{padding-block:calc(var(--spacing) * 3)}.pt-0\.5{padding-top:calc(var(--spacing) * .5)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pt-5{padding-top:calc(var(--spacing) * 5)}.pt-6{padding-top:calc(var(--spacing) * 6)}.pt-8{padding-top:calc(var(--spacing) * 8)}.pt-16{padding-top:calc(var(--spacing) * 16)}.pt-18{padding-top:calc(var(--spacing) * 18)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pb-12{padding-bottom:calc(var(--spacing) * 12)}.pb-18{padding-bottom:calc(var(--spacing) * 18)}.text-center{text-align:center}.text-left{text-align:left}.font-mono{font-family:Geist Mono,ui-monospace,SFMono-Regular,Menlo,monospace}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[18px\]{font-size:18px}.text-\[32px\]{font-size:32px}.leading-\[1\.5\]{--tw-leading:1.5;line-height:1.5}.leading-\[1\.45\]{--tw-leading:1.45;line-height:1.45}.leading-none{--tw-leading:1;line-height:1}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-\[-0\.04em\]{--tw-tracking:-.04em;letter-spacing:-.04em}.tracking-normal{--tw-tracking:var(--tracking-normal);letter-spacing:var(--tracking-normal)}.text-accent-ink{color:var(--accent-ink)}.text-fg{color:var(--fg)}.text-fg-2{color:var(--fg-2)}.text-fg-3{color:var(--fg-3)}.normal-case{text-transform:none}.ring{--tw-ring-shadow:var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.empty\:hidden:empty{display:none}@media (hover:hover){.hover\:bg-s2:hover{background-color:var(--surface-2)}}@media (min-width:420px){.min-\[420px\]\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.min-\[420px\]\:border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.min-\[420px\]\:border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}}@media (min-width:40rem){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:mx-auto{margin-inline:auto}.sm\:mt-0{margin-top:0}.sm\:mt-12{margin-top:calc(var(--spacing) * 12)}.sm\:block{display:block}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:w-fit{width:fit-content}.sm\:flex-1{flex:1}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-3{gap:calc(var(--spacing) * 3)}.sm\:gap-6{gap:calc(var(--spacing) * 6)}.sm\:border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.sm\:border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}.sm\:p-6{padding:calc(var(--spacing) * 6)}.sm\:p-8{padding:calc(var(--spacing) * 8)}.sm\:pt-20{padding-top:calc(var(--spacing) * 20)}.sm\:pt-24{padding-top:calc(var(--spacing) * 24)}.sm\:pb-24{padding-bottom:calc(var(--spacing) * 24)}}@media (min-width:48rem){.md\:mt-0{margin-top:0}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:inline{display:inline}.md\:h-\[320px\]{height:320px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:grid-cols-\[2fr_3fr\]{grid-template-columns:2fr 3fr}.md\:gap-6{gap:calc(var(--spacing) * 6)}.md\:border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.md\:border-b-0{border-bottom-style:var(--tw-border-style);border-bottom-width:0}}@media (min-width:56.25rem){.mdx\:mt-12{margin-top:calc(var(--spacing) * 12)}.mdx\:flex{display:flex}.mdx\:inline{display:inline}.mdx\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.mdx\:flex-col{flex-direction:column}.mdx\:gap-0{gap:0}}@media (min-width:64rem){.lg\:order-1{order:1}.lg\:order-2{order:2}.lg\:order-3{order:3}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:col-start-7{grid-column-start:7}.lg\:mt-6{margin-top:calc(var(--spacing) * 6)}.lg\:mt-8{margin-top:calc(var(--spacing) * 8)}.lg\:mt-16{margin-top:calc(var(--spacing) * 16)}.lg\:block{display:block}.lg\:max-w-none{max-width:none}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-\[5fr_7fr\]{grid-template-columns:5fr 7fr}.lg\:gap-6{gap:calc(var(--spacing) * 6)}.lg\:p-7{padding:calc(var(--spacing) * 7)}.lg\:px-7{padding-inline:calc(var(--spacing) * 7)}.lg\:pt-24{padding-top:calc(var(--spacing) * 24)}.lg\:pb-7{padding-bottom:calc(var(--spacing) * 7)}.lg\:pb-32{padding-bottom:calc(var(--spacing) * 32)}}}:root,[data-theme=dark]{color-scheme:dark;--bg:#0a0b0d;--surface-1:#111316;--surface-2:#181a1e;--surface-3:#202328;--line:#23262b;--line-strong:#646870;--fg:#edeef0;--fg-2:#a0a5ad;--fg-3:#7d828b;--accent:#d4f53c;--accent-hover:#e2ff5c;--accent-ink:#d4f53c;--on-accent:#0a0b0d;--court:#5b8cff;--court-line:#edeef024;--success:#3dd68c;--danger:#ff6b5e;--btn-primary-bg:var(--accent);--btn-primary-fg:#0a0b0d;--btn-primary-hover:var(--accent-hover);--focus:var(--accent);--glow:#d4f53c1a;--shadow-panel:0 0 0 1px #ffffff05 inset, 0 40px 120px -40px #000c;--card-hover-inset:inset 0 1px 0 #ffffff0a;--featured-border:var(--accent-ink)}@supports (color:color-mix(in lab, red, red)){:root,[data-theme=dark]{--featured-border:color-mix(in srgb, var(--accent-ink) 50%, transparent)}}:root,[data-theme=dark]{--seg-selected:var(--surface-3)}[data-theme=light]{color-scheme:light;--bg:#fafaf9;--surface-1:#fff;--surface-2:#f2f3f4;--surface-3:#e9ebed;--line:#e3e5e8;--line-strong:#84888f;--fg:#0b0c0e;--fg-2:#51565e;--fg-3:#6a6f78;--accent:#d4f53c;--accent-hover:#c6e82a;--accent-ink:#4d6600;--on-accent:#0a0b0d;--court:#2557d6;--court-line:#0b0c0e1f;--success:#147a4b;--danger:#c93a2e;--btn-primary-bg:#0b0c0e;--btn-primary-fg:#fff;--btn-primary-hover:#26292e;--focus:var(--court);--glow:#d4f53c38;--shadow-panel:0 24px 60px -24px #0b0c0e2e;--card-hover-inset:0 1px 2px #0b0c0e0a;--featured-border:var(--fg);--seg-selected:var(--surface-1)}:root{--fs-h1:clamp(44px, 6.4vw, 84px);--fs-h2:clamp(32px, 4.2vw, 52px);--fs-h3:clamp(19px, 1.6vw, 22px);--fs-lede:clamp(17px, 1.4vw, 20px);--e-out:cubic-bezier(.2,.8,.2,1);--e-inout:cubic-bezier(.65,0,.35,1);--t-fast:.15s;--t-med:.24s}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;animation-delay:0s!important}.ball-live{display:none}.ball-static{display:inline}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.5}}@media (max-width:359px){#top-nav>nav .btn-primary{display:none}}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://rebote.robotics/#org",
+      "name": "Rebote Robotics",
+      "legalName": "Rebote Robotics S.L.",
+      "url": "https://rebote.robotics/",
+      "email": "hola@rebote.robotics",
+      "foundingDate": "2023",
+      "numberOfEmployees": { "@type": "QuantitativeValue", "value": 41 },
+      "address": { "@type": "PostalAddress", "addressLocality": "Valencia", "addressCountry": "ES" },
+      "founder": [
+        { "@type": "Person", "name": "Lucía Ferrer", "jobTitle": "CEO" },
+        { "@type": "Person", "name": "Tomás Okafor", "jobTitle": "CTO" },
+        { "@type": "Person", "name": "Marta Sanchis", "jobTitle": "Head of Play" }
+      ]
+    },
+    {
+      "@type": "Product",
+      "name": "Cuarto",
+      "description": "A robot that plays padel as a real fourth player on any standard 20 x 10 m court, indoor or outdoor. Skill levels 1.0 to 6.0, 34-shot library including glass exits, 3 hours of play per battery.",
+      "brand": { "@id": "https://rebote.robotics/#org" },
+      "manufacturer": { "@id": "https://rebote.robotics/#org" },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Drop-in (for players)",
+          "url": "https://rebote.robotics/#pricing",
+          "priceCurrency": "EUR",
+          "price": "9",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "9", "priceCurrency": "EUR", "unitCode": "HUR", "valueAddedTaxIncluded": false }
+        },
+        {
+          "@type": "Offer",
+          "name": "Club lease (per court)",
+          "url": "https://rebote.robotics/#pricing",
+          "priceCurrency": "EUR",
+          "price": "1150",
+          "priceSpecification": { "@type": "UnitPriceSpecification", "price": "1150", "priceCurrency": "EUR", "unitCode": "MON", "valueAddedTaxIncluded": false }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="min-h-screen">
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- Robot side elevation, reused by the "Roll out" step -->
+<svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+  <symbol id="cuarto-side" viewBox="-10 -10 270 420">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <rect class="fill-s2" x="45" y="330" width="150" height="34" rx="12"/>
+      <circle class="fill-s1" cx="75" cy="372" r="13"/><circle cx="75" cy="372" r="3" fill="currentColor"/>
+      <circle class="fill-s1" cx="120" cy="372" r="13"/><circle cx="120" cy="372" r="3" fill="currentColor"/>
+      <circle class="fill-s1" cx="165" cy="372" r="13"/><circle cx="165" cy="372" r="3" fill="currentColor"/>
+      <rect class="fill-s2" x="105" y="130" width="30" height="200" rx="15"/>
+      <path class="seam" d="M105 200h30M105 260h30"/>
+      <path d="M112 124v8M128 124v8"/>
+      <rect class="fill-s2" x="82" y="78" width="76" height="46" rx="14"/>
+      <rect class="lens" x="98" y="99" width="44" height="4" rx="2" stroke="none"/>
+      <path d="M135 150 185 120 205 70"/>
+      <circle class="fill-s2" cx="185" cy="120" r="6"/>
+      <g transform="translate(223.7 23.6) rotate(22)">
+        <path class="fill-s2" d="M0-28C18-28 25-16 25-2 25 14 14 24 6 28H-6C-14 24-25 14-25-2-25-16-18-28 0-28Z"/>
+        <path d="M-6 28-3 36M6 28 3 36"/>
+        <rect class="fill-s2" x="-4" y="36" width="8" height="14" rx="2"/>
+      </g>
+      <circle class="fill-s2" cx="135" cy="150" r="9"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="site-nav" id="top-nav">
+  <nav class="wrap flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="#top" class="flex items-center gap-2 rounded-md" aria-label="Rebote, back to top">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--accent)"/><path d="M2.6 5.5c3.2 2.4 3.2 6.6 0 9M17.4 5.5c-3.2 2.4-3.2 6.6 0 9" fill="none" stroke="var(--bg)" stroke-width="1.5"/></svg>
+      <span class="text-[18px] font-semibold tracking-[-0.04em] text-fg">rebote</span>
+      <span class="hidden font-mono text-[13px] text-fg-3 sm:inline">/ cuarto</span>
+    </a>
+    <div class="flex items-center gap-2 md:gap-6">
+      <ul class="hidden items-center gap-6 md:flex">
+        <li><a class="nav-link" href="#how">How it works</a></li>
+        <li><a class="nav-link" href="#clubs">Clubs</a></li>
+        <li><a class="nav-link" href="#pricing">Pricing</a></li>
+      </ul>
+      <div class="flex items-center gap-2">
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light theme">
+          <svg class="theme-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>
+        </button>
+        <a href="#signup" data-intent="club" data-cta="nav" class="btn btn-primary btn-sm inline-flex">Book a demo</a>
+        <button type="button" class="icon-btn lg md:hidden" id="menu-btn" aria-expanded="false" aria-controls="menu-sheet" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path class="menu-open-hide" d="M3 6h14M3 14h14"/></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div id="menu-sheet" class="menu-sheet md:hidden" hidden>
+    <div class="wrap pb-5">
+      <a class="row" href="#how">How it works</a>
+      <a class="row" href="#clubs">Clubs</a>
+      <a class="row" href="#pricing">Pricing</a>
+      <a href="#signup" data-intent="club" data-cta="menu" class="btn btn-primary btn-lg mt-5 w-full">Book a demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section id="top" class="relative isolate pt-16 sm:pt-20 lg:pt-24" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"><div class="hero-grid"></div><div class="hero-glow"></div></div>
+    <div class="wrap">
+      <div class="hero-in mx-auto flex max-w-[880px] flex-col items-center text-center">
+        <span class="pill"><span class="live-dot" aria-hidden="true"></span>A padel-playing robot by Rebote Robotics</span>
+        <h1 id="hero-title" class="t-h1 mt-6 text-fg">Never short <span class="highlight">a fourth.</span></h1>
+        <p class="t-lede mt-5 max-w-[560px]">Cuarto is a robot that plays padel as a real fourth player on any standard court. Three friends, or one player drilling alone, always get a full game.</p>
+        <div class="mt-8 flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:gap-3">
+          <a href="#signup" data-intent="club" data-cta="hero-club" class="btn btn-primary btn-lg">Put Cuarto on your courts
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+          <a href="#signup" data-intent="player" data-cta="hero-player" class="btn btn-secondary btn-lg">Find a court with Cuarto</a>
+        </div>
+        <p class="t-mono mt-5 text-fg-3">
+          <span class="block sm:inline">Playing at <span class="text-fg">86</span> clubs in <span class="text-fg">7</span> countries</span><span class="mx-2.5 hidden sm:inline" aria-hidden="true">·</span><span class="mt-1 block sm:mt-0 sm:inline"><span class="text-fg tnum">21,400</span> matches and counting</span>
+        </p>
+      </div>
+
+      <!-- Court panel -->
+      <div class="court-wrap panel-in mt-12 lg:mt-16">
+        <div class="relative">
+        <div class="court-panel">
+          <div class="court-head t-mono text-fg-3" aria-hidden="true">
+            <span class="flex items-center gap-2"><span class="live-dot"></span>Live · Court 3 · Rally <span id="rally" class="tnum">14</span></span>
+            <span class="hidden sm:inline">Cuarto · Matched to level 4.0</span>
+          </div>
+          <div class="court-stage">
+            <div class="court-tilt">
+              <svg class="court-svg" id="court" viewBox="0 0 1000 500" role="img" aria-label="Top-down view of a padel court: Cuarto, a robot on the right side, returns a ball hit by one of three human players.">
+                <defs>
+                  <path id="shot-a" d="M260 360C400 120 600 110 705 300"/>
+                  <path id="shot-b" d="M705 300C620 140 420 90 300 150"/>
+                </defs>
+                <rect width="1000" height="500" style="fill: color-mix(in srgb, var(--court) 10%, var(--surface-1))"/>
+                <rect x="1" y="1" width="998" height="498" fill="none" stroke="var(--fg-3)" stroke-width="2"/>
+                <rect x="7" y="7" width="986" height="486" fill="none" stroke="var(--court-line)" stroke-width="1"/>
+                <g stroke="var(--fg)" stroke-opacity=".55" stroke-width="2" fill="none">
+                  <path d="M152.5 0V500M847.5 0V500M152.5 250H847.5"/>
+                </g>
+                <line x1="500" y1="0" x2="500" y2="500" stroke="var(--fg)" stroke-width="3"/>
+                <line x1="492" y1="0" x2="492" y2="500" stroke="var(--fg)" stroke-opacity=".5" stroke-width="1" stroke-dasharray="2 4"/>
+                <rect x="497" y="-4" width="6" height="14" fill="var(--fg-2)"/>
+                <rect x="497" y="490" width="6" height="14" fill="var(--fg-2)"/>
+                <!-- Players -->
+                <g stroke="var(--fg-2)" stroke-width="1.5" fill="var(--surface-2)">
+                  <circle cx="230" cy="140" r="16"/>
+                  <circle cx="260" cy="360" r="16"/>
+                  <circle cx="760" cy="130" r="16"/>
+                </g>
+                <text class="p-label" x="230" y="178" text-anchor="middle">A. RUIZ</text>
+                <text class="p-label" x="260" y="398" text-anchor="middle">YOU</text>
+                <text class="p-label" x="760" y="168" text-anchor="middle">M. SOLER</text>
+                <!-- Cuarto -->
+                <path d="M670 345A70 70 0 0 1 810 345" fill="none" stroke="var(--accent-ink)" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 6"/>
+                <path d="M670 345A70 70 0 0 0 810 345" fill="none" stroke="var(--accent-ink)" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="5 6"/>
+                <rect x="723" y="328" width="34" height="34" rx="8" fill="var(--surface-1)" stroke="var(--accent-ink)" stroke-width="2"/>
+                <rect x="737" y="342" width="6" height="6" fill="var(--accent)"/>
+                <text class="c-label" x="740" y="392" text-anchor="middle">CUARTO</text>
+                <!-- Trajectories -->
+                <use href="#shot-a" class="traj" fill="none" stroke="var(--accent-ink)" stroke-width="1.5"/>
+                <use href="#shot-b" class="traj" fill="none" stroke="var(--accent-ink)" stroke-opacity=".6" stroke-width="1.5"/>
+                <!-- Predicted bounce -->
+                <g stroke="var(--accent-ink)" stroke-width="1.5" fill="none">
+                  <path d="M693 300h24M705 288v24"/>
+                  <circle cx="705" cy="300" r="10" opacity="0">
+                    <animate attributeName="r" values="6;16" dur=".8s" begin="shotA.end" fill="freeze"/>
+                    <animate attributeName="opacity" values="1;0" dur=".8s" begin="shotA.end" fill="freeze"/>
+                  </circle>
+                </g>
+                <!-- Ball -->
+                <circle class="ball-static ball-glow" cx="705" cy="300" r="7" fill="var(--accent)"/>
+                <g class="ball-live">
+                  <circle class="ball-glow" r="7" fill="var(--accent)">
+                    <animateMotion id="shotA" dur="2.2s" begin="0s;shotB.end+0.9s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".45 0 .55 1"><mpath href="#shot-a"/></animateMotion>
+                    <animateMotion id="shotB" dur="1.8s" begin="shotA.end+0.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".45 0 .55 1"><mpath href="#shot-b"/></animateMotion>
+                    <animate attributeName="opacity" values="1;0" dur=".6s" begin="shotB.end+0.2s" fill="freeze"/>
+                    <animate attributeName="opacity" values="0;1" dur=".2s" begin="shotA.begin" fill="freeze"/>
+                  </circle>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="chips hidden md:block" aria-hidden="true">
+            <span class="chip c1"><span class="k">Ball</span><span class="v"><span data-tick="ball">84</span> km/h</span></span>
+            <span class="chip c2"><span class="k">Tracking</span><span class="v">240 fps</span></span>
+            <span class="chip c3"><span class="k">Lateral</span><span class="v"><span data-tick="lat">3.1</span> m/s</span></span>
+          </div>
+        </div>
+        <div class="court-fade" aria-hidden="true"></div>
+        </div>
+        <div class="chips md:hidden" aria-hidden="true">
+          <span class="chip"><span class="k">Ball</span><span class="v"><span data-tick="ball">84</span> km/h</span></span>
+          <span class="chip"><span class="k">Tracking</span><span class="v">240 fps</span></span>
+          <span class="chip"><span class="k">Lateral</span><span class="v"><span data-tick="lat">3.1</span> m/s</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="border-b border-line pb-18 pt-18 sm:pb-24 sm:pt-24 lg:pb-32 lg:pt-24" aria-labelledby="problem-title">
+    <div class="wrap">
+      <p class="eyebrow"><b>01</b> · The problem</p>
+      <h2 id="problem-title" class="t-h2 mt-4 max-w-[16ch] text-fg">Padel needs four. Real life sends three.</h2>
+      <div class="mt-10 grid gap-4 sm:mt-12 mdx:grid-cols-3 lg:mt-16 lg:gap-6">
+        <article class="card hoverable flex flex-col p-6 sm:flex-row sm:gap-6 mdx:flex-col mdx:gap-0 lg:p-7">
+          <div class="flex items-start justify-between sm:block mdx:flex">
+            <span class="t-data text-fg-3 sm:hidden mdx:inline">01</span>
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6M4 4l16 16"/></svg></span>
+          </div>
+          <div class="flex flex-1 flex-col">
+            <h3 class="t-h3 mt-12 text-fg sm:mt-0 mdx:mt-12">The 9 pm cancellation</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">Someone's kid gets sick, and the match is off. For players, that's the night gone. For clubs, it's a court that was booked, then wasn't.</p>
+            <div class="mt-auto pt-6"><p class="t-mono dash-rule pt-4 text-fg-3"><span class="text-fg">~40</span> court-hours lost a month at one club</p></div>
+          </div>
+        </article>
+        <article class="card hoverable flex flex-col p-6 sm:flex-row sm:gap-6 mdx:flex-col mdx:gap-0 lg:p-7">
+          <div class="flex items-start justify-between sm:block mdx:flex">
+            <span class="t-data text-fg-3 sm:hidden mdx:inline">02</span>
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 9.4A9 9 0 1 0 21 12"/><path d="M12 7v5l3 2M18.5 4.5l1 1"/></svg></span>
+          </div>
+          <div class="flex flex-1 flex-col">
+            <h3 class="t-h3 mt-12 text-fg sm:mt-0 mdx:mt-12">Off-peak courts sit empty</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">Weekday mornings and early afternoons are hard to fill. Finding four free people at 11 am on a Tuesday is the hard part, not the court.</p>
+            <div class="mt-auto pt-6"><p class="t-mono dash-rule pt-4 text-fg-3"><span class="text-fg">52%</span> off-peak occupancy, before Cuarto</p></div>
+          </div>
+        </article>
+        <article class="card hoverable flex flex-col p-6 sm:flex-row sm:gap-6 mdx:flex-col mdx:gap-0 lg:p-7">
+          <div class="flex items-start justify-between sm:block mdx:flex">
+            <span class="t-data text-fg-3 sm:hidden mdx:inline">03</span>
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="10" width="12" height="10" rx="2"/><path d="M15.5 14h3.5M8 10V8.5"/><circle cx="8" cy="5.5" r="2"/><circle cx="20.5" cy="9" r="1.5"/></svg></span>
+          </div>
+          <div class="flex flex-1 flex-col">
+            <h3 class="t-h3 mt-12 text-fg sm:mt-0 mdx:mt-12">Drilling alone barely counts</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">A ball machine feeds balls. It doesn't move, doesn't play the glass and never punishes a short lob. Coaches can't play the point and watch it at the same time.</p>
+            <div class="mt-auto pt-6"><p class="t-mono dash-rule pt-4 text-fg-3">Ball machine: <span class="text-fg">0</span> shots off the glass</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="section-y border-b border-line" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="eyebrow"><b>02</b> · How it works</p>
+      <h2 id="how-title" class="t-h2 mt-4 text-fg">Book it. Roll it out. Play.</h2>
+
+      <ol class="steps mt-10 grid gap-4 sm:mt-12 lg:mt-16 lg:grid-cols-3 lg:gap-6" id="steps">
+        <li class="step relative grid grid-cols-[28px_1fr] gap-x-4 lg:block">
+          <span class="seg-line" aria-hidden="true"></span>
+          <span class="node" aria-hidden="true">1</span>
+          <article class="card flex flex-col p-5 sm:p-6 lg:mt-8 lg:p-7">
+            <div class="well h-40" aria-hidden="true">
+              <svg width="100%" height="160" viewBox="0 0 320 160" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="112" y="16" width="96" height="176" rx="14" style="fill: var(--surface-1)"/>
+                <path d="M150 27h20"/>
+                <text x="124" y="52" font-family="var(--font-mono)" font-size="7.5" letter-spacing=".4" fill="var(--fg-3)" stroke="none">COURT 3 · 19:00</text>
+                <text x="124" y="80" font-family="var(--font-mono)" font-size="10" font-weight="500" letter-spacing=".8" fill="var(--fg)" stroke="none">LEVEL 4.0</text>
+                <g stroke-width="1">
+                  <rect x="124" y="90" width="4" height="14" rx="1"/><rect x="131" y="90" width="4" height="14" rx="1"/><rect x="138" y="90" width="4" height="14" rx="1"/><rect x="145" y="90" width="4" height="14" rx="1"/><rect x="152" y="90" width="4" height="14" rx="1"/><rect x="159" y="90" width="4" height="14" rx="1"/>
+                  <rect x="166" y="88" width="5" height="18" rx="1" fill="var(--accent)" stroke="var(--fg)"/>
+                  <rect x="174" y="90" width="4" height="14" rx="1"/><rect x="181" y="90" width="4" height="14" rx="1"/><rect x="188" y="90" width="4" height="14" rx="1"/><rect x="195" y="90" width="4" height="14" rx="1"/>
+                </g>
+                <text x="124" y="118" font-family="var(--font-mono)" font-size="7" fill="var(--fg-3)" stroke="none">1.0</text>
+                <text x="188" y="118" font-family="var(--font-mono)" font-size="7" fill="var(--fg-3)" stroke="none">6.0</text>
+                <rect x="124" y="128" width="35" height="18" rx="4" stroke-width="1"/>
+                <rect x="161" y="128" width="35" height="18" rx="4" stroke="var(--fg)" stroke-width="1.25"/>
+                <text x="141.5" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--fg-3)" stroke="none">LEFT</text>
+                <text x="178.5" y="140" text-anchor="middle" font-family="var(--font-mono)" font-size="7" fill="var(--fg)" stroke="none">RIGHT</text>
+              </svg>
+            </div>
+            <h3 class="t-h3 mt-6 text-fg"><span class="sr-only">Step 1: </span>Book</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">Add Cuarto when you book a court, in the Rebote app or at the front desk. Pick its level (1.0 to 6.0) and its side.</p>
+            <p class="t-mono mt-auto pt-5 text-fg-3">In the app or at the desk</p>
+          </article>
+        </li>
+        <li class="step relative grid grid-cols-[28px_1fr] gap-x-4 lg:block">
+          <span class="seg-line" aria-hidden="true"></span>
+          <span class="node" aria-hidden="true">2</span>
+          <article class="card flex flex-col p-5 sm:p-6 lg:mt-8 lg:p-7">
+            <div class="well robot h-40" aria-hidden="true">
+              <svg width="100%" height="160" viewBox="0 0 320 160" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-linecap="round">
+                <path d="M40 0v150M46 0v150" stroke="var(--fg-3)"/>
+                <path d="M46 150h274" stroke="var(--line-strong)"/>
+                <rect x="58" y="126" width="64" height="24" rx="4" style="fill: var(--surface-1)"/>
+                <text x="90" y="142" text-anchor="middle" font-family="var(--font-mono)" font-size="8" letter-spacing=".8" fill="var(--fg-3)" stroke="none">DOCK</text>
+                <path d="M130 140h56" stroke-dasharray="3 5" stroke="var(--fg-3)"/>
+                <path d="M182 136l5 4-5 4" stroke="var(--fg-3)"/>
+                <use href="#cuarto-side" x="190" y="12" width="96" height="149" style="color: var(--fg-2)"/>
+                <text x="60" y="26" font-family="var(--font-mono)" font-size="8" letter-spacing=".8" fill="var(--fg-3)" stroke="none">READY IN <tspan fill="var(--fg)">40 S</tspan></text>
+              </svg>
+            </div>
+            <h3 class="t-h3 mt-6 text-fg"><span class="sr-only">Step 2: </span>Roll out</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">Cuarto leaves its dock at the side of the court, takes its position and reads the glass. It's ready in 40 seconds.</p>
+            <p class="t-mono mt-auto pt-5 text-fg-3">~40 s dock to first serve</p>
+          </article>
+        </li>
+        <li class="step relative grid grid-cols-[28px_1fr] gap-x-4 lg:block">
+          <span class="node" aria-hidden="true">3</span>
+          <article class="card flex flex-col p-5 sm:p-6 lg:mt-8 lg:p-7">
+            <div class="well h-40" aria-hidden="true">
+              <svg width="100%" height="160" viewBox="0 0 320 160" fill="none" stroke="var(--fg-2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="30" y="20" width="260" height="120" rx="2" style="fill: color-mix(in srgb, var(--court) 8%, var(--surface-1))"/>
+                <path d="M160 20v120" stroke="var(--fg)" stroke-width="2"/>
+                <path d="M69.6 20v120M250.4 20v120M69.6 80h180.8" stroke-opacity=".6"/>
+                <circle cx="88" cy="50" r="7" style="fill: var(--surface-2)"/>
+                <circle cx="96" cy="110" r="7" style="fill: var(--surface-2)"/>
+                <circle cx="232" cy="46" r="7" style="fill: var(--surface-2)"/>
+                <rect x="216" y="100" width="16" height="16" rx="4" style="fill: var(--surface-1)" stroke="var(--fg)"/>
+                <path d="M100 102C140 40 190 40 214 98" stroke="var(--accent-ink)" stroke-dasharray="3 5"/>
+                <circle cx="210" cy="88" r="5" fill="var(--accent)" stroke="var(--fg)" stroke-width="1"/>
+                <text x="290" y="154" text-anchor="end" font-family="var(--font-mono)" font-size="8" letter-spacing=".8" fill="var(--fg-3)" stroke="none">6 – 4 · 3 – 2</text>
+              </svg>
+            </div>
+            <h3 class="t-h3 mt-6 text-fg"><span class="sr-only">Step 3: </span>Play the point</h3>
+            <p class="mt-2.5 max-w-[44ch] text-fg-2">It serves, returns, volleys, lobs and plays off the back and side glass, then keeps score. After the match, every shot is in the app.</p>
+            <p class="t-mono mt-auto pt-5 text-fg-3">Score and shot replays in the app</p>
+          </article>
+        </li>
+      </ol>
+
+      <p class="mt-6 flex items-start gap-2.5 text-[14px] text-fg-2 lg:mt-8">
+        <svg class="mt-0.5 flex-none text-fg-3" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 13.5 3.5v4c0 3.3-2.3 5.9-5.5 7-3.2-1.1-5.5-3.7-5.5-7v-4Z"/><path d="m5.6 8 1.7 1.7 3.2-3.4" stroke-linecap="round"/></svg>
+        <span><strong class="font-medium text-fg">Safety first:</strong> Cuarto stops within 0.3 seconds if anyone steps inside its 1.2 m safety zone.</span>
+      </p>
+
+      <!-- Robot spec strip -->
+      <div class="mt-12 overflow-hidden rounded-2xl border border-line bg-s1">
+        <h3 class="sr-only">Cuarto at a glance</h3>
+        <div class="grid md:grid-cols-[2fr_3fr] lg:grid-cols-[5fr_7fr]">
+          <div class="relative flex min-h-[260px] items-center justify-center border-b border-line bg-s2 p-6 md:border-b-0 md:border-r">
+            <svg class="robot robot-live h-[220px] w-auto md:h-[320px]" viewBox="-10 -10 270 420" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Side view drawing of Cuarto: a wheeled base, a slim mast, a sensor head and an arm holding a padel racket.">
+              <path d="M68 60C120 8 170 0 205 14" stroke="var(--accent-ink)" stroke-dasharray="3 5" opacity=".8"/>
+              <circle cx="60" cy="62" r="7" fill="var(--accent)" stroke="none" class="ball-glow"/>
+              <rect class="fill-s1" x="45" y="330" width="150" height="34" rx="12"/>
+              <circle class="fill-s2" cx="75" cy="372" r="13"/><circle cx="75" cy="372" r="3" fill="currentColor"/>
+              <circle class="fill-s2" cx="120" cy="372" r="13"/><circle cx="120" cy="372" r="3" fill="currentColor"/>
+              <circle class="fill-s2" cx="165" cy="372" r="13"/><circle cx="165" cy="372" r="3" fill="currentColor"/>
+              <rect class="fill-s1" x="105" y="130" width="30" height="200" rx="15"/>
+              <path class="seam" d="M105 200h30M105 260h30"/>
+              <path d="M112 124v8M128 124v8"/>
+              <rect class="fill-s1" x="82" y="78" width="76" height="46" rx="14"/>
+              <rect class="lens" x="98" y="99" width="44" height="4" rx="2" stroke="none"/>
+              <text x="150" y="118" font-family="var(--font-mono)" font-size="9" fill="var(--fg-3)" stroke="none" text-anchor="end">C4</text>
+              <g class="arm">
+                <path d="M135 150 185 120 205 70"/>
+                <circle class="fill-s1" cx="185" cy="120" r="6"/>
+                <g transform="translate(223.7 23.6) rotate(22)">
+                  <path class="fill-s1" d="M0-28C18-28 25-16 25-2 25 14 14 24 6 28H-6C-14 24-25 14-25-2-25-16-18-28 0-28Z"/>
+                  <g stroke-width="1"><circle cx="-12" cy="-15" r="2.2"/><circle cx="-4" cy="-15" r="2.2"/><circle cx="4" cy="-15" r="2.2"/><circle cx="12" cy="-15" r="2.2"/><circle cx="-16" cy="-7" r="2.2"/><circle cx="-8" cy="-7" r="2.2"/><circle cx="0" cy="-7" r="2.2"/><circle cx="8" cy="-7" r="2.2"/><circle cx="16" cy="-7" r="2.2"/><circle cx="-12" cy="1" r="2.2"/><circle cx="-4" cy="1" r="2.2"/><circle cx="4" cy="1" r="2.2"/><circle cx="12" cy="1" r="2.2"/><circle cx="0" cy="9" r="2.2"/></g>
+                  <path d="M-6 28-3 36M6 28 3 36"/>
+                  <rect class="fill-s1" x="-4" y="36" width="8" height="14" rx="2"/>
+                </g>
+              </g>
+              <circle class="fill-s1" cx="135" cy="150" r="9"/>
+            </svg>
+            <p class="t-mono absolute left-5 top-4 text-fg-3" aria-hidden="true">Cuarto · side view</p>
+            <p class="t-mono absolute bottom-4 left-5 text-fg-3" aria-hidden="true"><span class="text-fg tnum">1.78</span> m · <span class="text-fg tnum">68</span> kg</p>
+          </div>
+          <dl class="grid grid-cols-1 min-[420px]:grid-cols-2">
+            <div class="border-b border-line p-6 min-[420px]:border-r lg:p-7">
+              <dt class="t-mono text-fg-3">Shot speed</dt>
+              <dd class="mt-4"><span class="t-stat text-fg">110</span> <span class="t-data text-fg-3">km/h</span></dd>
+              <dd class="mt-2 text-[14px] leading-[1.5] text-fg-2">Smash speed at the top end, adjustable for every level.</dd>
+            </div>
+            <div class="border-b border-line p-6 lg:p-7">
+              <dt class="t-mono text-fg-3">Lateral speed</dt>
+              <dd class="mt-4"><span class="t-stat text-fg">4.2</span> <span class="t-data text-fg-3">m/s</span></dd>
+              <dd class="mt-2 text-[14px] leading-[1.5] text-fg-2">Omnidirectional wheels on a soft tread that leaves no marks on the turf.</dd>
+            </div>
+            <div class="border-b border-line p-6 min-[420px]:border-b-0 min-[420px]:border-r lg:p-7">
+              <dt class="t-mono text-fg-3">Vision</dt>
+              <dd class="mt-4"><span class="t-stat text-fg">240</span> <span class="t-data text-fg-3">fps</span></dd>
+              <dd class="mt-2 text-[14px] leading-[1.5] text-fg-2">Six cameras track the ball and read rebounds off the glass and fence.</dd>
+            </div>
+            <div class="p-6 lg:p-7">
+              <dt class="t-mono text-fg-3">Battery</dt>
+              <dd class="mt-4"><span class="t-stat text-fg">3</span> <span class="t-data text-fg-3">h of play</span></dd>
+              <dd class="mt-2 text-[14px] leading-[1.5] text-fg-2">Hot-swap the battery in 90 seconds and keep playing.</dd>
+            </div>
+          </dl>
+        </div>
+        <details class="specs border-t border-line">
+          <summary class="flex min-h-12 items-center justify-between gap-4 px-6 py-3 text-[14px] font-medium text-fg hover:bg-s2 lg:px-7">
+            Full spec sheet
+            <svg class="chev text-fg-3" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+          </summary>
+          <dl class="grid gap-x-10 px-6 pb-6 text-[14px] md:grid-cols-2 lg:px-7 lg:pb-7">
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Height</dt><dd class="text-fg-2">1.78 m</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Weight</dt><dd class="text-fg-2">68 kg</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Base</dt><dd class="text-fg-2">Omnidirectional wheels, court-safe soft tread (no marks on artificial turf)</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Top lateral speed</dt><dd class="text-fg-2">4.2 m/s</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Reach</dt><dd class="text-fg-2">Two-axis arm with standard carbon padel racket, 2.3 m overhead reach</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Shot speed</dt><dd class="text-fg-2">Up to 110 km/h (smash), adjustable</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Shot library</dt><dd class="text-fg-2">34 shots: serve, return, volley, bandeja, víbora, lob, chiquita, smash, wall exits (off the back and side glass)</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Vision</dt><dd class="text-fg-2">6 cameras, ball tracking at 240 fps, reads glass and fence rebounds</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Skill levels</dt><dd class="text-fg-2">1.0 to 6.0 in half steps (matches common club rating scales)</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Battery</dt><dd class="text-fg-2">3 hours of play, hot-swap in 90 seconds</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Setup</dt><dd class="text-fg-2">Rolls out from a side-of-court dock, calibrates in 40 seconds</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Safety</dt><dd class="text-fg-2">Soft foam shell; stops within 0.3 s if a player enters its 1.2 m safety zone; CE certified</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">Court</dt><dd class="text-fg-2">Any standard 20 x 10 m court, indoor or outdoor; no court changes needed</dd></div>
+            <div class="flex flex-col gap-1 border-t border-line py-3 sm:flex-row sm:gap-6"><dt class="t-mono w-32 flex-none pt-0.5 text-fg-3">App</dt><dd class="text-fg-2">Rebote app (iOS, Android) and integrations with common club booking systems</dd></div>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section id="clubs" class="section-y border-b border-line" aria-labelledby="clubs-title">
+    <div class="wrap">
+      <p class="eyebrow"><b>03</b> · Clubs and players</p>
+      <h2 id="clubs-title" class="t-h2 mt-4 max-w-[18ch] text-fg">Clubs fill courts. Players get games.</h2>
+
+      <div class="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-6">
+        <figure class="card flex flex-col p-6 sm:col-span-2 sm:p-8 lg:col-span-7">
+          <span class="block text-[32px] font-semibold leading-none text-accent-ink" aria-hidden="true">&ldquo;</span>
+          <blockquote class="t-quote-lg mt-3 text-fg">
+            <p>Cancellations used to cost us around 40 court-hours a month. Now a group of three just adds Cuarto and plays. Our off-peak occupancy went from 52% to 81% in one season.</p>
+          </blockquote>
+          <figcaption class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+            <span class="flex items-center gap-3">
+              <span class="avatar ring" aria-hidden="true">JM</span>
+              <span class="text-[14px] leading-[1.45]"><span class="block font-medium text-fg">Javier Montoya</span><span class="block text-fg-3">General Manager, Club Pádel Turia, Valencia</span></span>
+            </span>
+            <span class="proof">12 courts</span>
+          </figcaption>
+        </figure>
+        <figure class="card flex flex-col p-6 sm:p-8 lg:col-span-5">
+          <blockquote class="text-fg"><p>I run drills from the coach's spot while Cuarto plays the fourth. My students face a real lob and a real wall exit, not a basket of feeds.</p></blockquote>
+          <figcaption class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+            <span class="flex items-center gap-3">
+              <span class="avatar" aria-hidden="true">GB</span>
+              <span class="text-[14px] leading-[1.45]"><span class="block font-medium text-fg">Giulia Benedetti</span><span class="block text-fg-3">Head Coach, Accademia Padel Navigli, Milan</span></span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure class="card flex flex-col p-6 sm:p-8 lg:col-span-5">
+          <blockquote class="text-fg"><p>Level 4.5 Cuarto doesn't get tired and doesn't feel sorry for me. I've drilled bandejas at 7 am for six months. My ranking shows it.</p></blockquote>
+          <figcaption class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+            <span class="flex items-center gap-3">
+              <span class="avatar" aria-hidden="true">EL</span>
+              <span class="text-[14px] leading-[1.45]"><span class="block font-medium text-fg">Erik Lindqvist</span><span class="block text-fg-3">Amateur player, Malmö</span></span>
+            </span>
+            <span class="proof">Rated 4.5</span>
+          </figcaption>
+        </figure>
+        <figure class="card flex flex-col p-6 sm:col-span-2 sm:p-8 lg:col-span-7">
+          <blockquote class="text-fg"><p>We ran three Cuartos through a weekend juniors event for warm-ups and practice matches. No-shows stopped being our problem.</p></blockquote>
+          <figcaption class="mt-auto flex flex-wrap items-center justify-between gap-4 pt-8">
+            <span class="flex items-center gap-3">
+              <span class="avatar" aria-hidden="true">NA</span>
+              <span class="text-[14px] leading-[1.45]"><span class="block font-medium text-fg">Noura Al Hashimi</span><span class="block text-fg-3">Events Director, Gulf Padel Series, Dubai</span></span>
+            </span>
+            <span class="proof">3 units</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <dl class="mt-4 grid overflow-hidden rounded-xl border border-line sm:grid-cols-3 lg:mt-6">
+        <div class="border-b border-line p-6 sm:border-b-0 sm:border-r lg:p-7">
+          <dt class="t-mono text-fg-3">Off-peak occupancy at Club Pádel Turia</dt>
+          <dd class="mt-3 flex items-baseline gap-2"><span class="t-stat text-fg">81%</span><span class="t-data text-fg-3">up from 52%</span></dd>
+        </div>
+        <div class="border-b border-line p-6 sm:border-b-0 sm:border-r lg:p-7">
+          <dt class="t-mono text-fg-3">From dock to first serve</dt>
+          <dd class="mt-3 flex items-baseline gap-2"><span class="t-stat text-fg">40</span><span class="t-data text-fg-3">seconds</span></dd>
+        </div>
+        <div class="p-6 lg:p-7">
+          <dt class="t-mono text-fg-3">Shots in the library</dt>
+          <dd class="mt-3 flex items-baseline gap-2"><span class="t-stat text-fg">34</span><span class="t-data text-fg-3">glass included</span></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="section-y border-b border-line" aria-labelledby="pricing-title">
+    <div class="wrap">
+      <div class="text-center">
+        <p class="eyebrow"><b>04</b> · Pricing</p>
+        <h2 id="pricing-title" class="t-h2 mt-4 text-fg">Three ways to get a fourth.</h2>
+      </div>
+
+      <div class="mx-auto mt-10 grid max-w-[560px] items-start gap-6 sm:mt-12 lg:mt-16 lg:max-w-none lg:grid-cols-3">
+        <!-- Featured first in the DOM so it leads on mobile -->
+        <article class="tier featured lg:order-2" aria-labelledby="tier-club">
+          <div class="flex items-start justify-between gap-3">
+            <h3 id="tier-club" class="t-h3 text-fg">Club</h3>
+            <span class="badge">Most popular</span>
+          </div>
+          <p class="mt-1.5 min-h-[2lh] text-[14px] text-fg-2">For club owners and managers</p>
+          <p class="mt-4 flex items-baseline gap-2"><span class="t-price text-fg">€1,150</span><span class="t-data text-fg-3">/ court / month</span></p>
+          <p class="mt-2 text-[13px] text-fg-3">Installation and staff training included</p>
+          <a href="#signup" data-intent="club" data-cta="pricing-club" class="btn btn-primary mt-6 w-full">Book a demo</a>
+          <hr class="mb-5 mt-7 border-line">
+          <p class="t-mono text-fg-3">Includes</p>
+          <ul class="mt-4 space-y-3 text-[14px] text-fg-2">
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Cuarto on lease, docked at the court</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Set your own player price and keep the revenue</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Booking system integration and front-desk dashboard</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Maintenance, spare battery and software updates included</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Next-day on-site service from regional hubs</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>12-month minimum term</li>
+          </ul>
+        </article>
+
+        <article class="tier lg:order-1" id="drop-in" aria-labelledby="tier-drop">
+          <h3 id="tier-drop" class="t-h3 text-fg">Drop-in</h3>
+          <p class="mt-1.5 min-h-[2lh] text-[14px] text-fg-2">For players</p>
+          <p class="mt-4 flex items-baseline gap-2"><span class="t-price text-fg">€9</span><span class="t-data text-fg-3">/ hour</span></p>
+          <p class="mt-2 text-[13px] text-fg-3">On top of your court booking</p>
+          <a href="#signup" data-intent="player" data-cta="pricing-dropin" class="btn btn-secondary mt-6 w-full">Find a court</a>
+          <hr class="mb-5 mt-7 border-line">
+          <p class="t-mono text-fg-3">Includes</p>
+          <ul class="mt-4 space-y-3 text-[14px] text-fg-2">
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Book Cuarto by the hour at any partner club</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Choose level 1.0 to 6.0 and side</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Match stats and shot replays in the app</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Cancel free up to 2 hours before</li>
+          </ul>
+        </article>
+
+        <article class="tier lg:order-3" aria-labelledby="tier-fed">
+          <h3 id="tier-fed" class="t-h3 text-fg">Federation</h3>
+          <p class="mt-1.5 min-h-[2lh] text-[14px] text-fg-2">For academies, federations and tournaments</p>
+          <p class="mt-4 flex items-baseline gap-2"><span class="t-price text-fg">Custom</span><span class="t-data text-fg-3">pricing</span></p>
+          <p class="mt-2 text-[13px] text-fg-3">From 6 units</p>
+          <a href="mailto:hola@rebote.robotics?subject=Federation%20fleet" class="btn btn-secondary mt-6 w-full">Talk to sales</a>
+          <hr class="mb-5 mt-7 border-line">
+          <p class="t-mono text-fg-3">Includes</p>
+          <ul class="mt-4 space-y-3 text-[14px] text-fg-2">
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Fleets for academies, national programs and events</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Event deployment: delivery, setup and on-site technician</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Coach dashboard with player progress across your squad</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Custom drills and shot sequences</li>
+            <li class="flex gap-2.5"><svg class="check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>Dedicated account manager</li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="t-mono mt-8 text-center text-fg-3"><span class="block md:inline">All prices exclude VAT</span><span class="mx-2.5 hidden md:inline" aria-hidden="true">·</span><span class="mt-1 block md:mt-0 md:inline">Club leases include installation and staff training</span></p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA + SIGNUP -->
+  <section id="signup" class="section-y" aria-labelledby="signup-title">
+    <div class="wrap">
+      <div class="cta-panel text-center">
+        <div class="cta-art" aria-hidden="true">
+          <svg class="h-full w-full" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--court-line)" stroke-width="1.5" opacity=".5">
+            <rect x="40" y="30" width="920" height="440"/>
+            <path d="M500 30v440M180 30v440M820 30v440M180 250h640"/>
+          </svg>
+        </div>
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="relative">
+          <h2 id="signup-title" class="t-h2 mx-auto max-w-[720px] text-fg">Your fourth is ready when you are.</h2>
+          <p class="t-lede mx-auto mt-4 max-w-[48ch]">Put Cuarto on your courts and stop losing bookings to a missing player. Or find a club near you and play tonight.</p>
+
+          <div class="mx-auto mt-8 max-w-[480px]">
+            <form id="signup-form" class="text-left">
+              <input type="hidden" name="cta" id="cta-source" value="direct">
+              <input type="hidden" name="utm" id="utm-source" value="">
+              <fieldset class="seg sm:mx-auto sm:flex sm:w-fit">
+                <legend class="sr-only">What are you after?</legend>
+                <input type="radio" name="intent" id="intent-club" value="club" checked>
+                <label for="intent-club">I run a club</label>
+                <input type="radio" name="intent" id="intent-player" value="player">
+                <label for="intent-player">I want to play</label>
+              </fieldset>
+              <div id="city-row" class="mt-3" hidden>
+                <label for="city" class="sr-only">Your city</label>
+                <input id="city" name="city" type="text" class="field" autocomplete="address-level2" placeholder="Your city, e.g. Valencia">
+              </div>
+              <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                <label for="email" class="sr-only">Email address</label>
+                <input id="email" name="email" type="email" class="field sm:flex-1" autocomplete="email" inputmode="email" required placeholder="you@yourclub.com" aria-describedby="email-error email-hint">
+                <button type="submit" class="btn btn-primary btn-lg" id="signup-btn"><span id="signup-label">Book a demo</span></button>
+              </div>
+              <p id="email-error" class="form-error mt-2 flex items-center gap-1.5 empty:hidden" aria-live="polite"></p>
+              <p id="email-hint" class="mt-3 text-center text-[13px] text-fg-3">We'll reply within one working day to set up a demo at your club.</p>
+              <p class="mt-2 text-center text-[13px] text-fg-3">By sending this you agree to our <a href="mailto:hola@rebote.robotics?subject=Privacy" style="color:var(--fg-2);text-decoration:underline">privacy policy</a>.</p>
+            </form>
+            <div id="signup-success" class="flex min-h-12 items-center justify-center gap-2.5 text-fg" tabindex="-1" role="status" hidden>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="var(--success)" stroke-width="1.5"/><path d="m6 10.5 2.6 2.5L14 7.5" stroke="var(--success)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="signup-success-text">You're on the list. We'll write from hola@rebote.robotics.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line pb-12 pt-16">
+  <div class="wrap">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-5 lg:grid-cols-12">
+      <div class="col-span-2 lg:col-span-4">
+        <a href="#top" class="inline-flex items-center gap-2 rounded-md" aria-label="Rebote, back to top">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="var(--accent)"/><path d="M2.6 5.5c3.2 2.4 3.2 6.6 0 9M17.4 5.5c-3.2 2.4-3.2 6.6 0 9" fill="none" stroke="var(--bg)" stroke-width="1.5"/></svg>
+          <span class="text-[18px] font-semibold tracking-[-0.04em] text-fg">rebote</span>
+        </a>
+        <p class="mt-4 text-[14px] text-fg-2">Never short a fourth.</p>
+        <p class="mt-1 text-[14px] text-fg-3">Rebote Robotics S.L. · Valencia, Spain · Founded 2023</p>
+      </div>
+      <nav class="lg:col-span-2 lg:col-start-7" aria-label="Product">
+        <p class="t-mono text-fg-3">Product</p>
+        <ul class="mt-4 space-y-2.5">
+          <li><a class="foot-link" href="#how">How it works</a></li>
+          <li><a class="foot-link" href="#clubs">Clubs</a></li>
+          <li><a class="foot-link" href="#pricing">Pricing</a></li>
+        </ul>
+      </nav>
+      <nav class="lg:col-span-2" aria-label="Company">
+        <p class="t-mono text-fg-3">Company</p>
+        <ul class="mt-4 space-y-2.5">
+          <li><a class="foot-link" href="mailto:hola@rebote.robotics">hola@rebote.robotics</a></li>
+        </ul>
+      </nav>
+      <nav class="lg:col-span-2" aria-label="Legal">
+        <p class="t-mono text-fg-3">Legal</p>
+        <ul class="mt-4 space-y-2.5">
+          <li><a class="foot-link" href="#how">Safety</a></li>
+          <li><a class="foot-link" href="mailto:hola@rebote.robotics?subject=Privacy">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="t-mono mt-12 border-t border-line pt-6 normal-case tracking-normal text-fg-3">© 2026 Rebote Robotics. Cuarto is a trademark of Rebote Robotics S.L.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Theme toggle */
+  var toggles = document.querySelectorAll('[data-theme-toggle]');
+  function syncToggle() {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    toggles.forEach(function (b) { b.setAttribute('aria-label', 'Switch to ' + next + ' theme'); });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', next === 'light' ? '#0A0B0D' : '#FAFAF9');
+  }
+  syncToggle();
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-anim');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('rebote-theme', next); } catch (e) {}
+      syncToggle();
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 300);
+    });
+  });
+
+  /* Nav border on scroll */
+  var nav = document.getElementById('top-nav');
+  function onScroll() { nav.classList.toggle('is-scrolled', window.scrollY > 8); updateSteps(); }
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menu-btn');
+  var sheet = document.getElementById('menu-sheet');
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.querySelector('path').setAttribute('d', open ? 'M5 5l10 10M15 5 5 15' : 'M3 6h14M3 14h14');
+    sheet.hidden = !open;
+    nav.classList.toggle('menu-open', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+  });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', function (m) { if (m.matches) setMenu(false); });
+
+  /* Steps rail: light up the step in view */
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var wide = window.matchMedia('(min-width: 1024px)');
+  var sequenced = false;
+  function setActive(active) {
+    steps.forEach(function (s, i) {
+      s.classList.toggle('is-active', i === active);
+      s.classList.toggle('is-past', i < active);
+    });
+  }
+  function updateSteps() {
+    if (!steps.length) return;
+    if (wide.matches) {
+      // Side by side, all three are in view at once: walk through them once.
+      if (!sequenced && steps[0].getBoundingClientRect().top < window.innerHeight * 0.75) {
+        sequenced = true;
+        if (reduce.matches) { setActive(steps.length - 1); return; }
+        steps.forEach(function (_, i) { setTimeout(function () { setActive(i); }, 200 + i * 700); });
+      }
+      return;
+    }
+    var line = window.innerHeight * 0.7, active = -1;
+    steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) active = i; });
+    setActive(active);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; onScroll(); });
+  }, { passive: true });
+  onScroll();
+
+  /* Hero telemetry */
+  var court = document.getElementById('court');
+  var shotA = document.getElementById('shotA');
+  var rally = document.getElementById('rally');
+  function rand(min, max) { return min + Math.random() * (max - min); }
+  if (reduce.matches && court && court.pauseAnimations) court.pauseAnimations();
+  if (shotA && !reduce.matches) {
+    var n = 14;
+    shotA.addEventListener('beginEvent', function () {
+      var ball = Math.round(rand(78, 96)), lat = rand(2.6, 3.8).toFixed(1);
+      document.querySelectorAll('[data-tick="ball"]').forEach(function (el) { el.textContent = ball; });
+      document.querySelectorAll('[data-tick="lat"]').forEach(function (el) { el.textContent = lat; });
+      rally.textContent = String(n++);
+    });
+  }
+
+  /* Signup: intent + submit */
+  var form = document.getElementById('signup-form');
+  var email = document.getElementById('email');
+  var errorEl = document.getElementById('email-error');
+  var hint = document.getElementById('email-hint');
+  var btn = document.getElementById('signup-btn');
+  var label = document.getElementById('signup-label');
+  var success = document.getElementById('signup-success');
+  var successText = document.getElementById('signup-success-text');
+  var copy = {
+    club: { btn: 'Book a demo', hint: "We'll reply within one working day to set up a demo at your club.", placeholder: 'you@yourclub.com',
+            done: "You're on the list. We'll write from hola@rebote.robotics within one working day." },
+    player: { btn: 'Find a court', hint: "Add your city and we'll email you the partner clubs near you. Nothing else.", placeholder: 'you@example.com',
+              done: "You're on the list. We'll send the clubs near you from hola@rebote.robotics." }
+  };
+  function intent() { return form.querySelector('input[name="intent"]:checked').value; }
+  function applyIntent() {
+    var c = copy[intent()];
+    label.textContent = c.btn; hint.textContent = c.hint; email.placeholder = c.placeholder;
+    document.getElementById('city-row').hidden = intent() !== 'player';
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'intent') applyIntent(); });
+  document.querySelectorAll('a[data-intent]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var r = document.getElementById('intent-' + a.getAttribute('data-intent'));
+      if (r) { r.checked = true; applyIntent(); }
+      document.getElementById('cta-source').value = a.getAttribute('data-cta') || 'unknown';
+      setTimeout(function () { email.focus({ preventScroll: true }); }, 0);
+    });
+  });
+  applyIntent();
+  document.getElementById('utm-source').value = location.search.slice(1);
+
+  form.setAttribute('novalidate', '');
+  var alertIcon = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="6"/><path d="M7 4v3.5M7 10h.01"/></svg>';
+  function showError(msg) {
+    errorEl.innerHTML = alertIcon + '<span></span>';
+    errorEl.lastChild.textContent = msg;
+    email.setAttribute('aria-invalid', 'true');
+  }
+  function clearError() { errorEl.textContent = ''; email.removeAttribute('aria-invalid'); }
+  email.addEventListener('input', function () { if (email.getAttribute('aria-invalid')) clearError(); });
+  function showSending() {
+    btn.style.minWidth = btn.offsetWidth + 'px';
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    label.hidden = true;
+    var s = document.createElement('span'); s.className = 'spinner'; s.setAttribute('aria-hidden', 'true'); btn.appendChild(s);
+    var sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = 'Sending'; btn.appendChild(sr);
+    email.readOnly = true;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!v) { showError('Enter your email address.'); email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { showError("That doesn't look like an email address. Check for a typo."); email.focus(); return; }
+    clearError(); showSending();
+    /* No backend on this build: confirm in the page. */
+    setTimeout(function () {
+      successText.textContent = copy[intent()].done;
+      form.hidden = true; success.hidden = false; success.classList.add('fade-swap'); success.focus();
+    }, 450);
+  });
+})();
+</script>
+</body>
+</html>

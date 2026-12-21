@@ -1,0 +1,54 @@
+/* Cuarto Robotics, direction: off-the-glass.
+   Every colour on the page comes from this file. Hex first as the fallback,
+   OKLCH below for browsers that support it. One meaning per colour. */
+
+:root {
+  /* Day ground: pale court air with a cool glass cast. Hero and footer. */
+  --ground: #f0f6f6;
+  /* A step deeper: the plan section, so it reads as its own sheet. */
+  --ground-2: #e3edee;
+  /* Text and line work. */
+  --ink: #171f26;
+  /* Secondary text: descriptors, captions, dimension figures. 5.5:1 on ground. */
+  --ink-2: #5c646c;
+  /* Hairlines that are not text: court lines, dimension lines, the floor slab. */
+  --rule: #a4acb1;
+  /* Glass, and only glass: the 3 m end walls. */
+  --glass: #bedfdd;
+  --glass-edge: #538c8b;
+
+  /* Night ground: the pinned "Off the glass" sequence. */
+  --night: #0f1820;
+  --night-ink: #ecf1f3;
+  --night-ink-2: #a9b3b8;
+  --night-rule: #4b545b;
+  --night-glass: #225050;
+  --night-glass-edge: #67acac;
+
+  /* The accent, with one meaning: the ball and its path.
+     Solid = where the ball went. Dashed = where P4 predicts it will go. */
+  --trace: #e04e24;
+  --trace-night: #f97c3d;
+}
+
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --ground: oklch(0.968 0.006 200);
+    --ground-2: oklch(0.938 0.010 205);
+    --ink: oklch(0.235 0.018 245);
+    --ink-2: oklch(0.50 0.016 245);
+    --rule: oklch(0.74 0.012 235);
+    --glass: oklch(0.88 0.035 192);
+    --glass-edge: oklch(0.60 0.06 195);
+
+    --night: oklch(0.205 0.020 245);
+    --night-ink: oklch(0.955 0.006 220);
+    --night-ink-2: oklch(0.76 0.014 230);
+    --night-rule: oklch(0.44 0.016 240);
+    --night-glass: oklch(0.40 0.05 195);
+    --night-glass-edge: oklch(0.70 0.07 195);
+
+    --trace: oklch(0.62 0.19 36);
+    --trace-night: oklch(0.72 0.17 45);
+  }
+}

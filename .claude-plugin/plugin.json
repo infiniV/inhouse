@@ -1,0 +1,10 @@
+{
+  "name": "inhouse",
+  "version": "0.1.0",
+  "description": "Runs a website build the way a design agency would, with sourced facts, a scroll storyboard, competing design directions judged against real references, and owner gates, ending at a local site or branch.",
+  "author": {
+    "name": "infiniV"
+  },
+  "repository": "https://github.com/infiniV/inhouse",
+  "license": "MIT"
+}

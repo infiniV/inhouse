@@ -1,0 +1,65 @@
+/* Cuarto Robotics, direction "player-four". Every colour on the page comes from here.
+   OKLCH with a hex fallback: the hex line is declared first, the OKLCH line overrides it
+   where the browser supports it. Contrast checked from the real sRGB values (see DESIGN.md). */
+
+:root {
+  /* Ground: a cool pale hall grey, the page and the space above the court. */
+  --ground: #f0f3f6;
+  --ground: oklch(0.962 0.005 250);
+  /* Hall floor around the court, one step down from the ground. */
+  --ground-2: #dde2e8;
+  --ground-2: oklch(0.906 0.011 250);
+
+  /* Ink: all type on the ground, the robot's outlines, the P4 mark. 14.9:1 on ground. */
+  --ink: #171e2a;
+  --ink: oklch(0.235 0.025 258);
+  /* Ink, second tone: descriptors and captions on the ground. 5.3:1 on ground. */
+  --ink-2: #5e6570;
+  --ink-2: oklch(0.505 0.02 258);
+
+  /* Court: the playing surface. Means "the court" and nothing else. */
+  --court: #254971;
+  --court: oklch(0.40 0.08 252);
+  /* Court, deep: the ground of the off-the-glass elevation (the court seen side-on). */
+  --court-deep: #1d3656;
+  --court-deep: oklch(0.33 0.065 255);
+  /* Second tone of text on court surfaces. 5.3:1 on court, 7.0:1 on court-deep. */
+  --on-court-2: #b4c6db;
+  --on-court-2: oklch(0.82 0.035 250);
+
+  /* Accent: Cuarto P4 itself. Its lidar ring, racket face, its track, its predicted path,
+     its returns. Never used for type, never for buttons, never for warnings.
+     4.1:1 on court, 5.5:1 on court-deep (graphics need 3:1). */
+  --p4: #fb9344;
+  --p4: oklch(0.76 0.155 55);
+
+  /* Glass is drawn from colours already here at partial strength, so it adds no new hue.
+     On the pale hall it is a faint court-deep tint; on the dark elevation, the ground's. */
+  --glass-light: rgb(29 54 86 / 0.09);
+  --glass-light: oklch(0.33 0.065 255 / 0.09);
+  --glass-light-edge: rgb(23 30 42 / 0.55);
+  --glass-light-edge: oklch(0.235 0.025 258 / 0.55);
+  --glass: rgb(240 243 246 / 0.16);
+  --glass: oklch(0.962 0.005 250 / 0.16);
+  --glass-edge: rgb(240 243 246 / 0.75);
+  --glass-edge: oklch(0.962 0.005 250 / 0.75);
+  --line: #f0f3f6;
+  --line: oklch(0.962 0.005 250);
+  --net: rgb(23 30 42 / 0.5);
+  --net: oklch(0.235 0.025 258 / 0.5);
+  --shadow: rgb(23 30 42 / 0.28);
+  --shadow: oklch(0.235 0.025 258 / 0.28);
+  --hairline: rgb(23 30 42 / 0.14);
+  --hairline: oklch(0.235 0.025 258 / 0.14);
+
+  /* Type */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* One easing family for every reveal. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Spacing grows with the width so wide screens breathe. */
+  --gutter: clamp(20px, 3.4vw, 88px);
+  --nav-h: 64px;
+}

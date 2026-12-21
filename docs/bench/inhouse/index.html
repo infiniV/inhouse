@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuarto Robotics — Cuarto P4, the fourth player for your courts</title>
+  <meta name="description" content="Cuarto P4 is a padel robot that moves across its half, plays the ball off the glass and keeps score. Book a free demo at your club.">
+  <meta name="theme-color" content="#efeae3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cuarto Robotics">
+  <meta property="og:title" content="Cuarto P4. The fourth player for your courts.">
+  <meta property="og:description" content="A padel robot that moves across its half, plays the ball off the glass and keeps score. Book a free demo at your club.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Line drawing of Cuarto P4 returning a ball on a padel court, with the headline: Cuarto P4. The fourth player for your courts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/plexmono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-solid="false" data-open="false">
+    <a class="wordmark" href="#top" aria-label="Cuarto Robotics, home">
+      <svg class="wordmark-mark" viewBox="0 0 20 20" aria-hidden="true">
+        <rect x="1" y="1" width="18" height="18" rx="0" />
+        <line x1="10" y1="1" x2="10" y2="19" />
+        <line x1="1" y1="10" x2="19" y2="10" />
+        <rect class="wordmark-fourth" x="10" y="10" width="9" height="9" />
+      </svg>
+      <span>Cuarto Robotics</span>
+    </a>
+    <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><line class="nav-menu-a" x1="2" y1="7" x2="18" y2="7" /><line class="nav-menu-b" x1="2" y1="13" x2="18" y2="13" /></svg>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#robot">The robot</a>
+      <a href="#on-court">On court</a>
+      <a href="#clubs">For clubs</a>
+      <a href="#team">Team</a>
+      <a class="nav-links-demo" href="#demo">Book a demo</a>
+    </nav>
+    <a class="button button-small nav-demo" href="#demo">Book a demo</a>
+  </header>
+
+  <main id="main">
+    <!-- First screen: player four -->
+    <section class="hero sheet" id="top" aria-labelledby="hero-title">
+      <figure class="hero-figure">
+        <div class="stage stage-hero" id="hero-stage" role="img"
+             aria-label="Line drawing, end elevation of a padel court seen from behind the far glass. Cuarto P4 stands on its half behind the net, racket up. A ball crosses the net, bounces, P4 slides two steps sideways and returns it. Dimensions: court 10 m wide, glass 3 m, fence 1 m, net 0.88 m at its centre, P4 1.78 m tall."></div>
+        <figcaption class="hero-caption"><span class="caption">Cuarto P4 on a 10 x 20&nbsp;m court, drawn in code to scale.</span><span class="keyplan sheet" id="hero-key" aria-hidden="true"></span></figcaption>
+      </figure>
+      <div class="hero-copy">
+        <h1 id="hero-title" class="hero-title"><span class="t-strong">Cuarto P4.</span> <span class="t-soft">The fourth player for your courts.</span></h1>
+        <p class="hero-body">A padel robot that moves across its half, plays the ball off the glass and keeps score. Three people book a court, P4 takes the fourth place, and the game is a full doubles match.</p>
+        <a class="button hero-button" href="#demo">Book a demo</a>
+      </div>
+    </section>
+
+    <!-- It plays back -->
+    <section class="plays sheet" id="plays-back" aria-labelledby="plays-title">
+      <div class="plays-head">
+        <h2 id="plays-title" class="h2">A ball machine feeds. <span class="t-soft">P4 plays back.</span></h2>
+        <p class="plays-body">A ball machine sends balls from one spot. Cuarto P4 moves, reads your shot and returns it, so every point is a real exchange that can be won or lost. It plays at 12 levels, from a first session to regional competition, and the coach or player can change the level between points.</p>
+      </div>
+      <div class="plays-pair">
+        <figure class="plan">
+          <div class="stage stage-plan" id="plan-machine" role="img"
+               aria-label="Plan of a 10 by 10 m half court. A ball machine sits at one fixed point near the back glass; a fan of feed lines leaves that single point toward the net."></div>
+          <figcaption class="caption">Ball machine: one origin.</figcaption>
+        </figure>
+        <figure class="plan">
+          <div class="stage stage-plan" id="plan-p4" role="img"
+               aria-label="Plan of the same 10 by 10 m half court. Cuarto P4's track crosses the half; each return leaves from the point where the ball was met."></div>
+          <figcaption class="caption">Cuarto P4: the ball is met wherever it is.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Off the glass: the page's one scroll-driven idea -->
+    <section class="glass sheet-dark" id="off-the-glass" aria-labelledby="glass-title">
+      <div class="glass-pin">
+        <div class="glass-head">
+          <h2 id="glass-title" class="h2">It reads the glass.</h2>
+          <p class="glass-body">Cuarto P4 predicts where the ball will go after it bounces off the back or side glass, and plays it after the rebound, the way a padel player does.</p>
+          <ol class="gnum" aria-hidden="true">
+            <li class="gnum-step is-current" data-step="0"><span class="gnum-value">240</span><span class="gnum-unit">frames per second</span></li>
+            <li class="gnum-step" data-step="1"><span class="gnum-value">160</span><span class="gnum-unit">milliseconds</span></li>
+            <li class="gnum-step" data-step="2"><span class="gnum-value">3</span><span class="gnum-unit">m</span></li>
+            <li class="gnum-step" data-step="3"><span class="gnum-value">0.15–2.70</span><span class="gnum-unit">m</span></li>
+          </ol>
+        </div>
+        <div class="glass-stage-wrap">
+          <div class="stage stage-glass" id="glass-stage" role="img"
+               aria-label="Side elevation of the court to scale, from the far-side contact to Cuarto P4's back glass: net 0.88 m at its centre, service line 6.95 m from the net, back glass 3 m with 1 m of fence above. One point in four steps: the opponent's contact on the far side, the bounce, the ball off the back glass, and P4's return after the rebound. P4's predicted path off the glass is drawn before the ball reaches it."></div>
+          <ol class="glass-captions" id="glass-captions">
+            <li class="gcap is-on is-current" data-step="0">Two stereo camera pairs in the head run at 240 frames per second, with two clip-on cameras on the back fence at the far end of the court.</li>
+            <li class="gcap" data-step="1">The return is decided within 160 milliseconds of your contact.</li>
+            <li class="gcap" data-step="2">The glass is 3&nbsp;m high, with 1&nbsp;m of fence above it. A ball that bounces and then hits the glass stays in play and must be returned before its second bounce.</li>
+            <li class="gcap" data-step="3">Contact anywhere from 0.15&nbsp;m to 2.70&nbsp;m, so low balls off the glass and overheads are both in reach.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- The robot -->
+    <section class="section robot sheet-dark" id="robot" aria-labelledby="robot-title">
+      <h2 id="robot-title" class="h2">Built for the court it plays on.</h2>
+      <p class="robot-body">A low drive base, a telescoping mast and one arm that holds a standard padel racket. Four omnidirectional wheels with turf treads for sand-filled artificial grass let it step sideways, back and forward like a player.</p>
+      <figure class="robot-sheet">
+        <div class="stage stage-robot" id="robot-stage" role="img"
+             aria-label="Line drawing of Cuarto P4 in side and front elevation, to scale: a low drive base on four omnidirectional wheels, a telescoping mast, a head with two stereo camera pairs and one arm holding a padel racket in a quick-release grip. Dimension lines run from each part to its callout."></div>
+        <ul class="robot-notes" id="robot-notes">
+          <li data-dim="height"><span class="robot-note-key" aria-hidden="true">1.78&nbsp;m</span> <span class="robot-note-text">1.78&nbsp;m standing. The mast extends for overheads.</span></li>
+          <li data-dim="shot"><span class="robot-note-key" aria-hidden="true">105&nbsp;km/h</span> <span class="robot-note-text">20 to 105&nbsp;km/h. Groundstrokes and volleys up to 85&nbsp;km/h, smashes up to 105&nbsp;km/h.</span> <span class="robot-note-aside">For scale, amateur smashes in play measured 104.5&nbsp;km/h on a radar gun.</span></li>
+          <li data-dim="racket"><span class="robot-note-key" aria-hidden="true">30&nbsp;s</span> <span class="robot-note-text">Holds any regulation padel racket in a quick-release grip. A racket change takes 30 seconds.</span></li>
+          <li data-dim="balls"><span class="robot-note-key" aria-hidden="true">24 balls</span> <span class="robot-note-text">Carries 24 balls in its base and collects loose balls from the floor between points.</span></li>
+          <li data-dim="power"><span class="robot-note-key" aria-hidden="true">2 x 3&nbsp;h</span> <span class="robot-note-text">Two hot-swap battery packs, 3 hours of play each, 6 hours in total. A pack recharges in 90 minutes.</span></li>
+          <li data-dim="base"><span class="robot-note-key" aria-hidden="true">0.68&nbsp;m</span> <span class="robot-note-text">0.68 x 0.68&nbsp;m footprint. 61&nbsp;kg with both batteries fitted.</span></li>
+          <li data-dim="speed"><span class="robot-note-key" aria-hidden="true">4.2&nbsp;m/s</span> <span class="robot-note-text">4.2&nbsp;m/s on court, across its full 10 x 10&nbsp;m half without leaving the playing surface.</span></li>
+        </ul>
+        <figcaption class="caption robot-caption">Cuarto P4 in elevation, drawn in code to its published dimensions. The form of the parts is illustrative.</figcaption>
+      </figure>
+      <div class="robot-foot">
+        <figure class="grip">
+          <div class="stage stage-grip" id="grip-stage" role="img"
+               aria-label="Close crop at larger scale: Cuarto P4's quick-release grip holding a regulation padel racket, 45.5 cm long and 26 cm wide, with the perforated face."></div>
+          <figcaption class="caption">The quick-release grip on a regulation racket, 45.5 x 26&nbsp;cm at most. The racket limits are the FIP's; the grip design is illustrative.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Four ways to play -->
+    <section class="section modes sheet" id="modes" aria-labelledby="modes-title">
+      <h2 id="modes-title" class="h2">Four modes. <span class="t-soft">One of them is a partner.</span></h2>
+      <div class="modes-grid">
+        <figure class="modes-fourth">
+          <div class="stage stage-fourth" id="plan-fourth" role="img"
+               aria-label="Plan of a 10 by 20 m padel court with a doubles match: two players on one side of the net, one player and Cuarto P4 on the other, P4 in the fourth place."></div>
+          <figcaption class="mode mode-lead">
+            <h3 class="h3">Fourth Player</h3>
+            <p>P4 joins a doubles match as the missing partner.</p>
+          </figcaption>
+        </figure>
+        <div class="modes-list">
+          <div class="mode">
+            <h3 class="h3">Match</h3>
+            <p>P4 serves underhand at waist height after bouncing the ball, plays out full points and keeps score, including the golden point.</p>
+          </div>
+          <div class="mode">
+            <h3 class="h3">Rally and Drill</h3>
+            <p>In Rally, P4 trades groundstrokes and volleys with one player from the baseline and keeps the rally going for as long as the player does. In Drill, the coach sets a pattern, such as crosscourt backhands, bandeja and vibora feeds or lobs to the glass, and P4 repeats it at the chosen pace without tiring.</p>
+          </div>
+          <p class="modes-close">After each session P4 sends the player a short report of shots played, rally lengths and the shots that won or lost points.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safe on a busy court -->
+    <section class="section safety sheet" id="safety" aria-labelledby="safety-title">
+      <div class="safety-grid">
+        <div class="safety-copy">
+          <h2 id="safety-title" class="h2">It stops for people and stays on its side.</h2>
+          <p class="safety-body">A ring of short-range lidar stops Cuarto P4 within 0.3&nbsp;m if a person comes within 1.5&nbsp;m of it. It never crosses the net.</p>
+          <p class="caption safety-setup">Setting up on a new court takes 15 minutes, including a 4-minute calibration lap in which P4 rolls the perimeter and maps the glass.</p>
+        </div>
+        <figure class="safety-figure">
+          <div class="stage stage-safe" id="plan-safe" role="img"
+               aria-label="Plan of Cuarto P4's 10 by 10 m half court, to scale. A dashed calibration lap runs round the perimeter of its half. A 1.5 m lidar ring surrounds P4; a person has stepped inside it and P4's stop distance of 0.3 m is marked. The net is drawn as a hard line P4 does not cross."></div>
+          <figcaption class="caption">Plan to scale from Cuarto's published figures. The lap is drawn round P4's own half, because it never crosses the net; P4's position and the person are illustrative.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- For clubs -->
+    <section class="section clubs sheet" id="clubs" aria-labelledby="clubs-title">
+      <div class="clubs-head">
+        <h2 id="clubs-title" class="h2">Peak hours sell themselves. <span class="t-soft">The rest of the day makes the difference.</span></h2>
+        <p class="clubs-body">A member adds P4 to a court booking for 8 euros per player per hour, through the booking system the club already uses. The club sets that price and keeps the revenue; Cuarto Robotics takes no share of court fees.</p>
+      </div>
+      <div class="figures">
+        <div class="figure-item">
+          <p class="figure-value" aria-hidden="true">38<span class="figure-unit">%</span></p>
+          <div class="figure-bar" aria-hidden="true"><span style="width:38%"></span></div>
+          <p class="figure-line">In Pista Norte's first 6 months with P4, 38% of its P4 bookings were made on weekdays before 5 pm, the hours the club called its quietest.</p>
+        </div>
+        <div class="figure-item">
+          <p class="figure-value" aria-hidden="true">14<span class="figure-unit figure-unit-words">slots a week</span></p>
+          <p class="figure-line">At Glasshouse Padel, P4 filled 14 weekday daytime slots a week in its first 8 weeks, in hours that had mostly gone unbooked.</p>
+        </div>
+      </div>
+      <div class="market">
+        <p class="market-line">Top clubs earn about 3,500 euros in booking revenue per court per month; the least efficient earn 736 euros. At major UK clubs, peak-hour occupancy is about 85%.</p>
+        <p class="caption">Market figures from the Playtomic Global Padel Report 2026, which counts 19.4 million players and 58,300 courts worldwide.</p>
+      </div>
+      <figure class="booking">
+        <div class="booking-row" role="img" aria-label="Drawing of a court booking: weekday morning, one court, three players plus Cuarto P4, with the Cuarto P4 add-on at 8 euros per player per hour.">
+          <div class="booking-bar" aria-hidden="true"></div>
+          <div class="booking-p4" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="booking-p4-mark"><rect x="3" y="3" width="18" height="18" /><rect class="booking-p4-fourth" x="12" y="12" width="9" height="9" /></svg>
+          </div>
+          <div class="booking-text" aria-hidden="true">
+            <p class="booking-cell booking-when"><span class="booking-k">When</span> <span class="booking-v">Weekday, morning</span></p>
+            <p class="booking-cell booking-court"><span class="booking-k">Booking</span> <span class="booking-v">1 court</span></p>
+            <p class="booking-cell booking-players"><span class="booking-k">Players</span> <span class="booking-v">3 + Cuarto P4</span></p>
+            <p class="booking-cell booking-addon"><span class="booking-k">Add-on: Cuarto P4</span> <span class="booking-v">8 euros per player per hour</span></p>
+          </div>
+        </div>
+        <figcaption class="caption">Drawing of a booking, not a real booking system. The club sets the add-on price and keeps it.</figcaption>
+      </figure>
+    </section>
+
+    <!-- From demo to court -->
+    <section class="section steps" id="demo-to-court" aria-labelledby="steps-title">
+      <h2 id="steps-title" class="h2">From demo to a robot on your court.</h2>
+      <ol class="steps-strip">
+        <li class="step step-1">
+          <div class="stage stage-step" id="step-art-1" data-step="1" aria-hidden="true"></div>
+          <h3 class="h3"><span class="step-n">1</span> Demo.</h3>
+          <p>A Cuarto technician brings a P4 to your club and runs it on one of your courts for 3 hours, with open slots for members to play it. It is free, and scheduled within 10 working days of your request.</p>
+        </li>
+        <li class="step step-2">
+          <div class="stage stage-step" id="step-art-2" data-step="2" aria-hidden="true"></div>
+          <h3 class="h3"><span class="step-n">2</span> Lease.</h3>
+          <p>1,450 euros a month on a 36-month term, or buy outright for 39,000 euros.</p>
+        </li>
+        <li class="step step-3">
+          <div class="stage stage-step" id="step-art-3" data-step="3" aria-hidden="true"></div>
+          <h3 class="h3"><span class="step-n">3</span> On court.</h3>
+          <p>3 weeks from a signed lease to P4 playing on your court, including 2 hours of training for your coaches and desk staff.</p>
+        </li>
+      </ol>
+      <p class="steps-included">The lease covers service, software updates, a spare battery pack, the charging dock and next-working-day on-site repair.</p>
+    </section>
+
+    <!-- On court now -->
+    <section class="section pilots sheet" id="on-court" aria-labelledby="pilots-title">
+      <div class="pilots-grid">
+        <div class="pilots-copy">
+          <h2 id="pilots-title" class="h2">Two pilot clubs since 2025.</h2>
+          <article class="club">
+            <h3 class="club-name">Pista Norte<span class="club-city">Castellón</span></h3>
+            <p>An 8-court club and the first pilot. A Cuarto P4 has been on court since March 2025. In its first month, 22 of the 31 members who played it came back to book it again within 30 days.</p>
+            <p class="caption club-contact">Pilot contact: Marta Segura, club manager.</p>
+          </article>
+          <article class="club">
+            <h3 class="club-name">Glasshouse Padel<span class="club-city">Leeds</span></h3>
+            <p>A 6-court indoor club. Its pilot began in September 2025.</p>
+            <p class="caption club-contact">Pilot contact: Daniel Whitcombe, head coach.</p>
+          </article>
+        </div>
+        <figure class="map">
+          <div class="map-pilots" role="img" aria-label="Map outline of Spain, Portugal and the United Kingdom with three marks: Valencia, Cuarto's test hall; Castellón, Pista Norte; Leeds, Glasshouse Padel.">
+            <svg class="map-svg" viewBox="24 88 352 690" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <path class="map-context" data-country="france" d="M361.7 454L356.7 458.3L354.1 458.3L352.9 456.8L349.8 457.8L348.6 459.4L350.4 461.3L344.3 469.3L340.4 471.4L339.5 476.6L334.9 480.5L333.2 484.6L333.8 489.5L331.4 491.2L332.1 493.2L335.7 491.8L337 490.2L336.3 488L339.9 485.4L346.3 486L346.2 492.5L350.8 499L346.8 502L346.6 504L353.2 513.2L351.8 517.5L347.5 520.3L343.5 520.8L345.6 526.1L349.9 528.2L351 531.6L347.5 537.2L348.1 540.4L353.2 545.6L357.2 547.6L362.1 546.5L362.9 548.8L359.3 554.6L359.5 557.3L353.7 560.2L341.1 573.4L334.1 576L328.5 575.4L321.1 571.8L319.5 568.7L314.9 568.1L314.7 566L308.3 567.9L299.3 565L296.1 562L293.5 562.8L281.5 572.8L277.7 580.3L278.4 589L280.6 593.4L274.7 592.7L271.3 594L270.3 595.8L262 593.6L258.1 595.3L252.9 591.4L253 588.7L249.2 587.6L247.8 588.9L246.4 586.4L235.6 582.4L233.8 582.4L233.1 586.4L220.7 586.4L216 582.7L210.7 583.4L207.5 579.6L199.9 577.4L197.6 575.3L195.2 577L194.2 576.1L195.5 571.5L190 569.7L188.5 567L191.5 566.2L194.2 562.8L198.6 535.9L201.7 532.4L200.3 530.4L198.6 533L201.6 509.6L206.3 513.7L208.8 521.5L211.4 524L208 513.6L199.5 504.7L199.2 503.2L202.5 504L200.4 488.6L195.9 487.5L188.6 483.1L183 473.6L184.3 469L181 465.6L181.9 464L184.2 462.6L189.4 464.2L185.1 461.6L175.4 461.6L174.9 459.7L176.8 457.3L174.5 455.8L170.5 456.1L170.2 453.1L166.9 453.8L163.3 451.2L158.1 450.8L149.7 447.4L142.1 447.8L140 443.8L135.3 441.9L141.8 438.4L137.2 435.2L143.4 434.8L140.6 433.1L134.6 433.2L134.6 428.4L138.1 426.3L153.1 423.8L162 420.3L166.2 421.7L171.9 428.5L176.5 425.5L183.2 425.6L184.6 427.3L186.4 424.2L187.9 426L196.2 425.4L192.7 421.3L192.4 410.5L188.1 402.8L187.3 397.5L198.3 397.6L200.5 405.5L218.5 408L229.2 403.9L223.9 402.3L224.9 397L232.9 392.7L244.4 389L247.4 386.6L250.8 382.2L251.1 366.9L256.7 362.3L268 359.4L269.3 365.3L272.3 368.7L273.8 369.8L278.7 368L281.8 374.6L287.7 376.1L289.4 380.7L294.2 379.9L298.4 382.3L298.4 390.1L305.2 390.1L310.2 384.9L309.7 390.1L311.1 394.7L318.7 397.7L322.9 402.2L328.1 401.5L332.2 404L336.4 402.7L341.8 405.3L345.5 411.7L348.4 410.4L351.1 413L358.7 411.9L361.7 414.3L371.3 416.7L371.4 419.1L365.8 425.8L361.8 438.8L360.2 451.8L361.7 454ZM199.8 499.6L199.2 502L195.9 496.1L199.8 499.6Z"/>
+              <path class="map-context" data-country="ireland" d="M38.3 283.3L32.5 281.6L34 280.5L38.2 281.3L38.3 283.3ZM88.6 251.5L85.7 253.3L82.5 260.3L75.8 262.1L78.7 264.9L71.5 268.8L76.9 275.2L81.4 277.1L86.6 277.4L89.7 274.5L88.9 272.9L92.5 270L96.2 275.2L99.1 276.6L99.1 279.4L105.4 278.4L107.8 279.6L108.1 280.5L105.4 280.7L104.6 282.6L108.4 292.4L110.5 310L107 320.3L102.5 325.7L105 328.3L94.6 330.7L93.2 328.3L92.5 330.5L82.9 332.3L81.1 335.2L73.1 339.7L66.7 338L67.8 342L59.2 346.2L42.2 349.2L40.4 348.9L46.1 343.6L35.1 345.8L44.8 338.4L35.8 341.2L31.1 340.4L30.4 338.5L39 331.7L30.3 330.4L33.5 327.7L41.6 328.2L39.1 324.1L44.1 320.2L59.8 316.6L56 314.6L52.5 317.9L45.4 317.3L38.9 319.6L47.2 312.8L48.5 310.8L47.3 309.4L50.3 305.4L57.1 302.4L46.3 301.6L44.3 299L39.7 298.7L41.1 297.3L35.7 296.9L35.2 293.2L42.5 291.7L39 290.2L39.2 288.4L45.1 286.3L45.1 284.2L38.9 284.7L40 278.4L38.6 279L37.8 275.9L35.7 276.8L36.3 274L45.4 272.7L50 272.9L53.1 275.3L55.7 273.2L64.1 274.5L62.7 271.6L70 267.3L71.7 263.7L65.8 264.5L60.1 262.6L67.2 257L67 253.4L69.1 250.1L78.8 249L78.6 247.3L80.3 247.1L82.4 250.7L80.5 254.8L83.8 252.7L83.1 247.3L87.1 245.9L85.9 244.3L86.9 244.1L93.3 247.6L88.6 251.5Z"/>
+              <path class="map-context" data-country="andorra" d="M252.9 591.4L248.2 593.2L247.6 590.2L248.4 588.2L250.4 587.9L253 588.7L252.9 591.4Z"/>
+              <path class="map-land" data-country="spain" d="M250.9 694.9L247.4 694.9L247.6 693L250.9 694.9ZM279.4 664.7L284 665L285.3 667.2L279.6 677L278.1 677.9L273.1 675.6L272.1 672.2L270 671L267.5 673.1L265.2 669.4L272.8 662.9L279.7 659.8L279.4 664.7ZM300.6 663.3L292.7 660.1L292.5 657.3L299.3 658.1L300.6 663.3ZM248.1 688.2L247.5 689.9L244 688.6L245.5 685.2L250.3 682.7L251.2 683.6L248.1 688.2ZM188.5 567L190 569.7L195.5 571.5L194.2 576.1L195.2 577L197.6 575.3L199.9 577.4L207.5 579.6L210.7 583.4L216 582.7L220.7 586.4L233.1 586.4L234.3 582.2L246.4 586.4L248.2 593.2L252.9 591.4L258.1 595.3L262 593.6L270.3 595.8L271.3 594L274.7 592.7L280.6 593.4L282.4 597.2L279.8 598.1L279.5 600.6L281.3 606.5L276.8 611.3L264.1 619.4L259.9 624.2L240.5 630.3L234.7 636.8L237.9 639.5L232.5 642.4L215.5 672L217.7 684.3L225.2 692.5L211.9 704.4L206.5 719.2L208.2 723L206.4 724.3L197.1 724.8L191.3 729.6L182.6 746L181.2 746.9L176.3 744.6L170.2 747.7L163.5 746.5L158.3 747.9L151 746.6L141.1 747.6L135.4 753.3L130.6 753.4L126.3 755.6L122.8 763.4L121.3 762.9L120.9 765L117.9 766.3L110.3 761.9L106.1 750.9L103.9 749.8L103.4 747.3L107 742.3L105.1 742.5L103.7 744.5L94.7 734.8L95.1 732.5L93.1 734.6L85.1 735.2L83.3 724.2L84.4 720.3L89.2 712.8L92.2 711.8L93.4 707.9L90.6 708.1L86.3 700.6L87.4 693.7L91.8 688.5L92.6 684.5L89.4 682.3L86.4 673.4L82.7 668.1L90.4 667.6L93.1 664.4L94.5 658.4L92 654.5L96.1 649.7L93.9 631.8L106.9 616.9L105.3 614.7L101 613.8L99.6 606.6L89.9 605.5L88.7 607.8L85.2 609.5L75.7 608.1L71.4 610.1L70.1 607.8L71.8 604.5L69.3 601.3L58.5 607L57.9 602.2L61.5 597.6L59.2 597.3L60.8 593.9L59.2 592.3L59.3 587.7L55.2 589L57.1 583.4L55 583L51.4 578.6L52.5 573.3L58.1 569L61.9 569.5L67.6 567.3L69.6 566.1L69.5 562.3L79.8 557.4L83.3 558L87.8 561.9L91.5 563L113.8 560.6L138.2 566.8L155.1 564L165.4 568L168.6 565.7L178.5 569.1L188.5 567Z"/>
+              <path class="map-land" data-country="portugal" d="M59.9 606.6L69.3 601.3L71.8 604.5L70.1 607.8L71.4 610.1L75.7 608.1L85.2 609.5L88.7 607.8L89.9 605.5L99.6 606.6L101 613.8L105.3 614.7L106.9 616.9L93.9 631.8L96.1 649.7L92 654.5L94.5 658.4L93.1 664.4L90.4 667.6L82.7 668.1L86.4 673.4L89.4 682.3L92.6 684.5L91.8 688.5L87.4 693.7L86.3 700.6L90.6 708.1L93.4 707.9L92.2 711.8L89.2 712.8L84.4 720.3L83.3 724.2L85.1 735.2L77.2 739.8L63.2 736.7L55.8 739.1L59.2 728.4L59.6 720.2L58 714.1L59.4 708L58 700.9L61.9 701.5L59.5 699L51.9 700.9L51.2 695.3L55.4 692.8L56.9 686.1L59.6 683.9L56.6 685.6L53.3 692.9L49.2 694.2L47 693.3L46.9 691.4L48.9 676.9L53 671.4L58.8 655.9L58.1 652L61.6 638.7L62 629.7L59.4 616.9L60.3 613.1L57.8 611.4L59.9 606.6Z"/>
+              <path class="map-land" data-country="uk" d="M172.4 345.2L160.9 351.5L155.9 350.8L149.9 346L143.5 346.6L146.2 344.2L140.7 342L136.8 342.1L131.2 345.1L126.3 342L124.6 338.2L126.1 336.4L143.8 327.5L148.2 320.4L146.4 318.6L146 310.3L135.3 313.2L142.9 304.1L152.2 299.7L160.3 298.6L164.5 301L163.2 297.3L165.1 296.5L167.8 299.8L170.9 299.6L167.9 298.5L165.1 294.2L167.6 288.2L165.7 287.1L165.8 283.5L168.1 282.1L169.1 277.3L168.7 276.2L163.2 277.5L155.8 268.4L155.4 265.8L157.7 260.1L161.3 256.5L165.6 255.3L156.1 255.4L148.6 259.9L145.4 260L143.2 258.1L138.3 260.5L132.8 258.2L131.1 262.4L128.8 260.4L126.3 254.4L128.4 254.3L135.4 240.5L131.4 235.1L131.8 230.4L133 228.6L137.1 228.7L132.3 225.6L133.1 222.7L130.8 226.2L125.2 230.1L125.3 225.2L127.9 221.7L121.9 227.1L122.3 233.2L119.2 243.5L116 245L116.9 237.2L120.1 232.3L118 232L118.2 225.5L122.2 213.1L126 206.5L117.4 212.6L113.5 211.8L111.6 208.4L108.6 207.9L116 204L113.6 202.6L118.5 197.2L119.1 193.7L114.8 189.8L114.7 187.4L118.7 185.2L115.7 182L118.2 176.2L126.5 176.2L121.8 171.1L123.2 166.6L129.3 165.9L127.8 162.6L129.1 157.7L132.9 157.5L134.7 159.2L138.8 157.7L139.9 159.2L150.4 157.4L161.5 155.5L165.4 156.4L162.4 164.3L148 174.1L147.2 177L150.5 177.9L145.4 184.4L158.8 180.9L183.3 181L187.1 183.5L188.8 186.7L184.3 193L179.9 203.7L173.8 211.8L160.6 217.2L168.4 216.3L172.7 218.4L172.3 220.2L166.6 221.8L159.6 226.3L151.7 224.4L155.1 226.6L165.4 228.3L169.3 226.3L173.6 226.3L182 229.6L191 238.6L198.8 262L209.1 267.4L220 277.8L217.7 280.4L223.6 291.5L216.5 288.1L209.4 288.5L216.1 289.3L226.5 298.9L228.1 303.7L222.4 310.5L226.7 313.2L231.8 308.9L244.9 310L252 314.6L253.6 319.4L250.8 331.8L247.5 335.1L244.2 335.8L245 339.2L235.4 342.3L238 343.4L237.9 346.6L229.3 349.4L231.2 348.9L234.1 351.6L237.9 352.3L247.6 352.2L247.2 357.1L240.7 360.7L239.2 364L235.7 363.8L227 368L217.8 367L207 368.3L195.4 364.8L196.9 366.8L193.6 368.8L184.1 369.4L185.4 372L184 372.7L178.2 371.8L176.7 372.8L166.3 369.7L158.8 371.9L153.7 382.5L151.7 382.8L144.3 378.4L134.4 381.2L129.3 384.7L127.3 388L125.3 388.4L121.4 386.2L118 387.6L117.4 385.4L123.1 382.4L131.4 374.6L137.1 368L138.2 362.6L142.4 361.3L144.4 356.9L150.8 355.8L163.8 356.5L176.7 342L172.4 345.2ZM144.2 299.3L146.9 299.7L146.3 300.9L141 304.4L140.1 303.2L137.7 301L137.4 297.6L142 296.7L144.2 299.3ZM174.6 139.8L172.5 139.8L174.8 137.8L177.2 138L174.6 139.8ZM202.3 105.1L200 102.7L201.4 99.6L203 99.7L203.1 101.2L202.3 105.1ZM197.4 104.5L197.8 106.4L200.2 107.7L202.1 107L201.9 108.7L197.9 122.1L196.5 121.4L197.7 114.9L195.6 113.9L194.2 114.3L190.9 111.4L196.2 110L194.8 106.3L192.6 105.7L196.4 102.5L197.5 102.6L197.4 104.5ZM207.2 97.1L206.3 100.5L204.5 100.2L204.4 97.5L207.2 97.1ZM163.2 151.6L161.1 151.9L158.9 149.2L159.7 148.2L163.2 151.6ZM167.6 153L165.6 150.8L167.3 150.4L167.6 153ZM165.2 145.2L170.6 147.2L169.5 148.9L162.6 148L162 146.3L159.9 146.4L160.5 142.5L165.3 143.3L165.2 145.2ZM171.2 141L169.7 141.6L165.5 137L166.7 136.6L171.2 141ZM99.8 211.2L98.7 211L101.7 208.8L99.8 211.2ZM127.5 241.9L123.3 241L122.2 237.3L123.6 234.9L126.5 236L127.5 241.9ZM115.1 217.7L105.2 219.1L107.6 217.4L108.5 213.8L105.3 212.1L105.4 210.8L109.1 209.6L115.4 213.8L115.1 217.7ZM108.6 228.9L109.4 236.2L105.4 237.6L104.9 233.1L102 235.2L102.8 231.5L108.6 228.9ZM111.6 232L110.3 232.2L109.7 229.9L112.6 227.7L111.6 227.2L116.1 223.8L111.6 232ZM107.4 163.2L105 167.9L100.8 170.5L103.6 171L103.2 172.4L93.4 179.7L91.1 178L95.2 175.1L91.7 172.5L92.9 171.6L91 170.4L92.1 167L97.6 167.9L96.7 164.9L106.6 159.4L107.4 163.2ZM105.9 201L103.1 199.5L105.1 198.6L105.9 201ZM108.4 186.4L108.5 191.5L117.1 193.9L112 198.8L110.7 198.6L110.4 194.6L105.1 194.5L102.9 191.2L98.6 190.2L97.2 187.6L105.4 181.9L108.4 186.4ZM88.8 181.6L90.9 183.1L89.2 185.6L86.7 185.6L83.4 182.8L88.8 181.6ZM88 196.9L85.6 196.5L85.1 191.9L85 189.7L87.7 190L88 196.9ZM84.9 200.9L82.7 201.1L83 199.8L84.9 200.9ZM107 278.6L99.1 279.4L99.1 276.6L96.2 275.2L92.5 270L88.9 272.9L89.7 274.5L86.1 277.7L76.9 275.2L71.5 268.8L78.7 264.9L75.8 262.1L82.5 260.3L85.7 253.3L88.6 251.5L90.8 252.7L93.6 249.1L102.3 247.5L108.6 248.1L116.2 258.9L116.3 260.6L113.3 263.7L118.7 263.1L120.8 267.5L120.5 269.1L117.1 266.2L117.4 270.7L119.2 271L118.3 273.6L114.2 274.6L110.7 279.6L107 278.6ZM201.9 370.4L198.5 373.1L193.6 370.9L197.3 368.1L201.9 370.4Z"/>
+              <path class="map-leader" d="M218.6 677.3 L240 694"/>
+              <path class="map-leader" d="M224.6 659.4 L240 645"/>
+              <path class="map-leader" d="M197 286.4 L232 279"/>
+              <circle class="map-mark" data-place="valencia" data-order="0" cx="214.6" cy="673.3" r="4.6"/>
+              <circle class="map-mark" data-place="castellon" data-order="1" cx="220.6" cy="659.4" r="4.6"/>
+              <circle class="map-mark" data-place="leeds" data-order="2" cx="193" cy="286.4" r="4.6"/>
+            </svg>
+            <p class="map-label" aria-hidden="true" style="left:63%;top:87.8%"><span>Valencia</span> <span class="map-sub">Cuarto test hall</span></p>
+            <p class="map-label" aria-hidden="true" style="left:63%;top:80.7%"><span>Castellón</span> <span class="map-sub">Pista Norte</span></p>
+            <p class="map-label" aria-hidden="true" style="left:60.5%;top:27.7%"><span>Leeds</span> <span class="map-sub">Glasshouse Padel</span></p>
+            <p aria-hidden="true" class="map-country" style="left:34.1%;top:82.8%">Spain</p>
+            <p aria-hidden="true" class="map-country map-country-v" style="left:11.1%;top:83.5%">Portugal</p>
+            <p aria-hidden="true" class="map-country map-country-start" style="left:50%;top:19.4%">United Kingdom</p>
+          </div>
+          <figcaption class="caption">Demos run in Spain, Portugal and the United Kingdom.</figcaption>
+          <p class="caption map-source">Outline simplified from Natural Earth (public domain). Canary Islands, Azores and Madeira not shown.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section team sheet" id="team" aria-labelledby="team-title">
+      <h2 id="team-title" class="h2">Built by padel people.</h2>
+      <ol class="team-list">
+        <li class="person">
+          <h3 class="person-name">Lucía Ferrer<span class="person-role">co-founder and CEO</span></h3>
+          <p>Head coach of a 12-court padel academy in Valencia for 11 years.</p>
+        </li>
+        <li class="person">
+          <h3 class="person-name">Tomás Iriarte<span class="person-role">co-founder and CTO</span></h3>
+          <p>Eight years building ball-tracking camera systems for televised racket sports.</p>
+        </li>
+        <li class="person">
+          <h3 class="person-name">Maren Holt<span class="person-role">head of hardware</span></h3>
+          <p>A decade designing drive bases for warehouse robots before joining in 2023.</p>
+        </li>
+        <li class="person">
+          <h3 class="person-name">Jordi Pastor<span class="person-role">head of clubs</span></h3>
+          <p>Ran operations for a group of five padel clubs on the Spanish east coast.</p>
+        </li>
+      </ol>
+      <p class="team-company">Cuarto Robotics was founded in 2023 in Valencia, Spain. 31 people work there, with a test hall holding two full-size padel courts. Cuarto is Spanish for fourth.</p>
+    </section>
+
+    <!-- Book a demo -->
+    <section class="section demo sheet" id="demo" aria-labelledby="demo-title">
+      <div class="demo-grid">
+        <div class="demo-copy">
+          <h2 id="demo-title" class="h2">Book a free demo at your club.</h2>
+          <p class="demo-body">Your club provides one court for 3 hours, one standard 230&nbsp;V socket within 10&nbsp;m of that court for the charging dock, and one staff member to open the court and welcome members. We bring the rest.</p>
+          <form class="demo-form" id="demo-form" method="dialog">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-club">Club</label>
+              <input id="f-club" name="club" type="text" autocomplete="organization" required>
+            </div>
+            <div class="field">
+              <label for="f-role">Role</label>
+              <input id="f-role" name="role" type="text" autocomplete="organization-title" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-courts">Number of courts</label>
+              <input id="f-courts" name="courts" type="number" inputmode="numeric" min="1" step="1" required>
+            </div>
+            <div class="field">
+              <label for="f-country">Country</label>
+              <select id="f-country" name="country" required>
+                <option value="" selected disabled></option>
+                <option>Spain</option>
+                <option>Portugal</option>
+                <option>United Kingdom</option>
+              </select>
+            </div>
+            <div class="form-foot">
+              <button class="button" type="submit">Book a demo</button>
+            </div>
+          </form>
+          <p class="demo-sent" id="demo-sent" tabindex="-1" hidden>Thank you. Your demo will be scheduled within 10 working days.</p>
+          <p class="caption demo-fallback">Or email demo@cuartorobotics.com</p>
+        </div>
+        <figure class="demo-figure">
+          <div class="stage stage-demo" id="demo-stage" role="img"
+               aria-label="Line drawing, the court from the first screen, now empty except for Cuarto P4 waiting at its baseline, racket ready."></div>
+          <figcaption class="caption">The same court, empty except for Cuarto P4 waiting at its baseline.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer sheet">
+    <div class="footer-grid">
+      <a class="wordmark footer-wordmark" href="#top" aria-label="Cuarto Robotics, back to top">
+        <svg class="wordmark-mark" viewBox="0 0 20 20" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="18" rx="0" />
+          <line x1="10" y1="1" x2="10" y2="19" />
+          <line x1="1" y1="10" x2="19" y2="10" />
+          <rect class="wordmark-fourth" x="10" y="10" width="9" height="9" />
+        </svg>
+        <span>Cuarto Robotics</span>
+      </a>
+      <div class="footer-contact">
+        <p>Valencia, Spain</p>
+        <p class="footer-mail">demo@cuartorobotics.com</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#robot">The robot</a>
+        <a href="#on-court">On court</a>
+        <a href="#clubs">For clubs</a>
+        <a href="#team">Team</a>
+        <a href="#demo">Book a demo</a>
+      </nav>
+    </div>
+    <p class="footer-fiction">Cuarto Robotics is a fictional company. This site is a design study; the robot, the people and the clubs are invented.</p>
+  </footer>
+
+  <script src="drawing.js?v=10"></script>
+  <script src="main.js?v=10"></script>
+</body>
+</html>

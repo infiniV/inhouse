@@ -1,0 +1,49 @@
+/* Cuarto Robotics — elevation-sheet direction tokens.
+   Every colour on the page comes from this file. OKLCH with a hex fallback:
+   the hex line comes first, the OKLCH line overrides it where supported.
+   One meaning per colour:
+     stone      page ground (the drawing sheet)
+     stone-2/3  surfaces inside drawings: glass, P4's body panels, slab section
+     paper      court lines and the lightest highlights
+     ink        text, outlines, the button; also the ground of the dark sheet
+     ink-2      second tone of a headline, captions, dimension text
+     line       extension lines and other non-essential hairlines
+     accent     Cuarto P4: its grip collar, its track, its predicted path, its returns
+     court      the playing surface (turf), and nothing else
+     graphite-2/3, stone-dim   the same roles on the dark sheet               */
+
+:root {
+  --stone: #efeae3;      --stone: oklch(0.938 0.011 78);
+  --stone-2: #e3ddd5;    --stone-2: oklch(0.900 0.013 78);
+  --stone-3: #d2cbc1;    --stone-3: oklch(0.845 0.016 76);
+  --paper: #f8f5f1;      --paper: oklch(0.972 0.007 85);
+  --ink: #221d19;        --ink: oklch(0.235 0.010 60);
+  --ink-2: #645e58;      --ink-2: oklch(0.485 0.012 62);
+  --line: #918b85;       --line: oklch(0.640 0.012 65);
+  --accent: #d15227;     --accent: oklch(0.600 0.170 38);
+  --court: #597c69;      --court: oklch(0.555 0.050 160);
+  --graphite-2: #332e2a; --graphite-2: oklch(0.305 0.011 60);
+  --graphite-3: #47413c; --graphite-3: oklch(0.380 0.012 60);
+  --stone-dim: #b6b0a9;  --stone-dim: oklch(0.760 0.012 72);
+
+  /* type */
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --t-display: clamp(2.5rem, 1.2rem + 3.6vw, 6.25rem);
+  --t-h2: clamp(2.125rem, 1.1rem + 2.9vw, 5rem);
+  --t-body: clamp(1rem, 0.9rem + 0.32vw, 1.25rem);
+  --t-caption: clamp(0.8125rem, 0.72rem + 0.22vw, 1.125rem);
+  --t-label: 0.75rem;
+
+  /* space: grows with the viewport so wide screens do not feel zoomed in */
+  --gutter: clamp(1.25rem, 0.4rem + 3.2vw, 5rem);
+  --s-1: clamp(0.5rem, 0.4rem + 0.3vw, 0.875rem);
+  --s-2: clamp(1rem, 0.8rem + 0.6vw, 1.75rem);
+  --s-3: clamp(1.75rem, 1.2rem + 1.6vw, 3.5rem);
+  --s-4: clamp(3rem, 2rem + 3.6vw, 8rem);
+  --s-5: clamp(5rem, 3rem + 6vw, 12rem);
+
+  --nav-h: 4rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}

@@ -1,0 +1,77 @@
+# Facts
+
+Built by inhouse.py merge from inhouse/facts/*.md. Edit a slice and merge again; never edit this file.
+
+- The company is called Cuarto Robotics, from the Spanish for "fourth", because its robot takes the fourth place in a doubles match. | invented
+- Cuarto Robotics was founded in 2023 and is based in Valencia, Spain, with a test hall holding two full-size padel courts. | invented
+- Cuarto Robotics has 31 employees. | invented
+- The robot is called Cuarto P4, where P4 stands for "player four". | invented
+- Cuarto P4 is a racket-holding robot on a wheeled base: a low drive base, a telescoping mast and one arm that holds a standard padel racket. | invented
+- Cuarto P4 moves on four omnidirectional wheels with turf treads made for sand-filled artificial grass, so it can step sideways, back and forward across its half of the 10 x 20 m court. | invented
+- Cuarto P4 reaches 4.2 m/s on court and covers its full 10 x 10 m half without leaving the playing surface. | invented
+- Cuarto P4 stands 1.78 m tall, its mast extends for overheads, and it can strike the ball at any contact height from 0.15 m to 2.70 m. | invented
+- Cuarto P4 has a base footprint of 0.68 x 0.68 m and weighs 61 kg with both batteries fitted. | invented
+- Cuarto P4 sees with two stereo camera pairs in its head running at 240 frames per second, plus two clip-on cameras fixed to the back fence at the far end of the court. | invented
+- Cuarto P4 predicts where the ball will go after it bounces off the back or side glass, and plays it after the rebound, the way a padel player does. | invented
+- Cuarto P4 decides its return within 160 milliseconds of the opponent's contact. | invented
+- Cuarto P4 hits the ball between 20 and 105 km/h: groundstrokes and volleys up to 85 km/h, smashes up to 105 km/h. | invented
+- Cuarto P4 plays at 12 levels, from a first session to regional competition, and the coach or player can change the level between points. | invented
+- Cuarto P4 has four modes: Rally, Drill, Match and Fourth Player. | invented
+- In Match mode Cuarto P4 serves underhand at waist height after bouncing the ball, plays out full points and keeps score, including the golden point. | invented
+- In Fourth Player mode Cuarto P4 joins a doubles match as the missing partner, so three people can book a court and still play a full game. | invented
+- Cuarto P4 runs on two hot-swap battery packs, each good for 3 hours of play, for 6 hours in total; a pack recharges in 90 minutes. | invented
+- Cuarto P4 carries 24 balls in its base and collects loose balls from the floor between points. | invented
+- Cuarto P4 holds any regulation padel racket in a quick-release grip, and a racket change takes 30 seconds. | invented
+- A ring of short-range lidar stops Cuarto P4 within 0.3 m if a person comes within 1.5 m of it, and it never crosses the net. | invented
+- Setting up Cuarto P4 on a new court takes 15 minutes, including a 4-minute calibration lap in which it rolls the court perimeter and maps the glass. | invented
+- A ball machine feeds balls from one spot; Cuarto P4 moves, reads your shot and sends the ball back, so every point is a real exchange that can be won or lost. | invented
+- After each session Cuarto P4 sends the player a short report of shots played, rally lengths and the shots that won or lost points. | invented
+- Clubs lease Cuarto P4 for 1,450 euros a month on a 36-month term, or buy it outright for 39,000 euros. | invented
+- The lease covers service, software updates, a spare battery pack, the charging dock and next-working-day on-site repair. | invented
+- A demo is free: a Cuarto technician brings a P4 to the club and runs it on one of the club's courts for 3 hours, with open slots for members to play it. | invented
+- A demo is scheduled within 10 working days of the request. | invented
+- From a signed lease to a robot playing on the club's court takes 3 weeks, including 2 hours of training for the club's coaches and desk staff. | invented
+- Clubs book Cuarto P4 as an add-on to a court booking, through the club's existing booking system. | invented
+- Cuarto Robotics runs demos in Spain, Portugal and the United Kingdom. | invented
+- Lucía Ferrer is co-founder and CEO; she was head coach of a 12-court padel academy in Valencia for 11 years. | invented
+- Tomás Iriarte is co-founder and CTO; he spent eight years building ball-tracking camera systems for televised racket sports. | invented
+- Maren Holt is head of hardware; she designed drive bases for warehouse robots for a decade before joining in 2023. | invented
+- Jordi Pastor is head of clubs; he ran operations for a group of five padel clubs on the Spanish east coast. | invented
+- Pista Norte, an 8-court club in Castellón, was the first pilot club and has had a Cuarto P4 on court since March 2025. | invented
+- Glasshouse Padel, a 6-court indoor club in Leeds, began its pilot with Cuarto P4 in September 2025. | invented
+- Demo requests go to demo@cuartorobotics.com; the site uses a demo-booking form that falls back to that address by mailto. | invented
+- The site's fictional line reads: "Cuarto Robotics is a fictional company. This site is a design study; the robot, the people and the clubs are invented." | invented
+- In Rally mode Cuarto P4 trades groundstrokes and volleys with one player from the baseline and keeps the rally going for as long as the player does, returning every ball in play at the level the player has set. | invented
+- In Drill mode a coach sets a pattern, such as crosscourt backhands, bandeja and vibora feeds, or lobs to the glass, and Cuarto P4 repeats it at the chosen level and pace without tiring, with the coach free to step in and change the level between balls. | invented
+- A member adds Cuarto P4 to a court booking for 8 euros per player per hour, a price the club sets itself; the club keeps the add-on revenue and Cuarto Robotics takes no share of court fees. | invented
+- In Pista Norte's first 6 months with Cuarto P4, 38% of Cuarto P4 bookings were made in weekday hours before 5 pm, slots the club described as its quietest. | invented
+- At Pista Norte, 22 of the 31 members who played Cuarto P4 in its first month came back to book it again within 30 days. | invented
+- At Glasshouse Padel, Cuarto P4 filled 14 weekday daytime slots a week in its first 8 weeks of pilot, in hours that previously went mostly unbooked. | invented
+- Pista Norte's pilot contact is club manager Marta Segura, and Glasshouse Padel's pilot contact is head coach Daniel Whitcombe. | invented
+- For a demo the club provides one court for 3 hours, one standard 230 V socket within 10 m of that court for the charging dock, and one staff member present to open the court and welcome members. | invented
+- A padel court is a rectangle 10 meters wide by 20 meters long (interior measurements), with a 0.5% tolerance. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- The service lines sit 6.95 m on either side of the net, and all court lines are 5 cm wide. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- The minimum free height above the court is 6 meters throughout, with 8 meters suggested for new facilities. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- The net is 10 meters long, 0.88 m high at the center and 0.92 m at the ends, with a maximum tolerance of 0.005 m. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- Court ends have a total enclosure height of 4 meters: the first 3 m is wall (glass or solid) and the last 1 m is metal fence. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- A ball in play that has bounced on the opponent's ground and then hits the inside of a wall, the metal mesh fence, the net or net posts stays in play and must be returned before its second bounce. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- The serve must be hit at or below waist level with at least one foot on the ground, after the server bounces the ball on the ground within the service box. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- The served ball must pass diagonally over the net and bounce inside the receiver's service box, alternating between left and right boxes. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- Scoring uses 15, 30, 40, game; under the golden point option, at deuce one deciding point is played and the receiving pair chooses the side to receive on. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- A padel ball is a rubber sphere with a diameter between 6.35 and 6.77 cm and a weight between 56.0 and 59.4 grams. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- A new padel ball must bounce between 135 and 145 cm when dropped onto a hard surface from a height of 2.54 m. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- A padel racket may not exceed 45.5 cm in total length (head plus handle), with a maximum width of 26 cm and maximum thickness of 38 mm. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- A padel racket hitting surface is perforated with cylindrical holes of 9 to 13 mm in the center area, and the racket needs a non-elastic cord of at most 35 cm fixed to the handle. | https://www.padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf
+- Padel was invented in 1969 in Acapulco, Mexico, by Enrique Corcuera, who modified a squash court to incorporate elements of platform tennis. | https://en.wikipedia.org/wiki/Padel_(sport)
+- According to the International Padel Federation, there were more than 35 million active players in more than 150 countries as of 2025. | https://en.wikipedia.org/wiki/Padel_(sport)
+- The Playtomic Global Padel Report 2026 counts 58,300 padel courts worldwide, 19.4 million players and projects 91,000 courts by 2028. | https://playtomic.com/global-padel-report
+- In 2025 the world added 4,969 new clubs (about 14 per day) and 7,898 new courts (about 22 per day), with more than 20,900 clubs in total. | https://clubandresortbusiness.com/playtomic-releases-2026-global-padel-report-highlighting-padels-growth-in-the-u-s
+- The United States added 250 new clubs and 330 new courts in 2025, concentrated in Florida, Texas, California and select East Coast cities. | https://clubandresortbusiness.com/playtomic-releases-2026-global-padel-report-highlighting-padels-growth-in-the-u-s
+- The world total of 58,334 padel courts at the end of 2025 is six times the 2016 total, and the equipment market has grown at a 34% CAGR since 2019. | https://padel1969.com/global-padel-report-2026/
+- Playtomic's 19.4 million player estimate is lower than the FIP's 35 million, and more than 850,000 players are federated. | https://www.padeladdict.com/en/padel-is-experiencing-unstoppable-growth-more-than-58000-courts-worldwide-and-19-4-million-players/
+- Top clubs earn about 3,500 euros booking revenue per court per month against 736 euros for the least efficient clubs, up to 5 times more. | https://www.padeladdict.com/en/padel-is-experiencing-unstoppable-growth-more-than-58000-courts-worldwide-and-19-4-million-players/
+- Average peak-hour occupancy at major UK clubs is about 85%, and about 50% of UK players report difficulty getting peak-time courts. | https://padel1969.com/global-padel-report-2026/
+- In 2024, 3,282 new clubs opened worldwide, nearly nine per day and a 22% increase from 2023, and global courts topped 50,000 for the first time, up 17% year on year. | https://thepadelpaper.com/playtomic-global-padel-report-2025/
+- Padel has a 92% return rate after one session. | https://thepadelpaper.com/playtomic-global-padel-report-2025/
+- A radar-gun study of 44 players measured overhead smash speeds of 133.1 km/h for semi-professionals without opposition and 120.72 km/h with opposition (amateurs: 124.6 and 104.5 km/h). | https://hrcak.srce.hr/227742
+- A study of 3,239 points from 20 World Padel Tour matches in 2020 found men's points lasted about 13.5 to 14.8 s and women's about 14.4 to 16.2 s, with roughly 10 to 11 hits per point for men. | https://pmc.ncbi.nlm.nih.gov/articles/PMC11359520/

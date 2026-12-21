@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Falta Uno: Cuarto, the robot that makes up your padel four</title>
+  <meta name="description" content="Cuarto is a padel-playing robot. Clubs install it, players book it with a court, and a doubles game that was one short becomes a full match at the level you choose.">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Falta Uno, home">
+        <svg class="mark" viewBox="0 0 44 24" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="22" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="22" y1="1" x2="22" y2="23" stroke="currentColor" stroke-width="2"/>
+          <circle cx="11" cy="7.5" r="3.2" fill="currentColor"/>
+          <circle cx="11" cy="16.5" r="3.2" fill="currentColor"/>
+          <circle cx="33" cy="7.5" r="3.2" fill="currentColor"/>
+          <circle cx="33" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+        <span>Falta Uno</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#shots">How it plays</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#clubs">Clubs</a>
+        <a class="btn btn-ball btn-small" href="#trial">Request a trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1 id="hero-title">The fourth player, on call.</h1>
+          <div class="hero-side">
+            <p>Cuarto is a robot that plays padel. When your doubles game is one short, book it with the court and play a full match at your level, any hour the club is open.</p>
+            <div class="actions">
+              <a class="btn btn-ball" href="#trial">Request a trial for your club</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="rally">
+          <svg id="court" viewBox="-44 -44 2088 1088" role="img" aria-labelledby="court-desc">
+            <desc id="court-desc">Top-down view of a padel court. Marta and the robot Cuarto play Iker and Sol. Cuarto serves, plays a ball off the back glass, lobs, and wins the point with a bandeja.</desc>
+            <defs>
+              <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="22" stroke="#0F2142" stroke-width="3"/>
+                <line x1="0" y1="0" x2="22" y2="0" stroke="#0F2142" stroke-width="3"/>
+              </pattern>
+              <pattern id="netmesh" width="10" height="10" patternUnits="userSpaceOnUse">
+                <rect width="10" height="10" fill="#0F2142"/>
+                <rect x="2" y="2" width="6" height="6" fill="#3A5E9C"/>
+              </pattern>
+            </defs>
+            <g class="court-static">
+              <!-- turf -->
+              <rect x="0" y="0" width="2000" height="1000" fill="#2456A8"/>
+              <!-- glass back walls -->
+              <rect x="-44" y="-44" width="44" height="1088" fill="#CFE5DC"/>
+              <rect x="2000" y="-44" width="44" height="1088" fill="#CFE5DC"/>
+              <!-- glass returns on the side walls, 4 m from each back wall -->
+              <rect x="0" y="-44" width="400" height="44" fill="#CFE5DC"/>
+              <rect x="1600" y="-44" width="400" height="44" fill="#CFE5DC"/>
+              <rect x="0" y="1000" width="400" height="44" fill="#CFE5DC"/>
+              <rect x="1600" y="1000" width="400" height="44" fill="#CFE5DC"/>
+              <!-- glass panel joints every 2 m -->
+              <g stroke="#9CC4B5" stroke-width="4">
+                <line x1="-44" y1="200" x2="0" y2="200"/><line x1="-44" y1="400" x2="0" y2="400"/><line x1="-44" y1="600" x2="0" y2="600"/><line x1="-44" y1="800" x2="0" y2="800"/>
+                <line x1="2000" y1="200" x2="2044" y2="200"/><line x1="2000" y1="400" x2="2044" y2="400"/><line x1="2000" y1="600" x2="2044" y2="600"/><line x1="2000" y1="800" x2="2044" y2="800"/>
+                <line x1="200" y1="-44" x2="200" y2="0"/><line x1="1800" y1="-44" x2="1800" y2="0"/>
+                <line x1="200" y1="1000" x2="200" y2="1044"/><line x1="1800" y1="1000" x2="1800" y2="1044"/>
+              </g>
+              <!-- mesh fence -->
+              <rect x="400" y="-44" width="1200" height="44" fill="url(#mesh)" opacity=".7"/>
+              <rect x="400" y="1000" width="1200" height="44" fill="url(#mesh)" opacity=".7"/>
+              <!-- lines -->
+              <g fill="#F6F8FB">
+                <rect x="302" y="0" width="6" height="1000"/>
+                <rect x="1692" y="0" width="6" height="1000"/>
+                <rect x="305" y="497" width="1390" height="6"/>
+              </g>
+              <!-- net -->
+              <rect x="993" y="-20" width="14" height="1040" fill="url(#netmesh)"/>
+              <rect x="990" y="-34" width="20" height="20" fill="#0F2142"/>
+              <rect x="990" y="1014" width="20" height="20" fill="#0F2142"/>
+            </g>
+            <g class="court-dynamic" aria-hidden="true">
+              <g class="marks"></g>
+              <path class="trail" d="" fill="none" stroke="#F6F8FB" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="players"></g>
+              <ellipse class="ball-shadow" rx="13" ry="9" fill="#0F2142" opacity=".35"/>
+              <circle class="ball" r="13" fill="#E3EE4E" stroke="#0F2142" stroke-width="2"/>
+            </g>
+          </svg>
+          <figcaption class="rally-bar">
+            <p class="shot-now"><span class="shot-label">Cuarto serves underhand, across the court.</span></p>
+            <ul class="legend">
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#0F2142" stroke="#F6F8FB" stroke-width="2"/></svg>People</li>
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4" fill="#CFE5DC" stroke="#0F2142" stroke-width="2"/></svg>Cuarto</li>
+              <li><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="0" y="4" width="20" height="12" fill="#CFE5DC"/></svg>Glass walls</li>
+            </ul>
+            <button class="rally-toggle" type="button" aria-pressed="false">Pause the rally</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="booking" aria-labelledby="booking-title">
+      <div class="wrap split">
+        <h2 id="booking-title">How a booking works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Book</h3>
+            <p>Add Cuarto when you book a court in your club's app, and pick the level it should play at.</p>
+          </li>
+          <li>
+            <h3>Arrive</h3>
+            <p>It's waiting by the net post with a racket clipped on. Tell it which side to play and who its partner is.</p>
+          </li>
+          <li>
+            <h3>Play</h3>
+            <p>It plays the ball off the glass, calls the score aloud after every point and plays the golden point at deuce.</p>
+          </li>
+          <li>
+            <h3>Leave</h3>
+            <p>The score and a shot map arrive in the app before you've changed your shoes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="shots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="shots-title">The shots it plays</h2>
+          <p class="lede">Cuarto learned from 4,000 hours of club and tour matches, coached by a former professional. It plays the same shots your regular partner does, and chooses them the same way.</p>
+        </div>
+        <div class="shot-list">
+          <article class="shot">
+            <h3>Bandeja</h3>
+            <p>A flat, sliced overhead from mid-court. Cuarto keeps it deep so the other pair can't attack, then moves back to the net.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: an overhead from mid-court lands deep and rises gently off the back glass.">
+              <use href="#side-court"/>
+              <path class="traj" d="M140 30 Q 250 22 325 100 L 386 64"/>
+              <circle class="hit" cx="140" cy="30" r="5"/>
+            </svg>
+          </article>
+          <article class="shot">
+            <h3>Víbora</h3>
+            <p>An overhead with heavy side spin. It skids low and kicks off the side glass, where it is hard to return.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: a fast overhead dips steeply, bounces, and stays low.">
+              <use href="#side-court"/>
+              <path class="traj" d="M140 28 Q 220 26 300 100 Q 340 88 384 94"/>
+              <circle class="hit" cx="140" cy="28" r="5"/>
+            </svg>
+          </article>
+          <article class="shot">
+            <h3>Chiquita</h3>
+            <p>A soft, low ball to the feet of the players at the net. Cuarto uses it to win the net back from the baseline.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: a soft ball from the back of the court just clears the net and drops at the net player's feet.">
+              <use href="#side-court"/>
+              <path class="traj" d="M60 82 Q 160 52 238 100"/>
+              <circle class="hit" cx="60" cy="82" r="5"/>
+            </svg>
+          </article>
+          <article class="shot">
+            <h3>Globo</h3>
+            <p>A high lob over the net pair that pushes them back to the glass. Cuarto lobs more at low levels, where a long rally matters most.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: a high lob arcs over the net and lands deep.">
+              <use href="#side-court"/>
+              <path class="traj" d="M70 84 Q 200 -50 340 100"/>
+              <circle class="hit" cx="70" cy="84" r="5"/>
+            </svg>
+          </article>
+          <article class="shot">
+            <h3>Salida de pared</h3>
+            <p>Letting the ball come off the back glass and playing it after. It's the shot new players find hardest, and the one Cuarto never misses below level 4.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: a ball bounces, hits the back glass, comes off it and is played back over the net.">
+              <use href="#side-court"/>
+              <path class="traj traj-in" d="M200 52 Q 130 46 92 100 L 14 62 Q 40 60 70 78"/>
+              <path class="traj" d="M70 78 Q 200 26 330 100"/>
+              <circle class="hit" cx="70" cy="78" r="5"/>
+            </svg>
+          </article>
+          <article class="shot">
+            <h3>Por tres</h3>
+            <p>A smash that bounces out over the back wall. It's off unless the club turns it on, because it means fetching the ball from outside the court.</p>
+            <svg viewBox="0 0 400 110" role="img" aria-label="Side view: a steep smash bounces hard and flies out over the back wall.">
+              <use href="#side-court"/>
+              <path class="traj" d="M170 26 L 300 100 Q 352 30 398 4"/>
+              <circle class="hit" cx="170" cy="26" r="5"/>
+            </svg>
+          </article>
+        </div>
+        <svg width="0" height="0" class="defs-only" aria-hidden="true">
+          <defs>
+            <g id="side-court">
+              <line x1="10" y1="100" x2="390" y2="100" class="side-ground"/>
+              <rect x="6" y="43" width="6" height="57" class="side-glass"/>
+              <rect x="388" y="43" width="6" height="57" class="side-glass"/>
+              <line x1="9" y1="24" x2="9" y2="43" class="side-mesh"/>
+              <line x1="391" y1="24" x2="391" y2="43" class="side-mesh"/>
+              <line x1="200" y1="100" x2="200" y2="83" class="side-net"/>
+            </g>
+          </defs>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section section-glass" id="level" aria-labelledby="level-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="level-title">Set it to your level</h2>
+          <p class="lede">Players pick a level from 1.5 to 6, the same scale your club uses to match people. Cuarto plays to that level for the whole booking, including its mistakes.</p>
+        </div>
+        <div class="level-tool">
+          <label for="level-input" class="level-label">Level <output id="level-out" for="level-input">3.5</output></label>
+          <input id="level-input" type="range" min="1.5" max="6" step="0.5" value="3.5" aria-describedby="level-desc">
+          <div class="level-scale" aria-hidden="true"><span>1.5</span><span>6</span></div>
+          <div id="level-desc" class="level-desc" aria-live="polite">
+            <p class="level-name">Club player</p>
+            <dl>
+              <div><dt>Fastest ball</dt><dd data-k="speed">83 km/h</dd></div>
+              <div><dt>Unforced errors</dt><dd data-k="errors">About 1 shot in 12</dd></div>
+              <div><dt>Plays</dt><dd data-k="plays">Every ball off the glass, bandeja and chiquita, and it aims at the weaker side.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="spec" aria-labelledby="spec-title">
+      <div class="wrap split">
+        <h2 id="spec-title">What's in it</h2>
+        <table class="spec">
+          <tbody>
+            <tr><th scope="row">Height</th><td>1.78 m standing, 2.6 m with the racket raised for an overhead</td></tr>
+            <tr><th scope="row">Weight</th><td>46 kg</td></tr>
+            <tr><th scope="row">Movement</th><td>Four omni wheels with soft treads, safe on sand-filled turf. Top speed 5 m/s; it reaches a ball 4 m away in under a second.</td></tr>
+            <tr><th scope="row">Racket</th><td>Any standard pala up to 375 g. It clips on in 20 seconds, so players can lend it theirs.</td></tr>
+            <tr><th scope="row">Sight</th><td>Six cameras on the body and two units fixed behind the back glass. It tracks the ball 240 times a second.</td></tr>
+            <tr><th scope="row">Battery</th><td>Three hours of play. A charged pack swaps in under three minutes.</td></tr>
+            <tr><th scope="row">Safety</th><td>Stops if anyone comes within half a metre of the racket arm. Stop buttons on its back and in the app.</td></tr>
+            <tr><th scope="row">Calls</th><td>Score and out balls, aloud, in Spanish, English, Portuguese or French</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section-glass" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="split">
+          <h2 id="pricing-title">Pricing for clubs</h2>
+          <p class="lede">Every club starts with a two-week trial at no cost. We install Cuarto in a morning and take it away if you don't keep it.</p>
+        </div>
+        <div class="plans">
+          <div class="plan">
+            <h3>Monthly</h3>
+            <p class="price">€1,190 <span>per robot, per month</span></p>
+            <ul>
+              <li>Installation, insurance and servicing included</li>
+              <li>A replacement robot within 48 hours if one fails</li>
+              <li>Twelve-month term after the trial</li>
+            </ul>
+            <p class="plan-note">Best for clubs with courts empty before 10:00 and after 22:00.</p>
+          </div>
+          <div class="plan">
+            <h3>By the hour</h3>
+            <p class="price">€7 <span>for every hour Cuarto plays</span></p>
+            <ul>
+              <li>No fixed fee and no term</li>
+              <li>You set what players pay to add it to a booking</li>
+              <li>Same servicing and replacement as monthly</li>
+            </ul>
+            <p class="plan-note">Most clubs on this plan add €3 per player to the court price.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="people" aria-labelledby="people-title">
+      <div class="wrap split">
+        <h2 id="people-title">Who builds it</h2>
+        <div>
+          <p class="lede">Falta Uno is 31 people in a former boat workshop near the port of Valencia, with a test court in the middle of the floor.</p>
+          <ul class="people">
+            <li>
+              <h3>Lucía Ferrer</h3>
+              <p class="role">Chief executive</p>
+              <p>Ran a nine-court club in Paterna for eight years and kept a list of players waiting for a fourth. Started the company to empty that list.</p>
+            </li>
+            <li>
+              <h3>Tomás Aguirre</h3>
+              <p class="role">Chief engineer</p>
+              <p>Built arms that catch parcels in sorting warehouses, then decided a ball off the glass was the harder problem.</p>
+            </li>
+            <li>
+              <h3>Nerea Ibáñez</h3>
+              <p class="role">Head of play</p>
+              <p>Eleven seasons as a professional. She teaches Cuarto which shot to choose, not only how to hit it.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clubs" aria-labelledby="clubs-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="clubs-title">Where to play it</h2>
+          <p class="lede">Cuarto is on court at these clubs in Spain and Portugal. Ask at the desk, or add it in the club's booking app.</p>
+        </div>
+        <table class="clubs">
+          <thead>
+            <tr><th scope="col">Club</th><th scope="col">City</th><th scope="col">Robots</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Club Pàdel Turia</td><td>Valencia</td><td>3</td></tr>
+            <tr><td>La Malvarrosa Pádel</td><td>Valencia</td><td>1</td></tr>
+            <tr><td>Pista Siete</td><td>Madrid</td><td>2</td></tr>
+            <tr><td>Padel Les Corts</td><td>Barcelona</td><td>2</td></tr>
+            <tr><td>Norte Arena</td><td>Bilbao</td><td>1</td></tr>
+            <tr><td>Sevilla Este Racket Club</td><td>Seville</td><td>1</td></tr>
+            <tr><td>Pádel Puerto</td><td>Málaga</td><td>2</td></tr>
+            <tr><td>Clube Padel Alcântara</td><td>Lisbon</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="questions" aria-labelledby="questions-title">
+      <div class="wrap split">
+        <h2 id="questions-title">Questions players ask</h2>
+        <div class="faq">
+          <details>
+            <summary>Is it fair to play with?</summary>
+            <p>It plays for its team at the level you set, and it never aims at a person's body. At level 3 it loses about as often as a level 3 player does.</p>
+          </details>
+          <details>
+            <summary>What happens if it breaks during a booking?</summary>
+            <p>It parks itself by the door and the club refunds the robot fee for that hour. A technician visits within 48 hours, or we send a replacement.</p>
+          </details>
+          <details>
+            <summary>Can I play singles against it?</summary>
+            <p>Yes, on a full court. It's built for doubles, so expect it to cover the court like two people would want it to, not like a wall.</p>
+          </details>
+          <details>
+            <summary>Does it work outdoors?</summary>
+            <p>On covered outdoor courts, yes. It won't play in rain or on wet turf, and it tells the app so the booking can move indoors.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="trial" id="trial" aria-labelledby="trial-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="trial-title">Put Cuarto on your court for two weeks</h2>
+          <p>Tell us about your club. We'll email three installation dates within two working days.</p>
+        </div>
+        <form class="trial-form" novalidate>
+          <div class="field">
+            <label for="f-club">Club name</label>
+            <input id="f-club" name="club" type="text" autocomplete="organization" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-city">City</label>
+              <input id="f-city" name="city" type="text" autocomplete="address-level2">
+            </div>
+            <div class="field">
+              <label for="f-courts">Courts</label>
+              <select id="f-courts" name="courts">
+                <option>1 to 3</option>
+                <option selected>4 to 8</option>
+                <option>9 or more</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-error">
+            <p class="error" id="f-email-error" hidden>Enter your email so we can send installation dates.</p>
+          </div>
+          <button class="btn btn-ball" type="submit">Request a trial</button>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-name">Falta Uno Robotics S.L.</p>
+      <p>Carrer de la Drassana 14, 46024 Valencia</p>
+      <p><a href="mailto:clubs@faltauno.example">clubs@faltauno.example</a></p>
+      <p class="footer-meaning">“Falta uno” is what you say when your doubles game is one player short.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

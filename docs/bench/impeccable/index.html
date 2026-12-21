@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebote · Cuarto, the padel robot that plays off the glass</title>
+<meta name="description" content="Rebote builds Cuarto, a court robot from València that plays the fourth spot in a padel doubles match and reads the ball off the glass.">
+<meta name="theme-color" content="#1b3a8c">
+<link rel="preload" href="assets/fonts/rozha-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b3a8c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2b519'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <filter id="brush" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="glaze" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.018" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.3  0 0 0 0 0.66  0 0 0 -0.55 0.3" result="tint"/>
+      <feComposite in="tint" in2="SourceGraphic" operator="in" result="t"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge>
+    </filter>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#dfe7f6"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#5f7cc4" stroke-width="2"/>
+    </pattern>
+    <pattern id="hatch-fine" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#1b3a8c" stroke-width="1.2" stroke-opacity=".55"/>
+    </pattern>
+    <pattern id="holes" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.6" fill="#1b3a8c" fill-opacity=".55"/>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="panel hero" id="top">
+  <div class="panel-inner">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top" aria-label="Rebote, home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="3" fill="#1b3a8c"/><path d="M6 31 L31 9" stroke="#f2f5f8" stroke-width="2.4" stroke-dasharray="3 3.2"/><path d="M31 9 L34 34" stroke="#f2f5f8" stroke-width="2.4" stroke-dasharray="3 3.2"/><circle cx="31" cy="9" r="4.6" fill="#f2b519"/></svg>
+        <span>Rebote</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#glass">The glass</a></li>
+        <li><a href="#cuarto">The machine</a></li>
+        <li><a href="#levels">Levels</a></li>
+        <li><a href="#clubs">For clubs</a></li>
+        <li><a href="#team">Team</a></li>
+      </ul>
+      <a class="btn btn-small" href="#demo">Book a demo</a>
+    </nav>
+
+    <h1 class="hero-title">The fourth player who never cancels.</h1>
+
+    <div class="hero-body">
+      <figure class="court-frame" aria-labelledby="court-caption">
+        <div class="court-stage">
+          <svg id="court" class="court" role="img" aria-labelledby="court-title court-desc">
+            <title id="court-title">Padel court seen from above, with a rally</title>
+            <desc id="court-desc">Three players and Cuarto on a glass court. The ball is played over the net, bounces, comes off the glass, and Cuarto returns it.</desc>
+          </svg>
+          <noscript><p>The rally drawing needs JavaScript. In short: Cuarto reads the ball off the back glass, the side glass, or both, and returns it.</p></noscript>
+        </div>
+        <figcaption id="court-caption" class="court-controls">
+          <span class="cc-label" id="rebound-label">Watch it read a rebound</span>
+          <div class="seg" role="group" aria-labelledby="rebound-label">
+            <button type="button" class="seg-btn" data-scenario="back" aria-pressed="true">Back glass</button>
+            <button type="button" class="seg-btn" data-scenario="side" aria-pressed="false">Side glass</button>
+            <button type="button" class="seg-btn" data-scenario="double" aria-pressed="false">Back + side</button>
+          </div>
+          <button type="button" class="replay" id="replay">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3.6 3.2v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Replay
+          </button>
+          <p class="readout" id="readout" aria-live="polite">Ball off the back glass. Read in 140 ms; Cuarto moves 2.1 m and plays a bandeja crosscourt.</p>
+          <p class="sim-note">Simulated rally.</p>
+        </figcaption>
+      </figure>
+
+      <aside class="plaque" id="demo" aria-labelledby="demo-title">
+        <p class="plaque-lede">Cuarto is a court robot from València that plays padel off the glass. Book it into a doubles match one player short, or rally with it at seven in the morning when nobody else will.</p>
+        <h2 id="demo-title" class="plaque-title">Book a demo at your club</h2>
+        <p class="plaque-note">We bring a Cuarto to one of your courts for an afternoon. Your players try it; you watch the bookings.</p>
+        <form class="demo-form" id="demo-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-club">Club</label>
+              <input id="f-club" name="club" autocomplete="organization" required placeholder="Club Pàdel Sur">
+              <p class="err" id="e-club"></p>
+            </div>
+            <div class="field">
+              <label for="f-city">City</label>
+              <input id="f-city" name="city" autocomplete="address-level2" required placeholder="València">
+              <p class="err" id="e-city"></p>
+            </div>
+          </div>
+          <div class="field-row row-email">
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="gerencia@yourclub.es">
+              <p class="err" id="e-email"></p>
+            </div>
+            <div class="field field-courts">
+              <label for="f-courts">Courts</label>
+              <select id="f-courts" name="courts" required>
+                <option value="">Pick</option>
+                <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                <option>8</option><option>10</option><option>12</option><option>16 or more</option>
+              </select>
+              <p class="err" id="e-courts"></p>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">
+            <span class="btn-text">Book the demo visit</span>
+          </button>
+          <p class="plaque-fine">Visits in Spain, Portugal, Italy and the UK from February 2027.</p>
+        </form>
+        <div class="form-done" id="form-done" hidden tabindex="-1">
+          <p class="done-title">Booked in.</p>
+          <p id="done-text">Inés or Joan will call your club within two working days to pick an afternoon.</p>
+          <p class="plaque-fine">This is a demo site. Nothing was sent anywhere.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="panel section glass" id="glass" aria-labelledby="glass-title">
+    <div class="panel-inner">
+      <div class="glass-head">
+        <h2 id="glass-title" class="h2">Padel is played off the walls. So is&nbsp;Cuarto.</h2>
+        <p class="lede">A ball machine throws. A padel partner has to wait for the glass. Cuarto watches the ball from two camera masts at 240 frames a second, works out where it will leave the wall, and is there before it drops.</p>
+      </div>
+
+      <figure class="elev-figure">
+        <svg class="elev" viewBox="0 0 1100 475" role="img" aria-labelledby="elev-title">
+          <title id="elev-title">Side view of one half of the court: the ball clears the net, bounces, hits the back glass and Cuarto returns it waist-high.</title>
+          <g filter="url(#brush)">
+            <!-- floor -->
+            <rect x="40" y="400" width="960" height="18" fill="#1b3a8c"/>
+            <!-- net -->
+            <rect x="52" y="328" width="6" height="72" fill="#4a2638"/>
+            <path d="M58 334 H66 M58 350 H66 M58 366 H66 M58 382 H66" stroke="#4a2638" stroke-width="2"/>
+            <!-- back glass 3 m + mesh to 4 m -->
+            <rect x="990" y="130" width="22" height="270" fill="url(#hatch)" stroke="#1b3a8c" stroke-width="2.5"/>
+            <path d="M1001 40 V130" stroke="#1b3a8c" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+            <path d="M992 40 H1010" stroke="#1b3a8c" stroke-width="2.5"/>
+          </g>
+          <!-- height scale -->
+          <g class="elev-scale" font-size="15" fill="#4a2638">
+            <text x="1030" y="404">0</text>
+            <text x="1030" y="314">1 m</text>
+            <text x="1030" y="224">2 m</text>
+            <text x="1030" y="134">3 m</text>
+            <text x="1030" y="44">4 m</text>
+            <text x="58" y="440" text-anchor="middle">net</text>
+            <text x="1001" y="440" text-anchor="middle">back glass</text>
+          </g>
+          <!-- Cuarto, side silhouette, net side of the contact point -->
+          <g class="elev-bot" filter="url(#brush)" transform="translate(665 0)">
+            <rect x="0" y="352" width="78" height="38" rx="9" fill="#c9d5ef" stroke="#1b3a8c" stroke-width="3"/>
+            <circle cx="16" cy="394" r="8" fill="#1b3a8c"/><circle cx="62" cy="394" r="8" fill="#1b3a8c"/>
+            <path d="M14 352 V206" stroke="#1b3a8c" stroke-width="4"/>
+            <rect x="2" y="194" width="26" height="14" rx="3" fill="#1b3a8c"/>
+            <path d="M40 352 V290" stroke="#1b3a8c" stroke-width="7"/>
+            <path d="M40 290 L66 310 L92 302" fill="none" stroke="#1b3a8c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="110" cy="306" rx="14" ry="20" transform="rotate(24 110 306)" fill="url(#holes)" stroke="#1b3a8c" stroke-width="3"/>
+          </g>
+          <!-- ball path -->
+          <path class="elev-path" d="M58 166 Q 420 28 850 400 Q 940 240 1001 229 Q 900 200 775 306" fill="none" stroke="#c98a00" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>
+          <!-- markers -->
+          <g class="elev-marks" font-size="17" font-weight="700" fill="#142b6b">
+            <circle cx="58" cy="166" r="9" fill="#f2b519" stroke="#142b6b" stroke-width="2"/>
+            <text x="70" y="204">0 ms</text>
+            <circle cx="850" cy="400" r="11" fill="none" stroke="#142b6b" stroke-width="3"/>
+            <text x="850" y="462" text-anchor="middle">410 ms</text>
+            <g transform="translate(1001 229)"><path d="M-11 0 H11 M0 -11 V11 M-8 -8 L8 8 M-8 8 L8 -8" stroke="#142b6b" stroke-width="3"/></g>
+            <text x="985" y="190" text-anchor="end">620 ms</text>
+            <circle cx="775" cy="306" r="9" fill="#f2b519" stroke="#142b6b" stroke-width="2"/>
+            <text x="800" y="268" text-anchor="middle">980 ms</text>
+          </g>
+        </svg>
+        <figcaption class="sim-note">Side view, one half of the court, to scale. Times from a simulated rally.</figcaption>
+      </figure>
+
+      <ol class="steps">
+        <li>
+          <p class="step-time">0 ms</p>
+          <h3>Your lob clears the net.</h3>
+          <p>Cuarto has the ball in both cameras and is already backing up toward its own glass.</p>
+        </li>
+        <li>
+          <p class="step-time">410 ms</p>
+          <h3>First bounce, 1.6 m from the glass.</h3>
+          <p>From the bounce it has the ball's pace and spin, and it knows the shot will reach the wall.</p>
+        </li>
+        <li>
+          <p class="step-time">620 ms</p>
+          <h3>Off the glass.</h3>
+          <p>The ball loses about a third of its pace. Cuarto measures how much on your court's glass during setup, because no two clubs' walls play the same.</p>
+        </li>
+        <li>
+          <p class="step-time">980 ms</p>
+          <h3>Contact, waist-high.</h3>
+          <p>A bandeja back to the player on the left side, deep enough that they have to use their own glass.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel section machine" id="cuarto" aria-labelledby="cuarto-title">
+    <div class="panel-inner machine-grid">
+      <div class="machine-copy">
+        <h2 id="cuarto-title" class="h2">Cuarto, the&nbsp;machine.</h2>
+        <p class="lede">Low, slow-looking and quick. It weighs less than most of your members and stops before it reaches them.</p>
+        <table class="spec">
+          <caption class="visually-hidden">Cuarto specifications</caption>
+          <tbody>
+            <tr><th scope="row">Weight</th><td>38 kg</td></tr>
+            <tr><th scope="row">Speed on court</th><td>up to 4.2 m/s</td></tr>
+            <tr><th scope="row">Ball speed</th><td>up to 95 km/h</td></tr>
+            <tr><th scope="row">Battery</th><td>6 h of play, 50 min to recharge</td></tr>
+            <tr><th scope="row">Levels</th><td>1.0 to 5.5</td></tr>
+            <tr><th scope="row">Court</th><td>any standard 20 × 10 m glass court, indoor or outdoor</td></tr>
+            <tr><th scope="row">Racket</th><td>any 355–375 g padel racket; bring your club's</td></tr>
+            <tr><th scope="row">Setup</th><td>one day per club, no building work</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="machine-figure">
+        <svg class="machine-svg" viewBox="0 0 780 600" role="img" aria-labelledby="mach-title">
+          <title id="mach-title">Side drawing of Cuarto: a low wheeled base, a camera mast, and one arm holding a padel racket.</title>
+          <g filter="url(#brush)">
+            <path d="M30 560 H610" stroke="#1b3a8c" stroke-width="3"/>
+            <!-- base -->
+            <rect x="120" y="470" width="230" height="74" rx="18" fill="#c9d5ef" stroke="#1b3a8c" stroke-width="4"/>
+            <rect x="112" y="500" width="246" height="16" rx="8" fill="#f2b519" stroke="#1b3a8c" stroke-width="3"/>
+            <circle cx="160" cy="548" r="14" fill="#1b3a8c"/><circle cx="310" cy="548" r="14" fill="#1b3a8c"/>
+            <!-- mast -->
+            <rect x="146" y="150" width="12" height="320" fill="#1b3a8c"/>
+            <rect x="118" y="120" width="70" height="34" rx="6" fill="#1b3a8c"/>
+            <circle cx="138" cy="137" r="8" fill="#f2f5f8"/><circle cx="168" cy="137" r="8" fill="#f2f5f8"/>
+            <!-- torso -->
+            <rect x="248" y="320" width="34" height="150" rx="6" fill="#8fa6dc" stroke="#1b3a8c" stroke-width="4"/>
+            <circle cx="265" cy="318" r="18" fill="#f2f5f8" stroke="#1b3a8c" stroke-width="4"/>
+            <!-- arm -->
+            <path d="M265 318 L370 262 L440 200" fill="none" stroke="#1b3a8c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="370" cy="262" r="12" fill="#f2f5f8" stroke="#1b3a8c" stroke-width="4"/>
+            <circle cx="440" cy="200" r="10" fill="#f2f5f8" stroke="#1b3a8c" stroke-width="4"/>
+            <!-- racket -->
+            <path d="M440 200 L466 166" stroke="#4a2638" stroke-width="12" stroke-linecap="round"/>
+            <g transform="rotate(36 500 112)">
+              <ellipse cx="500" cy="112" rx="44" ry="60" fill="#f2f5f8" stroke="#1b3a8c" stroke-width="7"/>
+              <ellipse cx="500" cy="112" rx="38" ry="54" fill="url(#holes)"/>
+            </g>
+          </g>
+          <g class="callouts" font-size="17" fill="#4a2638">
+            <path d="M152 118 V92" stroke="#4a2638" stroke-width="1.5"/>
+            <text x="40" y="62" font-weight="700">Two camera masts, 2.1 m</text>
+            <text x="40" y="82">stereo, 240 frames a second</text>
+            <path d="M548 96 L588 72 H600" fill="none" stroke="#4a2638" stroke-width="1.5"/>
+            <text x="606" y="66" font-weight="700">Your racket</text>
+            <text x="606" y="86">clamped, not glued</text>
+            <path d="M380 270 L440 304 H600" fill="none" stroke="#4a2638" stroke-width="1.5"/>
+            <text x="606" y="298" font-weight="700">One arm,</text>
+            <text x="606" y="318" font-weight="700">six joints</text>
+            <text x="606" y="338">drive to bandeja</text>
+            <path d="M358 508 H600" stroke="#4a2638" stroke-width="1.5"/>
+            <text x="606" y="490" font-weight="700">Soft bumper</text>
+            <text x="606" y="510">stops inside</text>
+            <text x="606" y="530">0.3 m of a player</text>
+            <text x="120" y="592">Omni wheels, turns on the spot</text>
+          </g>
+        </svg>
+        <ul class="machine-notes">
+          <li><strong>Two camera masts, 2.1 m:</strong> stereo, 240 frames a second.</li>
+          <li><strong>Your racket:</strong> clamped, not glued.</li>
+          <li><strong>One arm, six joints:</strong> drive to bandeja.</li>
+          <li><strong>Soft bumper:</strong> stops inside 0.3 m of a player.</li>
+          <li><strong>Omni wheels:</strong> turns on the spot.</li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel section levels" id="levels" aria-labelledby="levels-title">
+    <div class="panel-inner">
+      <h2 id="levels-title" class="h2">It plays at your level. Up to&nbsp;a&nbsp;point.</h2>
+      <div class="levels-grid">
+        <div class="level-tool">
+          <label class="level-label" for="level">Your level <output id="level-out" for="level">3.5</output></label>
+          <div class="level-track">
+            <input type="range" id="level" min="1" max="7" step="0.5" value="3.5" aria-describedby="level-text">
+            <div class="level-scale" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+            </div>
+            <div class="level-bands" aria-hidden="true">
+              <span class="band-cuarto">Cuarto plays 1.0 to 5.5</span>
+              <span class="band-human">Four humans</span>
+            </div>
+          </div>
+          <p class="level-text" id="level-text">Steady rallies, lobs you can reach, your first bandejas. It starts using the side glass to move you.</p>
+        </div>
+        <div class="shots">
+          <table class="shot-table">
+            <caption>What it plays, and from which level it starts using it</caption>
+            <thead><tr><th scope="col">Shot</th><th scope="col">Meaning</th><th scope="col" class="num">From</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Drive, revés</th><td>flat groundstrokes, forehand and backhand</td><td class="num">1.0</td></tr>
+              <tr><th scope="row">Globo</th><td>the lob over the net players</td><td class="num">1.5</td></tr>
+              <tr><th scope="row">Bajada</th><td>attacking the ball as it comes off the back glass</td><td class="num">2.5</td></tr>
+              <tr><th scope="row">Bandeja</th><td>the flat, controlled overhead that keeps the net</td><td class="num">3.0</td></tr>
+              <tr><th scope="row">Chiquita</th><td>the soft, low ball to the feet of the net player</td><td class="num">3.5</td></tr>
+              <tr><th scope="row">Víbora</th><td>the sliced overhead into the side glass</td><td class="num">4.5</td></tr>
+              <tr class="no"><th scope="row">Por tres</th><td>smashing the ball out over the wall. It won't, at any level. Your neighbours' cars are safe.</td><td class="num">never</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel section clubs" id="clubs" aria-labelledby="clubs-title">
+    <div class="panel-inner">
+      <div class="clubs-head">
+        <h2 id="clubs-title" class="h2">One court, one&nbsp;Tuesday.</h2>
+        <p class="lede">The hours a club loses are the early ones, the after-lunch ones, and the 19:00 match where someone cancels at 18:20. This is what Pista 3 looks like with a Cuarto on it.</p>
+      </div>
+      <ol class="day" aria-label="Pista 3, sample Tuesday">
+        <li class="slot s-drill"><span class="t">07:00</span><span class="w">Cuarto drill</span><span class="who">Carla, 3.0, before work</span></li>
+        <li class="slot s-drill"><span class="t">08:30</span><span class="w">Cuarto drill</span><span class="who">Coach Pau, juniors</span></li>
+        <li class="slot s-four"><span class="t">10:00</span><span class="w">Four players</span><span class="who">Tuesday ladies' group</span></li>
+        <li class="slot s-empty"><span class="t">11:30</span><span class="w">Empty</span><span class="who">open in the app</span></li>
+        <li class="slot s-drill"><span class="t">13:00</span><span class="w">Cuarto drill</span><span class="who">Andrés, lunch hour</span></li>
+        <li class="slot s-fill"><span class="t">14:30</span><span class="w">3 + Cuarto</span><span class="who">retirees' match</span></li>
+        <li class="slot s-empty"><span class="t">16:00</span><span class="w">Empty</span><span class="who">open in the app</span></li>
+        <li class="slot s-four"><span class="t">17:30</span><span class="w">Four players</span><span class="who">league, division 3</span></li>
+        <li class="slot s-fill"><span class="t">19:00</span><span class="w">3 + Cuarto</span><span class="who">Jaume cancelled at 18:20</span></li>
+        <li class="slot s-four"><span class="t">20:30</span><span class="w">Four players</span><span class="who">mixed doubles</span></li>
+        <li class="slot s-fill"><span class="t">22:00</span><span class="w">3 + Cuarto</span><span class="who">late shift from the hospital</span></li>
+      </ol>
+      <p class="sim-note">Sample day, synthetic. Slots are the usual 90 minutes.</p>
+
+      <dl class="terms">
+        <div><dt>How you get it</dt><dd>Leased per court, by the month, with maintenance and repairs included. We quote per club on the demo visit.</dd></div>
+        <div><dt>How players book it</dt><dd>In the booking app you already use, as “+ Cuarto” on any slot. You choose which hours it works.</dd></div>
+        <div><dt>Where it lives</dt><dd>On a dock behind the back glass. It charges between bookings and leaves the court clear.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="panel section team" id="team" aria-labelledby="team-title">
+    <div class="panel-inner team-grid">
+      <h2 id="team-title" class="h2">Built in València by people who play.</h2>
+      <ul class="people">
+        <li>
+          <span class="mono-tile" aria-hidden="true">I</span>
+          <div><p class="name">Inés Albors</p><p class="role">Chief executive</p><p>Coached club padel in Paterna for nine years and cancelled one Tuesday night too many.</p></div>
+        </li>
+        <li>
+          <span class="mono-tile" aria-hidden="true">T</span>
+          <div><p class="name">Tomás Quiroga</p><p class="role">Engineering</p><p>Built picking arms for warehouses in Rosario. Took up padel the year he started on Cuarto; now a steady 3.5.</p></div>
+        </li>
+        <li>
+          <span class="mono-tile" aria-hidden="true">M</span>
+          <div><p class="name">Marta Gil-Ferrer</p><p class="role">Head of play</p><p>Sports biomechanist. Wrote the model of how a ball leaves the glass, and tunes every level by playing it.</p></div>
+        </li>
+        <li>
+          <span class="mono-tile" aria-hidden="true">J</span>
+          <div><p class="name">Joan Ribes</p><p class="role">Hardware and clubs</p><p>Bumpers, base and dock. Installs the first Cuarto at every new club himself.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-title">
+    <div class="close-inner">
+      <h2 id="close-title" class="close-title">¿Falta uno?</h2>
+      <div class="close-call">
+        <p class="close-text">One short for tonight's match. That's the whole reason Rebote exists. Book a demo visit and we bring the fourth.</p>
+        <a class="btn btn-primary" href="#demo" data-focus="f-club">Book the demo visit</a>
+      </div>
+      <address class="close-address">
+        Rebote Robotics S.L.<br>
+        Carrer de la Pilota 14, 46022 València<br>
+        <a href="mailto:hola@rebote.example">hola@rebote.example</a>
+      </address>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Rebote, Cuarto, the people and every figure on this page are fictional, made for a design exercise. Rally, level and club-day data are simulations.</p>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

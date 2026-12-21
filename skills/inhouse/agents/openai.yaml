@@ -1,0 +1,7 @@
+interface:
+  display_name: "inhouse"
+  short_description: "An agency-style website build with gates"
+  default_prompt: "Use $inhouse to build a website for this company from the material below."
+
+policy:
+  allow_implicit_invocation: false

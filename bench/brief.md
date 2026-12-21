@@ -1,0 +1,1 @@
+A robotics company that builds robots that play padel, the racket sport. The company is fictional: invent its name, its product, its people and every other detail. Build a single-page website for it. Make every decision yourself.

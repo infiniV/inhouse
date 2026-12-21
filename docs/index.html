@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One brief, five builds: the inhouse bench</title>
+<meta name="description" content="One padel-robot brief built five ways: inhouse, Impeccable, The Agency, frontend-design and no skill, with times and live sites.">
+<style>
+/* Direction: a quiet frame so the five sites carry the colour. Dials ENERGY 1 / RHYTHM 1 / MOTION 1 on purpose.
+   System fonts, because the screenshots carry the type. One accent, rust, marks only the words every contender
+   reached for ("fourth", "Cuarto"), which is the finding of the bench. */
+:root { --ground: #f4f1ea; --ink: #1d1b18; --soft: #5f5a52; --line: #d9d3c7; --accent: #c2410c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; max-width: 16ch; }
+h2 { font-size: 24px; margin: 64px 0 16px; }
+p { max-width: 68ch; }
+a { color: var(--ink); text-underline-offset: 3px; }
+.brief { margin: 24px 0; padding: 18px 22px; background: #fff; border: 1px solid var(--line); max-width: 68ch; }
+.brief b { display: block; font-size: 14px; color: var(--soft); margin-bottom: 4px; }
+.brief p { margin: 0; }
+mark { background: none; color: var(--accent); font-weight: 650; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 14px; color: var(--soft); font-weight: 600; }
+.wrap { overflow-x: auto; }
+.run { border-top: 1px solid var(--line); padding: 32px 0; }
+.run header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.run h3 { font-size: 22px; margin: 0; }
+.how { color: var(--soft); margin-top: 48px; }
+.stats { margin: 0 0 0 auto; color: var(--soft); font-variant-numeric: tabular-nums; }
+.frames { display: grid; grid-template-columns: 1fr 200px; gap: 16px; align-items: start; }
+.frames img { width: 100%; display: block; border: 1px solid var(--line); background: #fff; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; margin-top: 14px; }
+code, pre { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: #fff; padding: 16px; overflow-x: auto; border: 1px solid var(--line); }
+@media (max-width: 640px) {
+  .frames { grid-template-columns: 1fr 110px; gap: 10px; } .stats { margin-left: 0; }
+  thead { display: none; }
+  tr { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  td { border: 0; padding: 0; }
+  tr { grid-template-columns: 1fr auto auto auto auto; }
+  td:nth-child(2)::after { content: " min"; } td:nth-child(3)::after { content: " agents"; }
+  td:nth-child(4)::before { content: "shipped "; } td:nth-child(5)::before { content: "fixed "; }
+  td:nth-child(6) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>One brief, five builds</h1>
+<p>Five agent setups got the same brief and no human help. Click a site to open it.</p>
+<div class="brief"><b>The brief</b><p>A robotics company that builds robots that play padel, the racket sport. The company is fictional: invent its name, its product, its people and every other detail. Build a single-page website for it. Make every decision yourself.</p></div>
+
+<div class="wrap"><table>
+<thead><tr><th>Setup</th><th>Minutes</th><th>Agents</th><th>Checklist as shipped</th><th>After one fix round</th><th>Headline</th></tr></thead>
+<tbody><tr><td><a href="#inhouse">inhouse</a></td><td>212.8</td><td>25</td><td>16/16</td><td>own rounds only</td><td><mark>Cuarto</mark> P4. The <mark>fourth</mark> player for your courts.</td></tr><tr><td><a href="#impeccable">Impeccable</a></td><td>21.9</td><td>0</td><td>13/16</td><td>15/16</td><td>The <mark>fourth</mark> player who never cancels.</td></tr><tr><td><a href="#the-agency">The Agency</a></td><td>27.9</td><td>4</td><td>12/16</td><td>16/16</td><td>Never short a <mark>fourth</mark>.</td></tr><tr><td><a href="#frontend-design">frontend-design</a></td><td>10.7</td><td>0</td><td>14/16</td><td>16/16</td><td>The <mark>fourth</mark> player, on call.</td></tr><tr><td><a href="#baseline">No skill</a></td><td>4.5</td><td>0</td><td>11/16</td><td>16/16</td><td>The <mark>fourth</mark> player who always shows up.</td></tr></tbody>
+</table></div>
+<p>All five reached for the same idea, the robot as your missing fourth. inhouse did too. Since the bench, inhouse writes down the obvious answer first and its checks fail a story that uses it. That change was not part of this run.</p>
+<p>Every site then got the same neutral review, 16 checks from WCAG 2.2 AA and basic web hygiene, and the four others got one fix round from it. inhouse got the review only, since its own process already runs critique and fix rounds. inhouse&#x27;s craft rules allow a fictional company&#x27;s product to be drawn in code as an illustration, which helps on a bench that bans image generation.</p>
+
+
+<article class="run" id="inhouse">
+  <header><h3><a href="https://github.com/infiniV/inhouse">inhouse</a></h3><p class="stats">212.8 min · 25 agents</p></header>
+  <div class="frames">
+    <a href="bench/inhouse/index.html"><img src="bench/shots/inhouse-desktop-first.webp" alt="inhouse, first screen at 1440 wide" loading="lazy"></a>
+    <a href="bench/inhouse/index.html"><img src="bench/shots/inhouse-mobile-first.webp" alt="inhouse, first screen on a phone" loading="lazy"></a>
+  </div>
+  <p class="links"><a href="bench/inhouse/index.html">Open the site</a> <a href="bench/critiques/critique-inhouse.md">Checklist review</a></p>
+</article>
+<article class="run" id="impeccable">
+  <header><h3><a href="https://github.com/pbakaus/impeccable">Impeccable</a></h3><p class="stats">21.9 min · 0 agents</p></header>
+  <div class="frames">
+    <a href="bench/impeccable-finish/index.html"><img src="bench/shots/impeccable-desktop-first.webp" alt="Impeccable, first screen at 1440 wide" loading="lazy"></a>
+    <a href="bench/impeccable-finish/index.html"><img src="bench/shots/impeccable-mobile-first.webp" alt="Impeccable, first screen on a phone" loading="lazy"></a>
+  </div>
+  <p class="links"><a href="bench/impeccable-finish/index.html">Open the site after one fix round</a> <a href="bench/impeccable/index.html">As shipped</a> <a href="bench/critiques/critique-impeccable.md">Checklist review</a></p>
+</article>
+<article class="run" id="the-agency">
+  <header><h3><a href="https://github.com/msitarzewski/agency-agents">The Agency</a></h3><p class="stats">27.9 min · 4 agents</p></header>
+  <div class="frames">
+    <a href="bench/the-agency-finish/index.html"><img src="bench/shots/the-agency-desktop-first.webp" alt="The Agency, first screen at 1440 wide" loading="lazy"></a>
+    <a href="bench/the-agency-finish/index.html"><img src="bench/shots/the-agency-mobile-first.webp" alt="The Agency, first screen on a phone" loading="lazy"></a>
+  </div>
+  <p class="links"><a href="bench/the-agency-finish/index.html">Open the site after one fix round</a> <a href="bench/the-agency/index.html">As shipped</a> <a href="bench/critiques/critique-the-agency.md">Checklist review</a></p>
+</article>
+<article class="run" id="frontend-design">
+  <header><h3><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">frontend-design</a></h3><p class="stats">10.7 min · 0 agents</p></header>
+  <div class="frames">
+    <a href="bench/frontend-design-finish/index.html"><img src="bench/shots/frontend-design-desktop-first.webp" alt="frontend-design, first screen at 1440 wide" loading="lazy"></a>
+    <a href="bench/frontend-design-finish/index.html"><img src="bench/shots/frontend-design-mobile-first.webp" alt="frontend-design, first screen on a phone" loading="lazy"></a>
+  </div>
+  <p class="links"><a href="bench/frontend-design-finish/index.html">Open the site after one fix round</a> <a href="bench/frontend-design/index.html">As shipped</a> <a href="bench/critiques/critique-frontend-design.md">Checklist review</a></p>
+</article>
+<article class="run" id="baseline">
+  <header><h3>No skill</h3><p class="stats">4.5 min · 0 agents</p></header>
+  <div class="frames">
+    <a href="bench/baseline-finish/index.html"><img src="bench/shots/baseline-desktop-first.webp" alt="No skill, first screen at 1440 wide" loading="lazy"></a>
+    <a href="bench/baseline-finish/index.html"><img src="bench/shots/baseline-mobile-first.webp" alt="No skill, first screen on a phone" loading="lazy"></a>
+  </div>
+  <p class="links"><a href="bench/baseline-finish/index.html">Open the site after one fix round</a> <a href="bench/baseline/index.html">As shipped</a> <a href="bench/critiques/critique-baseline.md">Checklist review</a></p>
+</article>
+
+<p class="how">Claude Opus 5.5 at high effort, 20 December 2026. No questions, no image generation, each skill read from a pinned clone. <a href="https://github.com/infiniV/inhouse/tree/main/bench">Rules and rerun scripts</a>. inhouse&#x27;s time includes a 7-minute usage-limit stall.</p>
+<p><a href="https://github.com/infiniV/inhouse">inhouse on GitHub</a></p>
+</main>
+</body>
+</html>
