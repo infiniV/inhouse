@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "inhouse",
   "version": "0.1.0",
-  "description": "Runs a website build the way a design agency would, with sourced facts, a scroll storyboard, competing design directions judged against real references, and owner gates, ending at a local site or branch.",
+  "description": "Builds a website the way a design studio would: sourced facts, a story, two or three design directions judged against real sites, then the build, motion and a critique at every width. You approve five gates, or auto mode does. Works in Claude Code, Codex, Cursor, Gemini CLI and other Agent Skills harnesses.",
   "author": {
     "name": "infiniV"
   },
